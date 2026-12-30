@@ -249,6 +249,19 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   .dock .sep{margin:0 3px}
   .dockglow{height:96px}
 }
+
+/* ---------- عدّاد السلة على الزرار ---------- */
+.dock .cart{position:relative}
+.dock .cnum{position:absolute; top:-5px; right:-6px; min-width:18px; height:18px; padding:0 5px;
+  display:none; align-items:center; justify-content:center; border-radius:999px;
+  font-family:inherit; font-size:10.5px; font-weight:900; line-height:1; color:#fff; direction:ltr;
+  background:linear-gradient(180deg,#ff8cc4,#ff1f7c);
+  box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 12px rgba(255,45,132,.9), 0 0 22px rgba(255,45,132,.45);
+  animation:cnumpulse 2.6s ease-in-out infinite}
+.dock .cnum.on{display:inline-flex}
+@keyframes cnumpulse{
+  0%,100%{box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 10px rgba(255,45,132,.75), 0 0 18px rgba(255,45,132,.35)}
+  50%{box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 16px rgba(255,45,132,1), 0 0 30px rgba(255,45,132,.6)}}
 </style>
 </head>
 <body>
@@ -309,7 +322,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
 
   <div class="sep"></div>
   <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
-  <a class="cart" href="cart.html" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
+  <a class="cart" href="cart.html" aria-label="السلة"><b class="cnum" id="cnum" aria-hidden="true"></b><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
 </nav>
 
 <div class="panel" id="panel">
@@ -938,6 +951,18 @@ hero.onload = hero.onerror = ()=>{
 addEventListener('load', size);
 hero.src = 'images/head-ref.webp';
 requestAnimationFrame(frame);
+
+/* عدّاد السلة: رقم المنتجات على زرار السلة */
+const cartNum = ()=>{
+  const el = document.querySelector('.dock .cnum'); if(!el) return;
+  let n = 0;
+  try { n = JSON.parse(localStorage.getItem('hadiya-cart')||'[]').reduce((s,i)=>s+(i.qty||1),0); } catch(e){}
+  if (n > 0){ el.textContent = n > 99 ? '99+' : String(n); el.classList.add('on'); }
+  else { el.textContent = ''; el.classList.remove('on'); }
+};
+cartNum();
+addEventListener('pageshow', cartNum);
+addEventListener('focus', cartNum);
 </script>
 </body>
 </html>

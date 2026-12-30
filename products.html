@@ -27,7 +27,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   opacity:.34; mix-blend-mode:screen; filter:saturate(1.35) blur(.4px); animation:drift 58s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.18) translate3d(-2%,-2%,0)}}
 /* ---------- header ---------- */
-.page{position:relative; z-index:1; padding:38px 26px 140px; max-width:1180px; margin:0 auto}
+.page{position:relative; z-index:1; padding:38px 26px 215px; max-width:1180px; margin:0 auto}
 .ph{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:30px}
 .ph h1{margin:0; font-size:clamp(30px,5vw,46px); font-weight:900; letter-spacing:-.5px; line-height:1;
   text-shadow:0 0 26px rgba(90,180,255,.55), 0 0 60px rgba(255,45,132,.30)}
@@ -68,32 +68,32 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   text-shadow:0 1px 3px rgba(0,0,0,.75)}
 
 /* ---------- search ---------- */
-.search{position:fixed; z-index:26; top:20px; left:20px; display:flex; align-items:center;
-  height:50px; width:50px; padding:0 13px; border-radius:999px; overflow:hidden; cursor:pointer;
+.search{position:fixed; z-index:26; left:50%; transform:translateX(-50%); bottom:119px;
+  display:flex; align-items:center;
+  height:50px; width:min(472px,calc(100vw - 40px)); padding:0 16px; border-radius:999px;
+  overflow:hidden; cursor:text;
   background:linear-gradient(180deg,rgba(9,15,34,.92),rgba(3,6,20,.95) 62%,rgba(24,3,16,.95));
   box-shadow:inset 0 1px 0 rgba(212,240,255,.30), inset 0 0 0 1px rgba(150,205,255,.13),
              inset 0 -14px 26px rgba(0,0,0,.42), 0 20px 50px rgba(0,0,0,.58), 0 0 30px rgba(255,45,132,.26);
   transition:width .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, background .5s}
 .search:hover{box-shadow:inset 0 1px 0 rgba(212,240,255,.36), inset 0 0 0 1px rgba(150,205,255,.18),
   inset 0 -14px 26px rgba(0,0,0,.42), 0 22px 54px rgba(0,0,0,.6), 0 0 42px rgba(255,45,132,.42)}
-.search.open{width:min(340px,calc(100vw - 40px)); cursor:text;
+.search:focus-within{
   box-shadow:inset 0 1px 0 rgba(212,240,255,.34), inset 0 0 0 1px rgba(180,220,255,.22),
              inset 0 -14px 26px rgba(0,0,0,.42), 0 24px 60px rgba(0,0,0,.62), 0 0 56px rgba(255,45,132,.48)}
 .search .sic-btn{flex:0 0 auto; width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer;
   color:#fff; display:grid; place-items:center; filter:drop-shadow(0 1px 3px rgba(8,0,16,.7))}
 .search .sic-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75;
   stroke-linecap:round; stroke-linejoin:round}
-.search.open .sic-btn svg{stroke:#ffd0e4}
+.search:focus-within .sic-btn svg{stroke:#ffd0e4}
 .search input{flex:1 1 auto; min-width:0; border:0; background:none; outline:none; color:#fff;
-  font-family:inherit; font-size:14.5px; font-weight:600; padding:0 4px 0 10px;
-  opacity:0; pointer-events:none; transition:opacity .3s .08s}
-.search.open input{opacity:1; pointer-events:auto}
+  font-family:inherit; font-size:14.5px; font-weight:600; padding:0 4px 0 10px}
 .search input::-webkit-search-cancel-button{display:none}
 .search input::placeholder{color:rgba(255,205,228,.62); font-weight:500}
 .search .sclose{flex:0 0 auto; width:26px; height:26px; padding:0; border:0; background:none; cursor:pointer;
   color:rgba(220,238,255,.72); font-size:15px; line-height:1; display:grid; place-items:center;
   opacity:0; pointer-events:none; transition:opacity .3s, color .3s}
-.search.open .sclose{opacity:1; pointer-events:auto}
+.search.has .sclose{opacity:1; pointer-events:auto}
 .search .sclose:hover{color:#fff}
 /* the blood line running along the bottom of the capsule */
 .search .stide{position:absolute; left:0; right:0; bottom:-1px; height:18px; pointer-events:none; opacity:.95;
@@ -111,7 +111,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));
   transform:skewX(-14deg); animation:sweep 6.4s ease-in-out infinite}
 @keyframes sweep{0%,72%{left:-60%}100%{left:118%}}
-.search.open::after{opacity:.55; animation:none}
+.search:focus-within::after{opacity:.55; animation:none}
 .empty{grid-column:1/-1; text-align:center; color:#a9c6de; font-size:14.5px; font-weight:600; padding:56px 0 40px}
 
 /* ---------- dock ---------- */
@@ -193,7 +193,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock .app{width:44px; height:44px}
   .dock .app svg{width:26px; height:26px}
   .dock .row.apps{gap:10px}
-  .page{padding:26px 16px 120px}
+  .page{padding:26px 16px 195px}
   .grid{grid-template-columns:repeat(2,1fr); gap:13px}
   .dock{bottom:14px; padding:7px 9px}
   .dock{min-width:340px}
@@ -207,8 +207,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock .row.apps{gap:10px}
 
   .ph h1{font-size:30px}
-  .search{top:14px; left:14px; height:46px; width:46px; padding:0 11px}
-  .search.open{width:calc(100vw - 28px)}
+  .search{height:46px; width:min(340px,calc(100vw - 26px)); padding:0 13px}
   .search input{font-size:13.5px}
   .dock{padding:6px 6px; bottom:12px}
   .dock{min-width:340px}
@@ -217,6 +216,19 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock .sep{margin:0 3px}
   .dockglow{height:96px}
 }
+
+/* ---------- عدّاد السلة على الزرار ---------- */
+.dock .cart{position:relative}
+.dock .cnum{position:absolute; top:-5px; right:-6px; min-width:18px; height:18px; padding:0 5px;
+  display:none; align-items:center; justify-content:center; border-radius:999px;
+  font-family:inherit; font-size:10.5px; font-weight:900; line-height:1; color:#fff; direction:ltr;
+  background:linear-gradient(180deg,#ff8cc4,#ff1f7c);
+  box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 12px rgba(255,45,132,.9), 0 0 22px rgba(255,45,132,.45);
+  animation:cnumpulse 2.6s ease-in-out infinite}
+.dock .cnum.on{display:inline-flex}
+@keyframes cnumpulse{
+  0%,100%{box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 10px rgba(255,45,132,.75), 0 0 18px rgba(255,45,132,.35)}
+  50%{box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 16px rgba(255,45,132,1), 0 0 30px rgba(255,45,132,.6)}}
 </style>
 </head>
 <body>
@@ -267,7 +279,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 
   <div class="sep"></div>
   <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
-  <a class="cart" href="cart.html" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
+  <a class="cart" href="cart.html" aria-label="السلة"><b class="cnum" id="cnum" aria-hidden="true"></b><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
 </nav>
 
 <script>
@@ -406,6 +418,7 @@ const sinput = document.getElementById('sinput');
 const sclose = document.getElementById('sclose');
 const runSearch = ()=>{
   const term = sinput.value.trim();
+  searchBox.classList.toggle('has', term.length>0);
   if (term){
     catsRow.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
     drawProducts(null, null, term);
@@ -414,12 +427,17 @@ const runSearch = ()=>{
     drawProducts(curCat, curSub);
   }
 };
-sopen.onclick = ()=>{ searchBox.classList.add('open'); sopen.setAttribute('aria-expanded','true'); sinput.focus(); };
-sclose.onclick = (e)=>{ e.stopPropagation(); searchBox.classList.remove('open'); sopen.setAttribute('aria-expanded','false');
-  sinput.value=''; runSearch(); };
-searchBox.addEventListener('click', ()=>{ if(!searchBox.classList.contains('open')) sopen.click(); });
+sopen.onclick = (e)=>{ e.stopPropagation(); sinput.focus(); };
+sclose.onclick = (e)=>{ e.stopPropagation(); sinput.value=''; runSearch(); sinput.focus(); };
+searchBox.addEventListener('click', ()=>{ if(document.activeElement!==sinput) sinput.focus(); });
+/* البحث قاعد فوق البار بنفس عرضه بالظبط، جنب أزرار التصفية */
+const placeSearch = ()=>{
+  const d = document.getElementById('dock').getBoundingClientRect();
+  searchBox.style.bottom = Math.round(window.innerHeight - d.top + 10) + 'px';
+};
+placeSearch(); addEventListener('resize', placeSearch); addEventListener('load', placeSearch);
 sinput.addEventListener('input', runSearch);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && searchBox.classList.contains('open')) sclose.click(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(sinput.value){ sclose.click(); } else { sinput.blur(); } } });
 
 /* الشريط: الاختيار من غير إطار، ضوء بس. أزرار الأقسام بيتولّى أمرها الهاندلر فوق */
 document.querySelectorAll('.dock button:not(.info):not(.app)').forEach(b=>{
@@ -441,6 +459,18 @@ infoBtn.onclick = ()=>{
   infoBtn.classList.toggle('on', apps);
   infoBtn.setAttribute('aria-expanded', apps ? 'true' : 'false');
 };
+
+/* عدّاد السلة: رقم المنتجات على زرار السلة */
+const cartNum = ()=>{
+  const el = document.querySelector('.dock .cnum'); if(!el) return;
+  let n = 0;
+  try { n = JSON.parse(localStorage.getItem('hadiya-cart')||'[]').reduce((s,i)=>s+(i.qty||1),0); } catch(e){}
+  if (n > 0){ el.textContent = n > 99 ? '99+' : String(n); el.classList.add('on'); }
+  else { el.textContent = ''; el.classList.remove('on'); }
+};
+cartNum();
+addEventListener('pageshow', cartNum);
+addEventListener('focus', cartNum);
 </script>
 </body>
 </html>
