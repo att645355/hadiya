@@ -6,6 +6,7 @@
 <title>هدية — HADIYA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="image" href="images/head-ref.webp" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Inter:wght@300;500;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Inter:wght@300;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -920,7 +921,7 @@ function drawDrip(t){
    loop
    ========================================================= */
 const t0 = performance.now();
-let lastHeal = 0, lastDraw = 0;
+let lastHeal = 0, lastDraw = 0, drawTarget = 46;
 function frame(now){
   if (document.hidden){ requestAnimationFrame(frame); return; }
   if (base.width < 20 && now - lastHeal > 400){ lastHeal = now; size(); }
@@ -937,7 +938,13 @@ function frame(now){
   namewrap.style.transform = 'translate3d(' + (px*9).toFixed(2) + 'px,' + (py*6).toFixed(2) + 'px,0)';
 
 
-  if (now - lastDraw > 46){ lastDraw = now; drawStars(t); drawDrip(t); }
+  if (now - lastDraw > drawTarget){
+    const d0 = performance.now();
+    drawStars(t); drawDrip(t);
+    const cost = performance.now() - d0;
+    drawTarget = cost > 14 ? 80 : 46;   /* جهاز بطيء؟ نقلل الرسم بدل ما يعلّق */
+    lastDraw = now;
+  }
   requestAnimationFrame(frame);
 }
 
