@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>هدية — المنتج</title>
+<title>هدية | تفاصيل المنتج</title>
+<meta name="description" content="صور المنتج وسعره وتفاصيله — اطلبه من هدية والتوصيل لكل محافظات مصر.">
+
+<link rel="canonical" href="https://att645355.github.io/hadiya/product.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="هدية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="هدية | تفاصيل المنتج">
+<meta property="og:description" content="صور المنتج وسعره وتفاصيله — اطلبه من هدية والتوصيل لكل محافظات مصر.">
+<meta property="og:url" content="https://att645355.github.io/hadiya/product.html">
+<meta property="og:image" content="https://att645355.github.io/hadiya/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هدية | تفاصيل المنتج">
+<meta name="twitter:description" content="صور المنتج وسعره وتفاصيله — اطلبه من هدية والتوصيل لكل محافظات مصر.">
+<meta name="twitter:image" content="https://att645355.github.io/hadiya/images/og-cover.jpg">
+<meta name="theme-color" content="#040a1e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Inter:wght@300;500&display=swap" rel="stylesheet">
@@ -552,6 +569,26 @@ document.getElementById('pchip').textContent = p.cat + ' · ' + (p.sub||'');
 document.getElementById('pname').textContent = p.name;
 document.getElementById('pprice').textContent = 'EGP ' + p.price;
 document.getElementById('pdesc').textContent = p.desc || '';
+setMeta(p);
+/* عنوان ووصف الصفحة بيتبعوا المنتج نفسه عشان اللينك يبان صح على واتساب */
+function setMeta(p){
+  const t = p.name + ' | هدية';
+  const d = String(p.desc || p.descr || '').slice(0,150) || ('اطلب ' + p.name + ' من هدية — توصيل لكل محافظات مصر.');
+  document.title = t;
+  const put=(sel,attr,val)=>{const el=document.querySelector(sel); if(el) el.setAttribute(attr,val);};
+  put('meta[property="og:title"]','content',t);
+  put('meta[name="twitter:title"]','content',t);
+  put('meta[name="description"]','content',d);
+  put('meta[property="og:description"]','content',d);
+  put('meta[name="twitter:description"]','content',d);
+  if (p.img){ const img = new URL(p.img, location.href).href;
+    put('meta[property="og:image"]','content',img);
+    put('meta[name="twitter:image"]','content',img); }
+  const canon = location.origin + location.pathname + '?id=' + id;
+  put('link[rel="canonical"]','href',canon);
+  put('meta[property="og:url"]','content',canon);
+}
+
 
 /* تلات لقطات من نفس الصورة: كاملة + زوم + تفصيلة */
 const views = [
@@ -647,6 +684,7 @@ if (favBtn){
     pimg.src = d.img; pimg.alt = d.name;
     document.getElementById('pchip').textContent = d.cat + ' · ' + (d.sub||'');
     document.getElementById('pname').textContent = d.name;
+    setMeta(d);
     document.getElementById('pprice').textContent = 'EGP ' + d.price;
     document.getElementById('pdesc').textContent = d.descr || '';
     const gal = (d.images && d.images.length) ? d.images.slice(0,6) : null;
