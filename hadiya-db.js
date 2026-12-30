@@ -123,10 +123,45 @@ const HAD = (function () {
 
   async function updateMyProfile(o) {
     const { error } = await client.rpc('update_my_profile', {
-      p_name: o.name || null, p_phone: clean(o.phone) || null, p_email: o.email || null
+      p_name: o.name || null, p_phone: clean(o.phone) || null, p_email: o.email || null,
+      p_address: o.address || null, p_gov: o.gov || null
     });
     if (error) throw new Error(errAr(error.message));
     await loadProfile();
+  }
+
+  /* ---------- بيانات الطلب المحفوظة ---------- */
+  const LS_CHECKOUT = 'hadiya-checkout';
+  async function saveCheckoutInfo(o) {
+    const info = { name: o.name || '', phone: clean(o.phone) || '', address: o.address || '', gov: o.gov || '' };
+    try { localStorage.setItem(LS_CHECKOUT, JSON.stringify(info)); } catch (e) {}
+    if (_user) {
+      try {
+        const { error } = await client.rpc('update_my_profile', {
+          p_name: info.name || null, p_phone: info.phone || null, p_email: null,
+          p_address: info.address || null, p_gov: info.gov || null
+        });
+        if (!error) await loadProfile();
+      } catch (e) {}
+    }
+    return info;
+  }
+  async function checkoutInfo() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(LS_CHECKOUT) || 'null'); } catch (e) {}
+    if (!_profile && _user) await loadProfile();
+    const p = _profile || {};
+    return {
+      name: p.name || (saved && saved.name) || '',
+      phone: p.phone || (saved && saved.phone) || '',
+      address: p.address || (saved && saved.address) || '',
+      gov: p.gov || (saved && saved.gov) || ''
+    };
+  }
+  async function salesReport(from, to) {
+    const { data, error } = await client.rpc('sales_report', { p_from: from || null, p_to: to || null });
+    if (error) throw new Error(errAr(error.message));
+    return data || null;
   }
 
   /* ---------- المنتجات ---------- */
@@ -467,6 +502,7 @@ const HAD = (function () {
     cleanPhone: clean, isPhone: isPhone,
     user: user, profile: profile, role: role, isAdmin: isAdmin, isVendor: isVendor, displayName: displayName,
     signUp: signUp, signIn: signIn, signOut: signOut, updateMyProfile: updateMyProfile,
+    saveCheckoutInfo: saveCheckoutInfo, checkoutInfo: checkoutInfo, salesReport: salesReport,
     products: products, product: product,
     cartItems: cartItems, cartAdd: cartAdd, cartSetQty: cartSetQty, cartRemove: cartRemove,
     cartClear: cartClear, cartCount: cartCount, cartTotal: cartTotal, paintBadge: paintBadge,

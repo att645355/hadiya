@@ -561,7 +561,7 @@ main.paid .done{margin:0; width:100%}
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=7"></script>
+<script src="hadiya-db.js?v=8"></script>
 <script>
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
@@ -614,12 +614,19 @@ const paint = ()=>{
     }
   }catch(e){}
   await refreshShip();
-  const pr = HAD.profile();
-  if (pr){
-    const fn = document.getElementById('fname'), fp = document.getElementById('fphone');
-    if (fn && !fn.value) fn.value = pr.name || '';
-    if (fp && !fp.value) fp.value = pr.phone || '';
-  }
+  try{
+    const info = await HAD.checkoutInfo();
+    if (info){
+      const fn = document.getElementById('fname'), fp = document.getElementById('fphone'), fa = document.getElementById('faddr');
+      const fg = document.getElementById('fgov');
+      if (fn && !fn.value) fn.value = info.name || '';
+      if (fp && !fp.value) fp.value = info.phone || '';
+      if (fa && !fa.value) fa.value = info.address || '';
+      if (fg && info.gov && Array.prototype.some.call(fg.options, function(o){ return o.value === info.gov; })){
+        fg.value = info.gov; refreshShip();
+      }
+    }
+  }catch(e){}
 })();
 
 /* الشحن حسب المحافظة */
@@ -691,6 +698,7 @@ document.getElementById('place').onclick = async ()=>{
   try{
     const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
       ship_name:'توصيل', ship_cost:shipCost, pay:payName, coupon: couponCode || null });
+    try{ await HAD.saveCheckoutInfo({ name:name, phone:phone, address:addr, gov:gov }); }catch(e){}
     document.getElementById('dnum').textContent = res.code;
     const dt = document.getElementById('dtrack'); if (dt) dt.href = 'track.html?code=' + encodeURIComponent(res.code);
     document.getElementById('dline').textContent = 'الشحن إلى ' + gov + (shipFree ? ' (مجاني)' : ' (' + money(shipCost) + ')') + ' · الدفع: ' + payName + ' · الإجمالي ' + money(res.total);
