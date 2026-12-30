@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /account.html
+Disallow: /login.html
+Disallow: /vendor.html
+Disallow: /track.html
+
+Sitemap: https://att645355.github.io/hadiya/sitemap.xml

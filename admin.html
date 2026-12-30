@@ -182,6 +182,10 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
 
 <main>
   <section id="p-over" class="on">
+    <div class="row between" style="margin:6px 0 12px">
+      <h2 class="sec" style="margin:0">نظرة عامة</h2>
+      <button class="btn alt mini" id="backupBtn">نسخة احتياطية JSON</button>
+    </div>
     <div class="stats" id="stats"></div>
     <h2 class="sec">آخر الطلبات</h2>
     <div id="latest"></div>
@@ -340,7 +344,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=8"></script>
+<script src="hadiya-db.js?v=9"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -544,6 +548,34 @@ document.addEventListener('change', async function(e){
     }catch(e){ $('#mHint').textContent = e.message; }
   };
 
+
+  /* ---------- نسخة احتياطية ---------- */
+  const backupBtn = $('#backupBtn');
+  if (backupBtn) backupBtn.onclick = async function(){
+    backupBtn.disabled = true;
+    try{
+      const res = await Promise.all([
+        HAD.allProducts(), HAD.allOrders(), HAD.coupons(),
+        HAD.client.from('reviews').select('*').order('created_at', { ascending: false }),
+        HAD.adminUsers()
+      ]);
+      const rev = res[3] && res[3].data ? res[3].data : [];
+      const data = {
+        site: 'hadiya', exported_at: new Date().toISOString(),
+        products: res[0] || [], orders: res[1] || [], coupons: res[2] || [],
+        reviews: rev, users: res[4] || []
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hadiya-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 4000);
+      toast('اتنزلت النسخة الاحتياطية', true);
+    }catch(e){ toast(e.message, false); }
+    backupBtn.disabled = false;
+  };
 
   /* ---------- التقرير ---------- */
   let REP = null;

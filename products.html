@@ -348,7 +348,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=8"></script>
+<script src="hadiya-db.js?v=9"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -428,6 +428,8 @@ let curCat = null, curSub = null, level = 1;   /* أول ما تفتح الصف�
 /* بيرسم الشبكة: قسم + قسم فرعي، أو نتايج بحث */
 let onlyStock = false;
 const stockOf = p => (p && p.stock != null) ? Number(p.stock) : null;
+const src200 = u => (u && String(u).indexOf('images/products/') === 0 && /\.webp$/.test(u)) ? String(u).replace(/\.webp$/, '-200.webp') : null;
+const srcsetOf = p => { const s = src200(p.img); return s ? ' srcset="' + s + ' 200w, ' + p.img + ' 400w" sizes="(max-width:560px) 46vw, 300px"' : ''; };
 const sortVal = ()=> (document.getElementById('fsort')||{}).value || 'def';
 function drawProducts(cat, sub, q){
   const term = (q||'').trim().toLowerCase();
@@ -449,7 +451,7 @@ function drawProducts(cat, sub, q){
   grid.innerHTML = list.map(p=>{
     const st = stockOf(p), out = st !== null && st <= 0;
     return '<a class="card'+(out?' out':'')+'" data-cat="'+p.cat+'" href="product.html?id='+(p.slug||String(p.img||'').split('/').pop().replace('.webp',''))+'">'+
-    '<span class="pic"><img src="'+p.img+'" alt="'+p.name+'" width="400" height="400" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')"></span>'+
+    '<span class="pic"><img src="'+p.img+'"'+srcsetOf(p)+' alt="'+p.name+'" width="400" height="400" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')"></span>'+
     (out?'<span class="oos">خلص من المخزن</span>':'')+
     '<span class="tide"></span><span class="gloss"></span>'+
     '<span class="meta"><span class="nm">'+p.name+'</span><span class="pr">EGP '+p.price+'</span></span></a>';

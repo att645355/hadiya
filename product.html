@@ -543,7 +543,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=8"></script>
+<script src="hadiya-db.js?v=9"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -685,7 +685,7 @@ function paintRelated(p){
   box.innerHTML = pool.map(x=>{
     const slug = (x.img.match(/p\d+/)||[''])[0];
     return '<a class="rcard" href="product.html?id='+encodeURIComponent(slug)+'">'+
-      '<span class="rimg"><img src="'+x.img+'" alt="'+x.name+'" loading="lazy"></span>'+
+      '<span class="rimg"><img src="'+x.img+'"'+((x.img&&String(x.img).indexOf('images/products/')===0&&/\.webp$/.test(x.img))?' srcset="'+String(x.img).replace(/\.webp$/,'-200.webp')+' 200w, '+x.img+' 400w" sizes="160px"':'')+' alt="'+x.name+'" loading="lazy" decoding="async"></span>'+
       '<span class="rname">'+x.name+'</span>'+
       '<span class="rprice">EGP '+x.price+'</span></a>';
   }).join('');
