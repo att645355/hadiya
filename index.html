@@ -6,6 +6,7 @@
 <title>هدية — HADIYA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="images/head-ref.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -297,9 +298,9 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   </div>
 
   <div class="char-glow" id="charglow"></div>
-  <div class="char-wrap" id="charwrap"><div class="inner"><img class="char" src="images/head-ref.webp" alt=""></div></div>
+  <div class="char-wrap" id="charwrap"><div class="inner"><img class="char" src="images/head-ref.webp" alt="" fetchpriority="high" decoding="async"></div></div>
 
-  <div class="namewrap" id="namewrap"><img class="sitename" src="images/name.webp" alt="هدية"></div>
+  <div class="namewrap" id="namewrap"><img class="sitename" src="images/name.webp" alt="هدية" decoding="async"></div>
 
   <canvas id="drip"></canvas>
   <div class="grain"></div>
@@ -352,8 +353,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
 
 <div id="load">HADIYA</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=3"></script>
+<!-- بيانات الموقع بتتحمّل بعد أول رسم الشاشة (مش بتوقف الصفحة) -->
 <script>
 /* =========================================================
    HADIYA
@@ -377,7 +377,7 @@ const charglow = document.getElementById('charglow');
    the band: the reference's own pixels, kept alive
    ========================================================= */
 const BB = { x0:0.3120, x1:0.7260, y0:0.2700, y1:1.0000 };   /* band box inside head-ref.png */
-const bandMaskSrc = new Image(); bandMaskSrc.src = 'images/band-mask.png';
+const bandMaskSrc = new Image(); bandMaskSrc.src = 'images/band-mask.webp';
 let flowTex = null, bandOff = null, bctx2 = null, maskSmall = null, bandFoot = null;
 
 function makeFlowTex(){
@@ -505,7 +505,7 @@ function size(){
   }
   ctx.setTransform(DPR,0,0,DPR,0,0);
   fctx.setTransform(DPR,0,0,DPR,0,0);
-  makeStars(); measure();
+  makeStars(); measure(); buildGrads();
 }
 function measure(){
   const prev = charw.style.transform;
@@ -662,7 +662,6 @@ function drawMass(t, offX, offY){
 
   /* it sits on the skin: a soft contact shadow, then the body */
   ctx.save();
-  ctx.filter      = 'blur(' + Math.max(1.5, bw*0.005) + 'px)';
   ctx.shadowColor = 'rgba(20,0,40,.38)';
   ctx.shadowBlur  = Math.max(8, bw*0.024);
   ctx.shadowOffsetX = Math.max(2, bw*0.007);
@@ -689,9 +688,8 @@ function drawMass(t, offX, offY){
   /* soft highlight down the lit side of the band */
   ctx.save();
   ctx.clip(innerPath);
-  ctx.filter = 'blur(' + Math.max(2, bw*0.010) + 'px)';
-  ctx.strokeStyle = 'rgba(255,206,232,.40)';
-  ctx.lineWidth = Math.max(3, bw*0.016);
+  ctx.strokeStyle = 'rgba(255,206,232,.20)';
+  ctx.lineWidth = Math.max(6, bw*0.030);
   ctx.beginPath();
   for (let i=0;i<=30;i++){
     const v = i/30;
@@ -711,7 +709,6 @@ function drawMass(t, offX, offY){
     const xx = bx + bw*x;
     i? ctx.lineTo(xx,y) : ctx.moveTo(xx,y);
   }
-  ctx.filter = 'blur(1px)';
   ctx.strokeStyle = 'rgba(255,246,252,.42)';
   ctx.lineWidth = Math.max(2, bw*0.006);
   ctx.stroke();
@@ -731,6 +728,35 @@ function foldPath(yTop, amp, slope, t, off){
   for (let x=-90; x<=W+90; x+=7){
     const y = yTop + waveAt(x + off, t)*amp + slope*(x - W/2);
     x === -90 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  }
+}
+
+let foldGrads = null, bandGrads = null;
+function buildGrads(){
+  const hgt = Math.min(H*0.36, 350);
+  const YS = [1.06, 0.985, 0.895, 0.775, 0.660, 0.505, 0.345, 0.165];
+  const N = YS.length;
+  foldGrads = []; bandGrads = [];
+  for (let i=0;i<N;i++){
+    const fr = i/(N-1), yTop = H - hgt*YS[i];
+    const g = ctx.createLinearGradient(0, yTop - 30, 0, yTop + hgt*0.30);
+    g.addColorStop(0.00, 'rgba(255,'+Math.round(132+26*fr)+','+Math.round(192+18*fr)+',1)');
+    g.addColorStop(0.10, 'rgba(255,'+Math.round(56+24*fr)+',150,1)');
+    g.addColorStop(0.30, 'rgba('+Math.round(232-16*fr)+',0,116,1)');
+    g.addColorStop(0.62, 'rgba('+Math.round(168-18*fr)+',0,78,1)');
+    g.addColorStop(1.00, 'rgba('+Math.round(112-10*fr)+',0,52,1)');
+    foldGrads.push(g);
+    const seed = i*1.7 + 0.6, row = [];
+    for (const [wdt,R,G,B] of [[22,255,60,152],[9,255,110,184],[3.4,255,186,222],[1.7,255,252,255]]){
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      for (let q=0; q<=10; q++){
+        const u = q/10;
+        const a = 0.16 + 0.84*Math.pow(Math.abs(Math.sin(u*4.7 + seed)), 1.5);
+        grad.addColorStop(u, 'rgba('+R+','+G+','+B+','+a.toFixed(3)+')');
+      }
+      row.push(grad);
+    }
+    bandGrads.push(row);
   }
 }
 
@@ -782,13 +808,7 @@ function drawFloor(t){
     ctx.lineTo(-90, H+90);
     ctx.closePath();
 
-    const g = ctx.createLinearGradient(0, yTop - 30, 0, yTop + hgt*0.30);
-    g.addColorStop(0.00, 'rgba(255,'+Math.round(132+26*fr)+','+Math.round(192+18*fr)+',1)');
-    g.addColorStop(0.10, 'rgba(255,'+Math.round(56+24*fr)+',150,1)');
-    g.addColorStop(0.30, 'rgba('+Math.round(232-16*fr)+',0,116,1)');
-    g.addColorStop(0.62, 'rgba('+Math.round(168-18*fr)+',0,78,1)');
-    g.addColorStop(1.00, 'rgba('+Math.round(112-10*fr)+',0,52,1)');
-    ctx.fillStyle = g;
+    ctx.fillStyle = foldGrads[i];
     ctx.fill();
 
     /* glossy banding along the crest, clipped to this fold */
@@ -800,34 +820,20 @@ function drawFloor(t){
     ctx.clip();
 
     /* specular that comes and goes along the crest */
-    const bands = [
-      [ 22, 255, 60, 152 ],
-      [  9, 255,110,184 ],
-      [  3.4,255,186,222 ],
-      [  1.7,255,252,255 ]
-    ];
-    const seed = i*1.7 + 0.6;
-    for (const [wdt, R, G, B] of bands){
-      const grad = ctx.createLinearGradient(0, 0, W, 0);
-      for (let q=0; q<=10; q++){
-        const u = q/10;
-        const a = 0.16 + 0.84*Math.pow(Math.abs(Math.sin(u*4.7 + seed)), 1.5);
-        grad.addColorStop(u, 'rgba('+R+','+G+','+B+','+a.toFixed(3)+')');
-      }
+    const widths = [22, 9, 3.4, 1.7];
+    for (let bi=0; bi<4; bi++){
       foldPath(yTop, amp, slope, t, i*151);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = wdt;
+      ctx.strokeStyle = bandGrads[i][bi];
+      ctx.lineWidth = widths[bi];
       ctx.stroke();
     }
 
     /* dark trough just under the crest */
     ctx.translate(0, 30 + 10*fr);
     foldPath(yTop, amp, slope, t, i*151);
-    ctx.strokeStyle = 'rgba(120,0,60,.16)';
-    ctx.lineWidth = 10;
-    ctx.filter = 'blur(7px)';
+    ctx.strokeStyle = 'rgba(120,0,60,.10)';
+    ctx.lineWidth = 16;
     ctx.stroke();
-    ctx.filter = 'none';
     ctx.restore();
   }
 
@@ -839,7 +845,6 @@ function drawFloor(t){
     foldPath(y0, 0.5, sl, t*1.1);
     ctx.strokeStyle = 'rgba(255,206,232,.26)';
     ctx.lineWidth = 4.5 - k;
-    ctx.filter = 'blur(1.2px)';
     ctx.stroke();
     ctx.translate(0, 3.2);
     foldPath(y0, 0.5, sl, t*1.1);
@@ -851,7 +856,6 @@ function drawFloor(t){
 
   /* drifting gloss */
   ctx.save();
-  ctx.filter = 'blur(26px)';
   for (let k=0;k<3;k++){
     const ph = ((t*0.035 + k*0.35) % 1);
     const cx = -W*0.25 + ph*W*1.5;
@@ -861,7 +865,6 @@ function drawFloor(t){
     ctx.fillStyle = sg;
     ctx.beginPath(); ctx.ellipse(cx, H-hgt*0.45, W*0.12, hgt*0.24, 0, 0, 6.2832); ctx.fill();
   }
-  ctx.filter = 'none';
   ctx.restore();
 
   ctx.restore();
@@ -913,7 +916,7 @@ function drawDrip(t){
    loop
    ========================================================= */
 const t0 = performance.now();
-let lastHeal = 0;
+let lastHeal = 0, lastDraw = 0;
 function frame(now){
   if (document.hidden){ requestAnimationFrame(frame); return; }
   if (base.width < 20 && now - lastHeal > 400){ lastHeal = now; size(); }
@@ -930,8 +933,7 @@ function frame(now){
   namewrap.style.transform = 'translate3d(' + (px*9).toFixed(2) + 'px,' + (py*6).toFixed(2) + 'px,0)';
 
 
-  drawStars(t);
-  drawDrip(t);
+  if (now - lastDraw > 46){ lastDraw = now; drawStars(t); drawDrip(t); }
   requestAnimationFrame(frame);
 }
 
@@ -979,6 +981,21 @@ cartNum();
 addEventListener('pageshow', cartNum);
 addEventListener('focus', cartNum);
 </script>
-<script>HAD.ready().then(function(){ HAD.paintBadge(); });</script>
+<script>
+/* تحميل طبقة البيانات بعد ما الصفحة تخلص ترسم — عدّاد السلة شغّال من غيرها */
+function loadDB(){
+  if (window.HAD) { HAD.ready().then(function(){ HAD.paintBadge(); }); return; }
+  var a = document.createElement('script');
+  a.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  a.onload = function(){
+    var b = document.createElement('script'); b.src = 'hadiya-db.js?v=4';
+    b.onload = function(){ try{ HAD.ready().then(function(){ HAD.paintBadge(); }); }catch(e){} };
+    document.head.appendChild(b);
+  };
+  document.head.appendChild(a);
+}
+if ('requestIdleCallback' in window) requestIdleCallback(loadDB, {timeout:2500});
+else setTimeout(loadDB, 1200);
+</script>
 </body>
 </html>
