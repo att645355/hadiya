@@ -113,21 +113,12 @@ body{
 .vig{position:absolute; inset:0; z-index:9; pointer-events:none;
   background:radial-gradient(ellipse 92% 82% at 40% 46%, transparent 42%, rgba(2,4,14,.5) 84%, rgba(2,4,14,.8) 100%)}
 
-/* ================= brand ================= */
-.brand{position:fixed; z-index:20; top:24px; left:50%; transform:translateX(-50%) translateY(-10px);
-  text-align:center; pointer-events:none; opacity:0;
-  transition:opacity 1.3s ease .4s, transform 1.3s cubic-bezier(.2,.8,.2,1) .4s}
-body.ready .brand{opacity:1; transform:translateX(-50%) translateY(0)}
-.brand .row{display:flex; align-items:center; justify-content:center; gap:11px}
-.brand .ar{font-size:31px; font-weight:900; line-height:1; letter-spacing:-.02em;
-  background:linear-gradient(180deg,#ffffff 12%,#a6cdf4 100%); -webkit-background-clip:text; background-clip:text;
-  color:transparent; filter:drop-shadow(0 0 30px rgba(160,220,255,.5))}
-.brand .star{width:6px; height:6px; border-radius:50%; background:var(--pink);
-  box-shadow:0 0 18px 5px rgba(255,45,132,.8); margin-bottom:13px}
-.brand .lat{font-family:"Inter",sans-serif; font-size:10px; font-weight:500; letter-spacing:.66em;
-  text-indent:.66em; color:#7ea6cb; margin-top:11px}
-.brand .line{width:1px; height:24px; margin:15px auto 0;
-  background:linear-gradient(180deg,rgba(170,225,255,.55),transparent)}
+/* ================= big vertical name in the light ================= */
+.namewrap{position:fixed; z-index:12; right:19%; top:4%; height:72vh; pointer-events:none; will-change:transform}
+.namewrap img{height:100%; width:auto; display:block; opacity:0; transform:translateY(18px) scale(.97);
+  transition:opacity 1.5s ease .45s, transform 1.6s cubic-bezier(.2,.8,.2,1) .45s;
+  filter:drop-shadow(0 0 34px rgba(70,170,255,.40)) drop-shadow(0 22px 46px rgba(0,0,0,.55))}
+body.ready .namewrap img{opacity:1; transform:translateY(0) scale(1)}
 
 /* ================= dock ================= */
 .dock{position:fixed; z-index:20; left:50%; bottom:28px; transform:translate(-50%,18px);
@@ -166,16 +157,11 @@ body.ready .foot{opacity:1; transform:translateY(0)}
 .gi .logo svg{width:100%; height:100%; display:block}
 .gi .logo .f{fill:#f4faff}
 .gi .logo .s{fill:none; stroke:#f4faff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-.gi .crack{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible}
 .gi .spec{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.80;
   background:
     radial-gradient(96% 60% at 16% 0%, rgba(255,255,255,.70), rgba(255,255,255,0) 50%),
     radial-gradient(54% 40% at 86% 100%, rgba(255,255,255,.14), rgba(255,255,255,0) 64%),
     linear-gradient(124deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.30) 34%, rgba(255,255,255,.03) 41%, rgba(255,255,255,0) 52%)}
-.gi .crack .ckd{stroke:rgba(26,0,14,.46); stroke-width:1.5; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round}
-.gi .crack .ck{stroke:rgba(238,248,255,.80); stroke-width:.8; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round;
-  filter:drop-shadow(0 0 1.6px rgba(255,110,165,.5))}
-.gi .crack .ck2{stroke:rgba(238,248,255,.40); stroke-width:.7; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round}
 @media (max-width:900px){
   .foot{right:14px; bottom:96px; gap:10px}
   .gi{width:54px; height:54px; border-radius:18px}
@@ -208,10 +194,7 @@ body.ready .foot{opacity:1; transform:translateY(0)}
 @media (max-width:900px){
   :root{--char-h:72vh; --char-left:3vw}
   .halo{--mw:calc(var(--char-h)*0.64)}
-  .brand{top:18px}
-  .brand .ar{font-size:24px}
-  .brand .lat{font-size:8.5px; letter-spacing:.52em; text-indent:.52em; margin-top:8px}
-  .brand .line{height:16px; margin-top:10px}
+  .namewrap{right:1.5%; top:3%; height:30vh}
   .dock{bottom:16px; padding:5px}
   .dock button{font-size:12px; padding:8px 12px}
   .stage{width:60%}
@@ -249,16 +232,12 @@ body.ready .foot{opacity:1; transform:translateY(0)}
   <div class="char-glow" id="charglow"></div>
   <div class="char-wrap" id="charwrap"><div class="inner"><img class="char" src="images/head-ref.png" alt=""></div></div>
 
+  <div class="namewrap" id="namewrap"><img class="sitename" src="images/name.webp" alt="هدية"></div>
+
   <canvas id="drip"></canvas>
   <div class="grain"></div>
   <div class="vig"></div>
 </div>
-
-<header class="brand">
-  <div class="row"><span class="ar">هدية</span><span class="star"></span></div>
-  <div class="lat">HADIYA</div>
-  <div class="line"></div>
-</header>
 
 <nav class="dock" id="dock">
   <button class="on">المتجر</button>
@@ -273,19 +252,16 @@ body.ready .foot{opacity:1; transform:translateY(0)}
   <a class="gi" data-net="ig" href="#" aria-label="Instagram">
     <canvas></canvas>
     <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle class="s" cx="12" cy="12" r="4.1"/><circle class="f" cx="17.1" cy="6.9" r="1.25"/></svg></span>
-    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ckd" fill="none"/><path class="ck" fill="none"/><path class="ck2" fill="none"/></svg>
     <span class="spec"></span>
   </a>
   <a class="gi" data-net="fb" href="#" aria-label="Facebook">
     <canvas></canvas>
     <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.84.23-1.41 1.44-1.41h1.55V5.2c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.0H8.05v2.9h2.5V21h3.05Z"/></svg></span>
-    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ckd" fill="none"/><path class="ck" fill="none"/><path class="ck2" fill="none"/></svg>
     <span class="spec"></span>
   </a>
   <a class="gi" data-net="wa" href="#" aria-label="WhatsApp">
     <canvas></canvas>
     <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M20.2 11.9a8.2 8.2 0 0 1-12.1 7.2L3.9 20.2l1.1-4.1A8.2 8.2 0 1 1 20.2 11.9Z"/><path class="f" d="M9.1 7.6c-.2 0-.5.07-.72.35-.24.28-.9.87-.9 2.1s.92 2.42 1.05 2.6c.13.18 1.79 2.83 4.4 3.86 2.17.85 2.61.68 3.08.63.47-.05 1.52-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.16-.5-.29-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.18-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.51-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.06-.13-.58-1.4-.79-1.9-.2-.5-.41-.43-.57-.44h-.45Z"/></svg></span>
-    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ckd" fill="none"/><path class="ck" fill="none"/><path class="ck2" fill="none"/></svg>
     <span class="spec"></span>
   </a>
 </footer>
@@ -318,6 +294,7 @@ const fctx  = fxC.getContext('2d');
 const charw = document.getElementById('charwrap');
 const charInner = document.querySelector('.char-wrap .inner');
 const halo  = document.getElementById('halo');
+const namewrap = document.getElementById('namewrap');
 const stage = document.getElementById('stage');
 const sky   = document.querySelector('.sky');
 const charglow = document.getElementById('charglow');
@@ -840,32 +817,23 @@ function drawFloor(t){
 }
 
 /* =========================================================
-   footer glass icons — cracked glass, blood crawling inside
+   footer glass icons — whole glass, the sea's blood seeping in and creeping inside
    ========================================================= */
 const gicons = [...document.querySelectorAll('.gi')].map(el => {
   const c = el.querySelector('canvas');
   return { el, c, x: c.getContext('2d'), net: el.dataset.net, w:0, h:0,
-           runs:[], drops:[], bump:[], mouths:[], built:false };
+           runs:[], bump:[], mouths:[], built:false };
 });
 
-/* fractures: [ main path, branch paths, mouth x, mouth y ] — 0..100 box.
-   every crack sits in the lower half: the blood comes up out of the sea, not down from the sky */
+/* entry points [x,y] on the rim of the glass, 0..100 box — the glass stays whole,
+   the sea soaks in through the edges and creeps up inside */
 const FRAC = [
   /* instagram */
-  [['M76 100 L70 93 L73 86 L66 78','M70 93 L81 96',76,100],
-   ['M28 100 L32 92 L26 85','M32 92 L40 89',28,100],
-   ['M0 66 L10 64 L18 71','M10 64 L14 55',0,66],
-   ['M100 60 L90 62 L82 56','M90 62 L86 71',100,60]],
+  [[76,100],[28,100],[0,66],[100,60]],
   /* facebook */
-  [['M14 80 L22 78 L28 85','M22 78 L26 69',14,80],
-   ['M86 80 L78 78 L72 85','M78 78 L74 69',86,80],
-   ['M42 99 L46 91 L40 84','M46 91 L54 88',42,99],
-   ['M68 96 L65 88 L69 81','M65 88 L57 85',68,96]],
+  [[0,80],[100,80],[42,100],[68,100]],
   /* whatsapp */
-  [['M18 76 L26 74 L32 81','M26 74 L30 65',18,76],
-   ['M84 76 L76 74 L70 81','M76 74 L72 65',84,76],
-   ['M46 99 L49 91 L44 84','M49 91 L57 88',46,99],
-   ['M72 95 L69 87 L72 80','M69 87 L61 84',72,95]]
+  [[0,76],[100,76],[46,100],[72,100]]
 ];
 
 let bloodSprite = null;
@@ -873,19 +841,19 @@ function makeBloodSprite(){
   const sz = 96, cv = document.createElement('canvas'); cv.width = cv.height = sz;
   const c = cv.getContext('2d');
   const g = c.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);
-  g.addColorStop(0,'rgba(208,0,58,.97)'); g.addColorStop(.46,'rgba(198,0,55,.93)');
-  g.addColorStop(.76,'rgba(152,0,40,.62)'); g.addColorStop(1,'rgba(120,0,30,0)');
+  g.addColorStop(0,'rgba(186,12,108,.96)'); g.addColorStop(.46,'rgba(152,18,94,.92)');
+  g.addColorStop(.76,'rgba(104,3,62,.62)'); g.addColorStop(1,'rgba(72,0,44,0)');
   c.fillStyle = g; c.beginPath(); c.arc(sz/2,sz/2,sz/2,0,6.2832); c.fill();
   const rnd = mkRand(77);
   for (let i=0;i<5;i++){
     const a = rnd()*6.2832, rr = rnd()*sz*0.24;
     const bx = sz/2+Math.cos(a)*rr, by = sz/2+Math.sin(a)*rr, br = sz*0.16+rnd()*sz*0.16;
     const g2 = c.createRadialGradient(bx,by,0,bx,by,br);
-    g2.addColorStop(0,'rgba(92,0,22,.22)'); g2.addColorStop(1,'rgba(92,0,22,0)');
+    g2.addColorStop(0,'rgba(64,0,40,.22)'); g2.addColorStop(1,'rgba(64,0,40,0)');
     c.fillStyle = g2; c.beginPath(); c.arc(bx,by,br,0,6.2832); c.fill();
   }
   const g3 = c.createRadialGradient(sz*0.40,sz*0.36,0,sz*0.40,sz*0.36,sz*0.26);
-  g3.addColorStop(0,'rgba(255,150,190,.22)'); g3.addColorStop(1,'rgba(255,150,190,0)');
+  g3.addColorStop(0,'rgba(232,120,172,.20)'); g3.addColorStop(1,'rgba(232,120,172,0)');
   c.fillStyle = g3; c.beginPath(); c.arc(sz*0.40,sz*0.36,sz*0.26,0,6.2832); c.fill();
   return cv;
 }
@@ -894,21 +862,16 @@ function mkRand(seed){ let s = seed>>>0; return ()=>{ s = (s*1664525 + 101390422
 
 gicons.forEach((g,i)=>{
   const fr = FRAC[i % FRAC.length];
-  const sv = g.el.querySelector('.crack');
-  const mains = fr.map(f=>f[0]).join(' '), br = fr.map(f=>f[1]).join(' ');
-  sv.querySelector('.ckd').setAttribute('d', mains);
-  sv.querySelector('.ck').setAttribute('d', mains);
-  sv.querySelector('.ck2').setAttribute('d', br);
-  g.mouths = fr.map(f=>[f[2], f[3]]);
+  g.mouths = fr.map(f=>[f[0], f[1]]);
 
   const rnd = mkRand(9137 + i*4421);
   g.bump = Array.from({length:29}, ()=> rnd()*2-1);
-  g.runs = []; g.drops = [];
+  g.runs = [];
 
   for (const f of fr){
     for (let k=0;k<(i===0?2:1);k++){
-      let x = f[2] + (rnd()-.5)*5, y = f[3] + (rnd()-.5)*5;
-      let ang = Math.atan2(50 - f[3], 50 - f[2]) + (rnd()-.5)*0.9;
+      let x = f[0] + (rnd()-.5)*5, y = f[1] + (rnd()-.5)*5;
+      let ang = Math.atan2(50 - f[1], 50 - f[0]) + (rnd()-.5)*0.9;
       const pts = [{x:x, y:y, br:false}];
       const n = 14 + Math.floor(rnd()*10);
       for (let s2=0;s2<n;s2++){
@@ -925,14 +888,6 @@ gicons.forEach((g,i)=>{
           x = 50 + Math.cos(a2)*21; y = 50 + Math.sin(a2)*21;
         }
         pts.push({x:x, y:y, br:false});
-        if (rnd() < .18) g.drops.push({x: x+(rnd()-.5)*11, y: y+(rnd()-.5)*11, run:g.runs.length, at: s2/n, r: 0.9 + rnd()*2.0});
-        if (rnd() < .11){                     /* a splatter jump: it lands somewhere else and keeps creeping */
-          const a3 = rnd()*6.2832, rr = 31 + rnd()*20;
-          const nx = Math.max(5, Math.min(95, 50+Math.cos(a3)*rr));
-          const ny = Math.max(4, Math.min(96, 50+Math.sin(a3)*rr));
-          pts.push({x:nx, y:ny, br:true});
-          g.drops.push({x:nx, y:ny, run:g.runs.length, at: s2/n, r: 1.4 + rnd()*2.4});
-        }
       }
       g.runs.push({pts, delay: .6 + rnd()*4.6, dur: 5.4 + rnd()*4.6, w0: 1.9 + rnd()*2.6});
     }
@@ -975,7 +930,7 @@ function drawIcons(t){
       let pr = Math.min(1, Math.max(0,(t - r.delay)/r.dur));
       if (pr <= 0) return;
       /* arrives in bursts: it pushes, stalls, pushes again */
-      if (pr < 1) pr = Math.max(0, pr - 0.07*(0.5 + 0.5*Math.sin(t*4.7 + ri*2.3)));
+      if (pr < 1) pr = Math.max(0, pr - 0.035*(0.5 + 0.5*Math.sin(t*2.9 + ri*2.3)));
       const n = r.pts.length, vis = (n-1)*pr, full = Math.floor(vis);
       x.beginPath();
       for (let i=0;i<=full;i++){
@@ -991,10 +946,18 @@ function drawIcons(t){
         x.lineTo((a.x+(b.x-a.x)*f)*S, (a.y+(b.y-a.y)*f)*S);
       }
       const rad = Math.max(2.2, r.w0*S*2.6);
+      /* the finger is one soft continuous line under the volume blobs, so it reads as liquid, not beads */
+      x.save();
+      x.globalAlpha = .42;
+      x.strokeStyle = 'rgba(150,18,92,1)';
+      x.lineWidth = rad*0.90;
+      x.shadowColor = 'rgba(150,18,92,.95)'; x.shadowBlur = rad*1.05;
+      x.stroke();
+      x.restore();
       for (let i=0;i<=full;i+=3){
         const q = r.pts[i];
-        const rr = rad*(0.90 + 0.18*Math.abs(g.bump[i % 29]));
-        x.globalAlpha = .90;
+        const rr = rad*(0.80 + 0.16*Math.abs(g.bump[i % 29]));
+        x.globalAlpha = .80;
         x.drawImage(bloodSprite, q.x*S-rr, q.y*S-rr, rr*2, rr*2);
       }
       if (full < n-1){
@@ -1004,14 +967,6 @@ function drawIcons(t){
       }
       x.globalAlpha = 1;
     });
-    for (const d of g.drops){
-      const r = g.runs[d.run]; if (!r) continue;
-      const pr = Math.min(1, Math.max(0,(t - r.delay)/r.dur));
-      if (pr <= d.at) continue;
-      const k = Math.min(1, (pr - d.at)*5);
-      const dr = Math.max(.5, d.r*S*k);
-      x.drawImage(bloodSprite, d.x*S-dr, d.y*S-dr, dr*2, dr*2);
-    }
     x.restore();
 
     /* ---- 3. the pool, rising slowly ---- */
@@ -1022,42 +977,42 @@ function drawIcons(t){
     x.save();
     bloodPath(x,g,t); x.clip();
     const gr = x.createLinearGradient(0,surf,0,h);
-    gr.addColorStop(0,'#ff2f6e'); gr.addColorStop(.12,'#c90036');
-    gr.addColorStop(.40,'#7d001e'); gr.addColorStop(1,'#33000b');
+    gr.addColorStop(0,'#b42c66'); gr.addColorStop(.12,'#9a0a50');
+    gr.addColorStop(.40,'#69023c'); gr.addColorStop(1,'#30001a');
     x.fillStyle = gr; x.fillRect(-2,surf-3,w+4,h+4);
 
     const ow = Math.max(26,w*1.30), oh = Math.max(30,h*1.9);
-    x.globalCompositeOperation = 'lighter'; x.globalAlpha = .55;
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = .12;
     const ph = ((t*0.115) % 1)*oh;
     for (let r=0;r<2;r++) x.drawImage(flowTex, -ow*0.16, surf + ph - oh + r*oh, ow, oh);
-    x.globalAlpha = .30;
+    x.globalAlpha = .06;
     const ph2 = ((t*0.058+0.42) % 1)*oh;
     for (let r=0;r<2;r++) x.drawImage(flowTex, -ow*0.40, surf + ph2 - oh + r*oh, ow, oh);
     x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     const sg = x.createLinearGradient(0,surf,0,surf+h*0.30);
-    sg.addColorStop(0,'rgba(255,120,175,.20)'); sg.addColorStop(1,'rgba(255,120,175,0)');
+    sg.addColorStop(0,'rgba(196,36,120,.07)'); sg.addColorStop(1,'rgba(196,36,120,0)');
     x.fillStyle = sg; x.fillRect(0,surf,w,h*0.30);
 
     const bg2 = x.createRadialGradient(w*0.5,h*1.02,0,w*0.5,h*1.02,w*0.62);
-    bg2.addColorStop(0,'rgba(255,80,140,.16)'); bg2.addColorStop(1,'rgba(255,70,130,0)');
+    bg2.addColorStop(0,'rgba(160,20,100,.10)'); bg2.addColorStop(1,'rgba(160,20,100,0)');
     x.fillStyle = bg2; x.fillRect(0,surf,w,h-surf);
 
     const wg = x.createLinearGradient(0,0,w,0);
-    wg.addColorStop(0,'rgba(24,0,12,.44)'); wg.addColorStop(.20,'rgba(24,0,12,0)');
-    wg.addColorStop(.80,'rgba(24,0,12,0)'); wg.addColorStop(1,'rgba(24,0,12,.44)');
+    wg.addColorStop(0,'rgba(30,0,20,.40)'); wg.addColorStop(.20,'rgba(30,0,20,0)');
+    wg.addColorStop(.80,'rgba(30,0,20,0)'); wg.addColorStop(1,'rgba(30,0,20,.40)');
     x.fillStyle = wg; x.fillRect(0,surf,w,h-surf);
 
     x.beginPath();
     for (let i=0;i<=28;i++){ const xx=-1+(w+2)*i/28; i ? x.lineTo(xx,surfAt(g,t,i)) : x.moveTo(xx,surfAt(g,t,i)); }
-    x.strokeStyle = 'rgba(255,186,214,.86)'; x.lineWidth = 1.3; x.stroke();
+    x.strokeStyle = 'rgba(228,126,172,.80)'; x.lineWidth = 1.3; x.stroke();
     x.restore();
 
-    /* ---- 4. a wet pulse where each crack lets blood in ---- */
+    /* ---- 4. a soft wet pulse where the glass drinks it in ---- */
     for (const [mx,my,ang] of g.mouths){
-      const rr = w*0.20, pulse = .35 + .25*Math.sin(t*1.7 + mx*0.05 + my*0.03);
+      const rr = w*0.17, pulse = .30 + .18*Math.sin(t*1.2 + mx*0.05 + my*0.03);
       const mg = x.createRadialGradient(mx*S,my*S,0,mx*S,my*S,rr);
-      mg.addColorStop(0,'rgba(255,95,150,'+(pulse*.9).toFixed(3)+')');
-      mg.addColorStop(1,'rgba(255,95,150,0)');
+      mg.addColorStop(0,'rgba(190,30,112,'+(pulse*.55).toFixed(3)+')');
+      mg.addColorStop(1,'rgba(190,30,112,0)');
       x.fillStyle = mg; x.beginPath(); x.arc(mx*S,my*S,rr,0,6.2832); x.fill();
     }
   }
@@ -1087,6 +1042,7 @@ function frame(now){
   halo.style.transform     = 'translate3d(' + (px*22).toFixed(2) + 'px,' + (py*14).toFixed(2) + 'px,0)';
   stage.style.transform    = 'translate3d(' + (px*-20).toFixed(2) + 'px,' + (py*-11).toFixed(2) + 'px,0)';
   sky.style.transform      = 'translate3d(' + (px*-30).toFixed(2) + 'px,' + (py*-19).toFixed(2) + 'px,0)';
+  namewrap.style.transform = 'translate3d(' + (px*9).toFixed(2) + 'px,' + (py*6).toFixed(2) + 'px,0)';
 
 
   drawStars(t);
