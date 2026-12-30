@@ -412,6 +412,12 @@ main.paid .done{margin:0; width:100%}
   .dock{width:calc(100vw - 26px); max-width:472px; min-width:0}
   .dock .nav, .dock .row{width:100%; justify-content:space-around}
 }
+/* ---------- الدفع والسلة فاضية: نص عريان من غير كارت ولا أيقونة ولا زر ---------- */
+.done.bare{background:none !important; box-shadow:none !important; border:0 !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important; padding:26px 4px !important}
+.done.bare .dring, .done.bare .gobtn, .done.bare svg{display:none !important}
+.done.bare h2{font-size:22px; margin:0 0 10px}
+.done.bare .dline{color:#a9c6de; font-size:13.5px}
 </style>
 </head>
 <body>
@@ -563,9 +569,9 @@ const paint = ()=>{
     document.getElementById('co').style.display='none';
     const d = document.getElementById('done');
     d.classList.add('on');
-    d.innerHTML = '<span class="dring" style="background:radial-gradient(circle at 50% 28%, rgba(255,120,190,.32), rgba(255,45,132,.10)); box-shadow:inset 0 0 0 1px rgba(255,150,200,.3), 0 0 38px rgba(255,45,132,.3)"><svg viewBox="0 0 24 24" style="width:32px;height:32px;fill:none;stroke:#ffd2e6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></span><h2>السلة فاضية</h2>'+
-      '<p class="dline">اختار حاجة من المتجر الأول وبعدين ارجع هنا.</p>'+
-      '<a class="gobtn" href="products.html">روح للمتجر</a>';
+    d.classList.add('bare');
+    d.innerHTML = '<h2>السلة فاضية</h2>'+
+      '<p class="dline">اختار حاجة من المتجر الأول وبعدين ارجع هنا.</p>';
     return;
   }
   itemsBox.innerHTML = CART.map(it=>
