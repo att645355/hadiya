@@ -631,8 +631,7 @@ document.getElementById('pprice').textContent = 'EGP ' + p.price;
 document.getElementById('pdesc').textContent = p.desc || '';
 setMeta(p);
 paintRelated(p);
-paintReviews(p.id);
-if (HAD.bumpViews) HAD.bumpViews(p.id);
+if (p.id){ paintReviews(p.id); if (HAD.bumpViews) HAD.bumpViews(p.id); }
 
 
 /* ---------- التقييمات والمشاهدات ---------- */
@@ -803,6 +802,7 @@ if (favBtn){
     if (!d) return;
     p.id = d.id; p.slug = d.slug; p.img = d.img; p.name = d.name; p.price = d.price;
     if (d.descr){ p.desc = d.descr; const pd=document.getElementById('pdesc'); if(pd) pd.textContent = d.descr; setMeta(p); }
+    if (d.id){ p.id = d.id; paintReviews(d.id); paintRelated(p); if (HAD.bumpViews) HAD.bumpViews(d.id); }
     p.cat = d.cat; p.sub = d.sub; p.desc = d.descr;
     pimg.src = d.img; pimg.alt = d.name;
     document.getElementById('pchip').textContent = d.cat + ' · ' + (d.sub||'');
