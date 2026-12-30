@@ -128,6 +128,9 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
   .card{padding:13px 14px; border-radius:17px; margin-bottom:9px}
   .tabs button{padding:8px 13px; font-size:12px}
 }
+
+/* موبايل: الكارت الفردي الأخير ياخد العرض كله بدل ما يسيب فراغ */
+@media(max-width:620px){ .stats > *:last-child:nth-child(odd){ grid-column:1/-1 } }
 </style>
 </head>
 <body>
