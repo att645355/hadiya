@@ -561,7 +561,7 @@ main.paid .done{margin:0; width:100%}
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=9"></script>
+<script src="hadiya-db.js?v=10"></script>
 <script>
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
@@ -576,7 +576,7 @@ document.body.classList.add('ready');
 /* ---------- السلة والطلب ---------- */
 let CART = [], sub = 0, shipCost = 0, shipFree = false, freeMin = 0, disc = 0, couponCode = '';
 const itemsBox = document.getElementById('sitems');
-const money = n => 'EGP ' + Number(n||0);
+const money = n => HAD.money(n);
 const paint = ()=>{
   document.getElementById('ssub').textContent = money(sub);
   document.getElementById('sship').textContent = shipFree ? 'مجاني' : money(shipCost);

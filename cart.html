@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>هدية | السلة</title>
-<meta name="description" content="سلة المشتريات في هدية — راجع منتجاتك والإجمالي قبل الدفع.">
+<meta name="description" content="السلة في هدية — راجع منتجاتك والإجمالي قبل الدفع.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://att645355.github.io/hadiya/cart.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="هدية">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="هدية | السلة">
-<meta property="og:description" content="سلة المشتريات في هدية — راجع منتجاتك والإجمالي قبل الدفع.">
+<meta property="og:description" content="السلة في هدية — راجع منتجاتك والإجمالي قبل الدفع.">
 <meta property="og:url" content="https://att645355.github.io/hadiya/cart.html">
 <meta property="og:image" content="https://att645355.github.io/hadiya/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="هدية | السلة">
-<meta name="twitter:description" content="سلة المشتريات في هدية — راجع منتجاتك والإجمالي قبل الدفع.">
+<meta name="twitter:description" content="السلة في هدية — راجع منتجاتك والإجمالي قبل الدفع.">
 <meta name="twitter:image" content="https://att645355.github.io/hadiya/images/og-cover.jpg">
 <meta name="theme-color" content="#040a1e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,7 +352,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=9"></script>
+<script src="hadiya-db.js?v=10"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -445,12 +445,12 @@ async function paintCart(){
   empty.style.display='none'; clist.style.display='grid'; total.style.display='flex'; acts.style.display='';
   clist.innerHTML = CART.map((it)=>
     '<div class="crow'+(it.stock != null && Number(it.stock) <= 0 ? ' out' : '')+'"><img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div>'+
-    '<div class="cp">EGP '+it.price+'</div>'+(it.stock != null && Number(it.stock) <= 0 ? '<div class="coos">خلص من المخزن</div>' : '')+'</div>'+
+    '<div class="cp">'+HAD.money(it.price)+'</div>'+(it.stock != null && Number(it.stock) <= 0 ? '<div class="coos">خلص من المخزن</div>' : '')+'</div>'+
     '<div class="qty"><button data-m="'+it.product_id+'">−</button><span>'+it.qty+'</span><button data-p="'+it.product_id+'">+</button></div>'+
     '<button class="del" data-d="'+it.product_id+'" aria-label="شيل">✕</button></div>'
   ).join('');
   const sum = CART.reduce((s,it)=>s+Number(it.price)*Number(it.qty||1),0);
-  document.getElementById('ctval').textContent = 'EGP ' + sum;
+  document.getElementById('ctval').textContent = HAD.money(sum);
 }
 clist.addEventListener('click', async (e)=>{
   const b = e.target.closest('button'); if(!b) return;

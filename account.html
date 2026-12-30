@@ -91,7 +91,7 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=9"></script>
+<script src="hadiya-db.js?v=10"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -131,7 +131,7 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
       ? orders.map(o =>
           '<div class="card"><div class="row between">'+
             '<div class="grow"><div class="nm">'+HAD.esc(o.code)+'</div>'+
-            '<div class="sub">'+HAD.fmtDate(o.created_at)+' · '+o.items_count+' منتج</div></div>'+
+            '<div class="sub">'+HAD.fmtDate(o.created_at)+' · '+o.items_count+' '+(o.items_count===1?'منتج':(o.items_count===2?'منتجين':'منتجات'))+'</div></div>'+
             '<div style="text-align:end"><div class="nm">'+HAD.money(o.total)+'</div>'+
             '<span class="chip '+cls(o.status)+'">'+(ST[o.status]||o.status)+'</span></div>'+
           '</div></div>').join('')

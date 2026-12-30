@@ -370,7 +370,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=9"></script>
+<script src="hadiya-db.js?v=10"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -398,7 +398,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
         : '<div class="tsteps">'+STEPS.map((x,i)=>'<div class="tstep'+(i<=idx?' on':'')+'"><i></i><span>'+x[1]+'</span></div>').join('')+'</div>';
       out.innerHTML = '<div class="tcard" style="margin-top:14px">'+
         '<div class="row between"><div><div class="nm" style="font-size:17px">'+o.code+'</div>'+
-        '<div class="sub">'+new Date(o.created_at).toLocaleDateString('ar-EG')+' · '+o.items_count+' منتج</div></div>'+
+        '<div class="sub">'+HAD.fmtDay(o.created_at)+' · '+o.items_count+' '+(o.items_count===1?'منتج':(o.items_count===2?'منتجين':'منتجات'))+'</div></div>'+
         '<div style="text-align:end"><div class="nm">'+HAD.money(o.total)+'</div>'+
         '<span class="chip '+CLS(o.status)+'">'+(ST[o.status]||o.status)+'</span></div></div>'+
         bar+'</div>';
@@ -437,12 +437,12 @@ async function paintCart(){
   empty.style.display='none'; clist.style.display='grid'; total.style.display='flex'; acts.style.display='';
   clist.innerHTML = CART.map((it)=>
     '<div class="crow"><img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div>'+
-    '<div class="cp">EGP '+it.price+'</div></div>'+
+    '<div class="cp">'+HAD.money(it.price)+'</div></div>'+
     '<div class="qty"><button data-m="'+it.product_id+'">−</button><span>'+it.qty+'</span><button data-p="'+it.product_id+'">+</button></div>'+
     '<button class="del" data-d="'+it.product_id+'" aria-label="شيل">✕</button></div>'
   ).join('');
   const sum = CART.reduce((s,it)=>s+Number(it.price)*Number(it.qty||1),0);
-  document.getElementById('ctval').textContent = 'EGP ' + sum;
+  document.getElementById('ctval').textContent = HAD.money(sum);
 }
 clist.addEventListener('click', async (e)=>{
   const b = e.target.closest('button'); if(!b) return;

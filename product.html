@@ -543,7 +543,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=9"></script>
+<script src="hadiya-db.js?v=10"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -626,9 +626,9 @@ const p = PRODUCTS.find(x=>x.img.includes(id)) || PRODUCTS[0];
 const shot = document.getElementById('shot');
 const pimg = document.getElementById('pimg');
 pimg.src = p.img; pimg.alt = p.name;
-document.getElementById('pchip').textContent = p.cat + ' · ' + (p.sub||'');
+document.getElementById('pchip').textContent = p.cat + (p.sub ? (' · ' + p.sub) : '');
 document.getElementById('pname').textContent = p.name;
-document.getElementById('pprice').textContent = 'EGP ' + p.price;
+document.getElementById('pprice').textContent = HAD.money(p.price);
 document.getElementById('pdesc').textContent = p.desc || '';
 setMeta(p);
 paintRelated(p);
@@ -650,7 +650,7 @@ async function paintReviews(pid){
     '<div class="rrow"><div class="rn">'+ (r.name||'عميل') +'</div>'+
     '<div class="rs">'+STAR(r.rating)+'</div>'+
     (r.body? '<div class="rb">'+ String(r.body).replace(/[<>]/g,'') +'</div>' : '')+
-    '<div class="rd">'+ new Date(r.created_at).toLocaleDateString('ar-EG') +'</div></div>').join('');
+    '<div class="rd">'+ HAD.fmtDay(r.created_at) +'</div></div>').join('');
   const form = document.getElementById('rform');
   if (HAD.user()){
     form.hidden = false;
@@ -687,7 +687,7 @@ function paintRelated(p){
     return '<a class="rcard" href="product.html?id='+encodeURIComponent(slug)+'">'+
       '<span class="rimg"><img src="'+x.img+'"'+((x.img&&String(x.img).indexOf('images/products/')===0&&/\.webp$/.test(x.img))?' srcset="'+String(x.img).replace(/\.webp$/,'-200.webp')+' 200w, '+x.img+' 400w" sizes="160px"':'')+' alt="'+x.name+'" loading="lazy" decoding="async"></span>'+
       '<span class="rname">'+x.name+'</span>'+
-      '<span class="rprice">EGP '+x.price+'</span></a>';
+      '<span class="rprice">'+HAD.money(x.price)+'</span></a>';
   }).join('');
   sec.hidden = false;
 }
@@ -821,10 +821,10 @@ if (favBtn){
     if (d.id){ p.id = d.id; paintReviews(d.id); paintRelated(p); if (HAD.bumpViews) HAD.bumpViews(d.id); }
     p.cat = d.cat; p.sub = d.sub; p.desc = d.descr;
     pimg.src = d.img; pimg.alt = d.name;
-    document.getElementById('pchip').textContent = d.cat + ' · ' + (d.sub||'');
+    document.getElementById('pchip').textContent = d.cat + (d.sub ? (' · ' + d.sub) : '');
     document.getElementById('pname').textContent = d.name;
     setMeta(d);
-    document.getElementById('pprice').textContent = 'EGP ' + d.price;
+    document.getElementById('pprice').textContent = HAD.money(d.price);
     paintStock(d.stock);
     document.getElementById('pdesc').textContent = d.descr || '';
     const gal = (d.images && d.images.length) ? d.images.slice(0,6) : null;

@@ -20,6 +20,13 @@ const HAD = (function () {
   const phoneEmail = p => clean(p) + '@hadiya.store';
   const money = n => 'EGP ' + Number(n || 0).toLocaleString('en-US');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtDay = d => {
+    if (!d) return '';
+    const t = new Date(d);
+    if (isNaN(t.getTime())) return '';
+    const p = n => String(n).padStart(2, '0');
+    return p(t.getDate()) + '/' + p(t.getMonth() + 1) + '/' + t.getFullYear();
+  };
   const fmtDate = d => {
     if (!d) return '';
     const t = new Date(d);
@@ -47,6 +54,12 @@ const HAD = (function () {
     if (/not_admin/.test(m)) return 'الحساب ده مش أدمن';
     if (/new row violates row-level security/i.test(m)) return 'مش مسموح بالعملية دي';
     if (/JWT|token/i.test(m)) return 'لازم تدخل الأول';
+    if (/not_signed_in/i.test(m)) return 'لازم تدخل الأول';
+    if (/bad_status/i.test(m)) return 'الحالة دي مش متاحة';
+    if (/too_many|rate limit/i.test(m)) return 'حاول تاني بعد شوية';
+    if (/duplicate key|already exists/i.test(m)) return 'البيانات دي موجودة قبل كده';
+    if (/invalid input syntax|invalid input value/i.test(m)) return 'في بيانات مكتوبة غلط، راجع الخانات';
+    if (/violates|constraint|relation |column |syntax error|permission denied|PGRST|TypeError|undefined is not|Failed to fetch|NetworkError/i.test(m)) return 'حصلت مشكلة مؤقتة، جرّب تاني';
     return m || 'حصلت مشكلة، جرّب تاني';
   }
 
@@ -498,7 +511,7 @@ const HAD = (function () {
   }
 
   return {
-    client: client, ready: ready, errAr: errAr, money: money, esc: esc, fmtDate: fmtDate,
+    client: client, ready: ready, errAr: errAr, money: money, esc: esc, fmtDate: fmtDate, fmtDay: fmtDay,
     cleanPhone: clean, isPhone: isPhone,
     user: user, profile: profile, role: role, isAdmin: isAdmin, isVendor: isVendor, displayName: displayName,
     signUp: signUp, signIn: signIn, signOut: signOut, updateMyProfile: updateMyProfile,
