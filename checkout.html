@@ -308,7 +308,7 @@ main.paid .done{margin:0; width:100%}
 .dock .cart svg{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
   filter:drop-shadow(0 1px 2px rgba(8,0,16,.6))}
 /* الشريط بعرض ثابت عشان الرئيسية وⓘ والسلة ما يتحركوش لما الأزرار تتغيّر */
-.dock{min-width:0; justify-content:space-between}
+.dock{min-width:472px; justify-content:space-between}
 .dock .rows{flex:1 1 auto}
 
 
@@ -340,6 +340,9 @@ main.paid .done{margin:0; width:100%}
   .dock .sep{margin:0 3px}
   .dockglow{height:96px}
 }
+
+@media (max-width:900px){ .dock{min-width:340px} }
+@media (max-width:560px){ .dock{min-width:340px} }
 </style>
 </head>
 <body>
