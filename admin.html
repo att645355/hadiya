@@ -84,6 +84,7 @@ h2.sec{margin:18px 0 12px;font-size:15px;font-weight:900;letter-spacing:.2px;col
 .chip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .c-new{background:rgba(255,45,132,.22);color:#ffb9d6;box-shadow:inset 0 0 0 1px rgba(255,45,132,.4)}
 .c-ok{background:rgba(60,220,160,.16);color:#8bf0c4;box-shadow:inset 0 0 0 1px rgba(60,220,160,.35)}
+.c-low{background:rgba(255,176,60,.18);color:#ffc873;box-shadow:inset 0 0 0 1px rgba(255,176,60,.4)}
 .c-wait{background:rgba(255,200,60,.16);color:#ffdf9a;box-shadow:inset 0 0 0 1px rgba(255,200,60,.35)}
 .c-bad{background:rgba(255,90,90,.16);color:#ffb0b0;box-shadow:inset 0 0 0 1px rgba(255,90,90,.35)}
 .c-mute{background:rgba(160,190,220,.14);color:#c3d7e8;box-shadow:inset 0 0 0 1px rgba(160,190,220,.3)}
@@ -174,6 +175,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
   <button data-tab="pending">الموافقات<i id="pendCount"></i></button>
   <button data-tab="products">المنتجات</button>
   <button data-tab="coupons">الكوبونات</button>
+  <button data-tab="ship">الشحن</button>
   <button data-tab="users">المستخدمين</button>
 </nav>
 
@@ -243,6 +245,19 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     </div>
     <div id="coupons"></div>
   </section>
+  <section id="p-ship">
+    <h2 class="sec" style="margin:6px 0 12px">الشحن</h2>
+    <div class="card">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <div><label class="f">سعر الشحن الافتراضي (ج)</label><input id="sDef" type="number" min="0" step="1" style="width:130px"></div>
+        <div><label class="f">شحن مجاني فوق (ج)</label><input id="sFree" type="number" min="0" step="1" style="width:140px"></div>
+        <div style="align-self:flex-end"><button class="btn ok mini" id="sSave">حفظ</button></div>
+      </div>
+      <div class="hint">الافتراضي بيتحسب لأي محافظة مش في القايمة. «شحن مجاني فوق» = 0 يعني مفيش شحن مجاني.</div>
+    </div>
+    <h2 class="sec" style="margin:16px 0 12px">سعر الشحن لكل محافظة</h2>
+    <div id="srates"></div>
+  </section>
 </main>
 
 <div class="notifs" id="notifs"></div>
@@ -276,8 +291,9 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     </div>
     <div class="grid2">
       <div><label class="f">السعر (ج)</label><input id="fPrice" type="number" min="0" step="1"></div>
-      <div><label class="f">الصورة (لينك)</label><input id="fImg" placeholder="images/products/p01.webp"></div>
+      <div><label class="f">المخزون (كمية)</label><input id="fStock" type="number" min="0" step="1" value="10"></div>
     </div>
+    <label class="f">الصورة (لينك)</label><input id="fImg" placeholder="images/products/p01.webp">
     <label class="f">رفع صورة من الجهاز (بدل اللينك)</label>
     <input id="fFile" type="file" accept="image/*">
     <label class="f">صور إضافية (لينك لكل صورة، افصل بينهم بفاصلة)</label>
@@ -300,7 +316,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=6"></script>
+<script src="hadiya-db.js?v=7"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -407,10 +423,11 @@ document.addEventListener('change', async function(e){
     return '<div class="card"><div class="row">'+
       '<img class="thumb" src="'+HAD.esc(p.img||'')+'" alt="">'+
       '<div class="grow"><div class="nm">'+HAD.esc(p.name)+'</div>'+
-      '<div class="sub">'+HAD.esc(p.cat)+(p.sub?' · '+HAD.esc(p.sub):'')+(v?' · متجر: '+HAD.esc(v):'')+' · 👁 '+(p.views||0)+' مشاهدة</div></div>'+
+      '<div class="sub">'+HAD.esc(p.cat)+(p.sub?' · '+HAD.esc(p.sub):'')+(v?' · متجر: '+HAD.esc(v):'')+' · 👁 '+(p.views||0)+' مشاهدة · 📦 '+(p.stock==null?'—':p.stock)+' في المخزن</div></div>'+
       '<div class="price">'+HAD.money(p.price)+'</div></div>'+
       '<div class="row between" style="margin-top:10px">'+
         '<span class="chip '+cls(p.status)+'">'+(PC[p.status]||p.status)+'</span>'+
+        (p.stock!=null && Number(p.stock)<=5 ? '<span class="chip c-low">'+(Number(p.stock)<=0?'خلص':'قرب يخلص')+'</span>' : '')+
         '<div class="row" style="gap:6px">'+
           (admin && p.status!=='approved' ? '<button class="btn ok mini" data-approve="'+p.id+'">موافقة</button>' : '')+
           (admin && p.status!=='rejected' ? '<button class="btn no mini" data-reject="'+p.id+'">رفض</button>' : '')+
@@ -457,6 +474,7 @@ document.addEventListener('change', async function(e){
     $('#fCat').value = CURPROD ? CURPROD.cat : 'هدايا';
     $('#fSub').value = CURPROD ? (CURPROD.sub||'') : '';
     $('#fPrice').value = CURPROD ? CURPROD.price : '';
+    $('#fStock').value = CURPROD ? (CURPROD.stock == null ? 0 : CURPROD.stock) : 10;
     $('#fImg').value = CURPROD ? (CURPROD.img||'') : '';
     $('#fDesc').value = CURPROD ? (CURPROD.descr||'') : '';
     $('#fImgs').value = CURPROD && CURPROD.images ? CURPROD.images.join(', ') : '';
@@ -473,6 +491,7 @@ document.addEventListener('change', async function(e){
       cat: $('#fCat').value,
       sub: $('#fSub').value.trim(),
       price: Number($('#fPrice').value),
+      stock: Math.max(0, Number($('#fStock').value) || 0),
       img: $('#fImg').value.trim(),
       descr: $('#fDesc').value.trim()
     };
@@ -485,12 +504,12 @@ document.addEventListener('change', async function(e){
       if (!p.img) p.img = 'images/products/p01.webp';
       if (CURPROD){
         const { error } = await HAD.client.from('products').update({
-          name:p.name, cat:p.cat, sub:p.sub||null, price:p.price, img:p.img, descr:p.descr||null,
+          name:p.name, cat:p.cat, sub:p.sub||null, price:p.price, stock:p.stock, img:p.img, descr:p.descr||null,
           images: (p.images && p.images.length) ? p.images : null
         }).eq('id', CURPROD.id);
         if (error) throw new Error(HAD.errAr(error.message));
       } else {
-        const row = { name:p.name, cat:p.cat, sub:p.sub||null, price:p.price, img:p.img, descr:p.descr||null,
+        const row = { name:p.name, cat:p.cat, sub:p.sub||null, price:p.price, stock:p.stock, img:p.img, descr:p.descr||null,
           status:'approved', vendor_id:null, slug:'s'+Date.now().toString(36), sort: 500 };
         const { error } = await HAD.client.from('products').insert(row);
         if (error) throw new Error(HAD.errAr(error.message));
@@ -501,6 +520,41 @@ document.addEventListener('change', async function(e){
     }catch(e){ $('#mHint').textContent = e.message; }
   };
 
+
+  /* ---------- الشحن ---------- */
+  let RATES = [];
+  async function loadShipping(){
+    try{
+      const st = await HAD.storeSettings();
+      $('#sDef').value = st.ship_default || 0;
+      $('#sFree').value = st.free_ship_min || 0;
+      RATES = await HAD.shippingRates();
+      $('#srates').innerHTML = RATES.map(r=>
+        '<div class="card"><div class="row between"><div class="grow"><div class="nm">'+HAD.esc(r.gov)+'</div></div>'+
+        '<input type="number" min="0" step="1" value="'+Number(r.cost)+'" data-gov="'+HAD.esc(r.gov)+'" style="width:110px"></div></div>'
+      ).join('') || '<div class="empty">مفيش محافظات</div>';
+    }catch(e){ $('#srates').innerHTML = '<div class="empty">'+HAD.esc(e.message)+'</div>'; }
+  }
+  document.addEventListener('click', function(e){
+    const b = e.target && e.target.closest ? e.target.closest('#sSave') : null;
+    if (!b) return;
+    (async function(){
+      b.disabled = true;
+      try{
+        await HAD.setSetting('ship_default', $('#sDef').value || 0);
+        await HAD.setSetting('free_ship_min', $('#sFree').value || 0);
+        const inputs = document.querySelectorAll('#srates input[data-gov]');
+        for (let i = 0; i < inputs.length; i++){
+          await HAD.saveShippingRate(inputs[i].getAttribute('data-gov'), inputs[i].value || 0);
+        }
+        toast('اتحفظت أسعار الشحن', true);
+      }catch(err){ toast(err.message, false); }
+      b.disabled = false;
+    })();
+  }, true);
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.getAttribute && e.target.getAttribute('data-tab') === 'ship') loadShipping();
+  }, true);
 
   /* ---------- الكوبونات ---------- */
   let COUPONS = [];

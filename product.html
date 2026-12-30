@@ -457,6 +457,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .rbtn{margin-top:10px;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#fff;
   padding:11px 20px;border-radius:999px;background:linear-gradient(180deg,#ff4f9e,#d8006f);
   box-shadow:0 12px 28px rgba(255,45,132,.34), inset 0 1px 0 rgba(255,255,255,.3)}
+.dock .row.acts .a-add.out,.dock .row.acts .a-buy.out{opacity:.5; pointer-events:none}
 </style>
 </head>
 <body>
@@ -542,7 +543,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=6"></script>
+<script src="hadiya-db.js?v=7"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -740,7 +741,20 @@ const qval = document.getElementById('qval');
 const setQty = (n)=>{ QTY = Math.max(1, Math.min(99, n)); if (qval) qval.textContent = QTY; };
 document.getElementById('qminus').onclick = ()=> setQty(QTY-1);
 document.getElementById('qplus').onclick = ()=> setQty(QTY+1);
-const syncAdd = ()=>{ addBtn.classList.toggle('added', IN_CART); addBtn.textContent = IN_CART ? 'إزالة' : 'أضف للسلة'; };
+const syncAdd = ()=>{ if (OUT_STOCK) return; addBtn.classList.toggle('added', IN_CART); addBtn.textContent = IN_CART ? 'إزالة' : 'أضف للسلة'; };
+let OUT_STOCK = false;
+const paintStock = (st)=>{
+  const n = (st == null) ? null : Number(st);
+  OUT_STOCK = (n !== null && n <= 0);
+  if (!OUT_STOCK) return;
+  addBtn.textContent = 'خلص من المخزن';
+  addBtn.disabled = true;
+  addBtn.classList.add('out');
+  const b = document.getElementById('buy');
+  if (b){ b.disabled = true; b.classList.add('out'); }
+  const q = document.getElementById('qminus');
+  if (q) q.disabled = true;
+};
 const cartKey = 'hadiya-cart';
 async function refreshCartState(){
   try{
@@ -751,6 +765,7 @@ async function refreshCartState(){
   }catch(e){}
 }
 addBtn.onclick = async ()=>{
+  if (OUT_STOCK){ flash('المنتج خلص من المخزن'); return; }
   try{
     await HAD.ready();
     if (IN_CART){
@@ -767,6 +782,7 @@ addBtn.onclick = async ()=>{
   }catch(e){ flash(e.message); }
 };
 document.getElementById('buy').onclick = async ()=>{
+  if (OUT_STOCK){ flash('المنتج خلص من المخزن'); return; }
   try{
     await HAD.ready();
     if (!IN_CART) await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, QTY);
@@ -809,6 +825,7 @@ if (favBtn){
     document.getElementById('pname').textContent = d.name;
     setMeta(d);
     document.getElementById('pprice').textContent = 'EGP ' + d.price;
+    paintStock(d.stock);
     document.getElementById('pdesc').textContent = d.descr || '';
     const gal = (d.images && d.images.length) ? d.images.slice(0,6) : null;
     if (gal && gal.length > 1){

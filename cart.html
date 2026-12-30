@@ -297,6 +297,8 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .cempty.bare .cring, .cempty.bare .gobtn, .cempty.bare svg{display:none !important}
 .cempty.bare h2{margin:0 0 10px; font-size:22px}
 .cempty.bare p{margin:0; color:#a9c6de; font-size:13.5px; font-weight:400}
+.crow .coos{font-size:10.5px; font-weight:800; color:#ff8fb4; margin-top:2px}
+.crow.out img{filter:saturate(.5) brightness(.8)}
 </style>
 </head>
 <body>
@@ -350,7 +352,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=6"></script>
+<script src="hadiya-db.js?v=7"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -442,8 +444,8 @@ async function paintCart(){
   }
   empty.style.display='none'; clist.style.display='grid'; total.style.display='flex'; acts.style.display='';
   clist.innerHTML = CART.map((it)=>
-    '<div class="crow"><img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div>'+
-    '<div class="cp">EGP '+it.price+'</div></div>'+
+    '<div class="crow'+(it.stock != null && Number(it.stock) <= 0 ? ' out' : '')+'"><img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div>'+
+    '<div class="cp">EGP '+it.price+'</div>'+(it.stock != null && Number(it.stock) <= 0 ? '<div class="coos">خلص من المخزن</div>' : '')+'</div>'+
     '<div class="qty"><button data-m="'+it.product_id+'">−</button><span>'+it.qty+'</span><button data-p="'+it.product_id+'">+</button></div>'+
     '<button class="del" data-d="'+it.product_id+'" aria-label="شيل">✕</button></div>'
   ).join('');
@@ -456,7 +458,7 @@ clist.addEventListener('click', async (e)=>{
   const it = CART.find(x=>String(x.product_id)===String(key));
   if (!it) return;
   if (b.dataset.d !== undefined) await HAD.cartRemove(it.product_id);
-  if (b.dataset.p !== undefined) await HAD.cartSetQty(it.product_id, Number(it.qty)+1);
+  if (b.dataset.p !== undefined) await HAD.cartSetQty(it.product_id, Math.min(it.stock != null ? Number(it.stock) : 99, Number(it.qty)+1));
   if (b.dataset.m !== undefined) await HAD.cartSetQty(it.product_id, Number(it.qty)-1);
   await paintCart(); HAD.paintBadge();
 });

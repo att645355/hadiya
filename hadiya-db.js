@@ -41,6 +41,7 @@ const HAD = (function () {
     if (/not_delivered/.test(m)) return 'تقدر تقييم المنتج بعد ما الطلب يتسلّم';
     if (/login_required/.test(m)) return 'سجّل دخول الأول';
     if (/bad_rating/.test(m)) return 'اختار عدد النجوم';
+    if (/out_of_stock/.test(m)) return 'منتج من اللي في السلة خلص من المخزن، شيله وجرّب تاني';
     if (/duplicate key.*coupons_code/i.test(m)) return 'الكود ده موجود بالفعل';
     if (/not_admin/.test(m)) return 'الحساب ده مش أدمن';
     if (/new row violates row-level security/i.test(m)) return 'مش مسموح بالعملية دي';
@@ -151,10 +152,11 @@ const HAD = (function () {
   async function cartItems() {
     if (!_user) return guestCart();
     const { data } = await client.from('cart_items')
-      .select('qty,product_id,products(slug,name,price,img)').order('created_at', { ascending: true });
+      .select('qty,product_id,products(slug,name,price,img,stock)').order('created_at', { ascending: true });
     return (data || []).filter(r => r.products).map(r => ({
       product_id: r.product_id, qty: r.qty, slug: r.products.slug,
-      name: r.products.name, price: r.products.price, img: r.products.img
+      name: r.products.name, price: r.products.price, img: r.products.img,
+      stock: (r.products.stock == null ? null : Number(r.products.stock))
     }));
   }
 
@@ -426,6 +428,35 @@ const HAD = (function () {
     const { data } = await client.from('reviews').select('rating,body').eq('product_id', Number(product_id)).maybeSingle();
     return data || null;
   }
+  /* ---------- الشحن ---------- */
+  async function shippingRates() {
+    const { data } = await client.from('shipping_rates').select('gov,cost').order('cost', { ascending: true }).order('gov', { ascending: true });
+    return data || [];
+  }
+  async function storeSettings() {
+    const { data } = await client.from('store_settings').select('key,value');
+    const o = {};
+    (data || []).forEach(function (r) { o[r.key] = Number(r.value); });
+    return o;
+  }
+  async function shippingQuote(gov, sub) {
+    try {
+      const { data, error } = await client.rpc('shipping_quote', { p_gov: gov || null, p_sub: Number(sub || 0) });
+      if (error) throw error;
+      return data || { cost: 0, base: 0, free_min: 0, free: false };
+    } catch (e) { return { cost: 0, base: 0, free_min: 0, free: false }; }
+  }
+  async function saveShippingRate(gov, cost) {
+    const { error } = await client.from('shipping_rates')
+      .upsert({ gov: gov, cost: Number(cost), updated_at: new Date().toISOString() }, { onConflict: 'gov' });
+    if (error) throw new Error(errAr(error.message));
+  }
+  async function setSetting(key, value) {
+    const { error } = await client.from('store_settings')
+      .upsert({ key: key, value: String(value), updated_at: new Date().toISOString() }, { onConflict: 'key' });
+    if (error) throw new Error(errAr(error.message));
+  }
+
   async function bumpViews(product_id) {
     try { await client.rpc('increment_product_views', { p_id: Number(product_id) }); } catch (e) {}
   }
@@ -441,6 +472,8 @@ const HAD = (function () {
     favorites: favorites, isFavorite: isFavorite, toggleFavorite: toggleFavorite,
     applyCoupon: applyCoupon, coupons: coupons, saveCoupon: saveCoupon, deleteCoupon: deleteCoupon,
     productReviews: productReviews, reviewProduct: reviewProduct, myReview: myReview, bumpViews: bumpViews,
+    shippingRates: shippingRates, storeSettings: storeSettings, shippingQuote: shippingQuote,
+    saveShippingRate: saveShippingRate, setSetting: setSetting,
     placeOrder: placeOrder, myOrders: myOrders,
     notifications: notifications, unseenNotifications: unseenNotifications, markNotificationsSeen: markNotificationsSeen, clearNotifications: clearNotifications,
     adminStats: adminStats, adminUsers: adminUsers, adminUpdateUser: adminUpdateUser,

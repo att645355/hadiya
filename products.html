@@ -130,6 +130,20 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 @keyframes sweep{0%,72%{left:-60%}100%{left:118%}}
 .search.open::after{opacity:.55; animation:none}
 .empty{grid-column:1/-1; text-align:center; color:#a9c6de; font-size:14.5px; font-weight:600; padding:56px 0 40px}
+/* ---------- شريط الترتيب والفلاتر ---------- */
+.fbar{display:flex; gap:8px; align-items:center; padding:2px 0 16px; overflow-x:auto; scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar .fchip,.fbar select{flex:0 0 auto; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:700; color:#cfe2f2;
+  background:rgba(18,26,52,.72); border:0; border-radius:999px; padding:9px 14px; -webkit-appearance:none; appearance:none;
+  box-shadow:inset 0 1px 0 rgba(220,240,255,.14)}
+.fbar select{padding-inline-end:26px; background-image:linear-gradient(45deg,transparent 50%,#ff77b6 50%),linear-gradient(135deg,#ff77b6 50%,transparent 50%);
+  background-position:calc(100% - 14px) 17px, calc(100% - 10px) 17px; background-size:4px 4px,4px 4px; background-repeat:no-repeat}
+.fbar .fchip.on{color:#fff; background:linear-gradient(180deg,rgba(255,45,132,.36),rgba(255,45,132,.16)); box-shadow:inset 0 1px 0 rgba(255,220,235,.4),0 6px 20px rgba(255,45,132,.28)}
+/* ---------- كارت المنتج اللي خلص ---------- */
+.card.out .pic img{filter:saturate(.55) brightness(.8)}
+.card .oos{position:absolute; inset-inline:0; top:52%; transform:translateY(-50%); text-align:center; z-index:3;
+  font-size:11.5px; font-weight:800; color:#fff; padding:6px 0; background:rgba(10,6,20,.72); letter-spacing:.2px}
+@media (max-width:560px){.card .oos{font-size:10.5px; top:46%}}
 
 /* ---------- dock ---------- */
 .dockglow{position:fixed; z-index:19; left:50%; bottom:-6px; width:min(620px,92vw); height:120px;
@@ -280,6 +294,17 @@ body{margin:0; background:#040a1e; color:#eef6ff;
     <h1>المنتجات</h1>
   </header>
 
+  <div class="fbar" id="fbar">
+    <select id="fcat" aria-label="القسم"><option value="">كل الأقسام</option></select>
+    <select id="fsort" aria-label="الترتيب">
+      <option value="def">الترتيب الافتراضي</option>
+      <option value="new">الأحدث</option>
+      <option value="cheap">السعر: من الأقل</option>
+      <option value="high">السعر: من الأعلى</option>
+    </select>
+    <button class="fchip" id="fstock" aria-pressed="false">المعروض بس</button>
+  </div>
+
   <section class="grid" id="grid"></section>
 
 
@@ -323,7 +348,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=6"></script>
+<script src="hadiya-db.js?v=7"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -401,29 +426,45 @@ const catsRow = document.getElementById('cats');
 let curCat = null, curSub = null, level = 1;   /* أول ما تفتح الصفحة: مفيش قسم مختار وكل المنتجات ظاهرة */
 
 /* بيرسم الشبكة: قسم + قسم فرعي، أو نتايج بحث */
+let onlyStock = false;
+const stockOf = p => (p && p.stock != null) ? Number(p.stock) : null;
+const sortVal = ()=> (document.getElementById('fsort')||{}).value || 'def';
 function drawProducts(cat, sub, q){
   const term = (q||'').trim().toLowerCase();
-  const list = PRODUCTS.filter(p=>{
+  let list = PRODUCTS.filter(p=>{
     if (term) return p.name.toLowerCase().includes(term) || p.cat.toLowerCase().includes(term) || (p.sub||'').toLowerCase().includes(term);
     if (cat && p.cat!==cat) return false;
     if (sub && p.sub!==sub) return false;
     return true;
   });
+  if (onlyStock) list = list.filter(p=>{ const s = stockOf(p); return s === null || s > 0; });
+  const sv = sortVal();
+  if (sv === 'cheap') list = list.slice().sort((a,b)=>Number(a.price)-Number(b.price));
+  else if (sv === 'high') list = list.slice().sort((a,b)=>Number(b.price)-Number(a.price));
+  else if (sv === 'new') list = list.slice().sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
   if (!list.length){
-    grid.innerHTML = '<p class="empty">مفيش حاجة بالاسم ده… جرّب كلمة تانية</p>';
+    grid.innerHTML = '<p class="empty">' + (term ? 'مفيش حاجة بالاسم ده… جرّب كلمة تانية' : 'مفيش منتجات في القسم ده') + '</p>';
     return;
   }
-  grid.innerHTML = list.map(p=>
-    '<a class="card" data-cat="'+p.cat+'" href="product.html?id='+(p.slug||p.img.split('/').pop().replace('.webp',''))+'">'+
+  grid.innerHTML = list.map(p=>{
+    const st = stockOf(p), out = st !== null && st <= 0;
+    return '<a class="card'+(out?' out':'')+'" data-cat="'+p.cat+'" href="product.html?id='+(p.slug||String(p.img||'').split('/').pop().replace('.webp',''))+'">'+
     '<span class="pic"><img src="'+p.img+'" alt="'+p.name+'" width="400" height="400" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')"></span>'+
+    (out?'<span class="oos">خلص من المخزن</span>':'')+
     '<span class="tide"></span><span class="gloss"></span>'+
-    '<span class="meta"><span class="nm">'+p.name+'</span><span class="pr">EGP '+p.price+'</span></span></a>'
-  ).join('');
+    '<span class="meta"><span class="nm">'+p.name+'</span><span class="pr">EGP '+p.price+'</span></span></a>';
+  }).join('');
 }
 
 /* المستوى الأول: الأقسام. المستوى التاني: أقسام القسم المختار + سهم رجوع.
    الرئيسية وⓘ برّه الصف ده خالص، مش بيتحركوا. */
 function drawCats(){
+  const fcat = document.getElementById('fcat');
+  if (fcat){
+    const opts = '<option value="">كل الأقسام</option>' + CATS.map(c=>'<option'+(c.label===curCat?' selected':'')+'>'+c.label+'</option>').join('');
+    if (fcat.innerHTML !== opts) fcat.innerHTML = opts;
+    fcat.value = curCat || '';
+  }
   if (level === 1){
     catsRow.innerHTML = CATS.map(c=>
       '<button'+(c.label===curCat?' class="on"':'')+' data-cat="'+c.label+'">'+svg(c.icon)+'<span>'+c.label+'</span></button>'
@@ -484,6 +525,21 @@ document.querySelectorAll('.dock button:not(.info):not(.app)').forEach(b=>{
     if (b.dataset.href) location.href = b.dataset.href;
   });
 });
+
+document.getElementById('fsort').onchange = ()=> drawProducts(curCat, curSub, sinput.value.trim());
+document.getElementById('fstock').onclick = function(){
+  onlyStock = !onlyStock;
+  this.classList.toggle('on', onlyStock);
+  this.setAttribute('aria-pressed', onlyStock ? 'true' : 'false');
+  drawProducts(curCat, curSub, sinput.value.trim());
+};
+document.getElementById('fcat').onchange = function(){
+  const v = this.value || null;
+  curCat = v; curSub = null;
+  if (v){ level = 2; curSub = (CATS.find(x=>x.label===v).subs[0]||{}).label || null; }
+  else { level = 1; }
+  drawCats(); drawProducts(curCat, curSub);
+};
 
 drawCats();
 drawProducts(curCat, curSub);
