@@ -638,6 +638,13 @@ document.getElementById('place').onclick = async ()=>{
     document.getElementById('co').style.display = 'none';
     document.querySelector('.ph').style.display = 'none';
     document.getElementById('done').classList.add('on');
+    const dl = document.querySelector('#done .dline');
+    if (dl && !document.getElementById('toAccount')){
+      const a = document.createElement('a');
+      a.id = 'toAccount'; a.href = 'account.html'; a.className = 'gobtn';
+      a.textContent = 'طلباتي'; a.style.marginInlineStart = '8px';
+      dl.parentNode.insertBefore(a, dl.nextSibling);
+    }
     document.querySelector('main').classList.add('paid');
     const ab = document.querySelector('.dock .row.acts'); if(ab) ab.style.display='none';
     window.scrollTo(0,0);

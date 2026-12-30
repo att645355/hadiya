@@ -460,7 +460,7 @@ function welcome(pr){
   $('hiSub').textContent = pr && pr.phone ? ('حسابك مربوط بـ ' + pr.phone) : 'دخلت على حسابك.';
   const old = document.getElementById('roleLinks');
   if (old) old.remove();
-  let extra = '';
+  let extra = '<a class="gobtn" href="account.html">حسابي وطلباتي</a>';
   if (pr && (pr.role==='vendor' || pr.role==='admin'))
     extra += '<a class="gobtn" href="vendor.html" style="margin-inline-start:8px">لوحة المتجر</a>';
   if (pr && pr.role==='admin')
