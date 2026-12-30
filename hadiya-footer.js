@@ -11,9 +11,9 @@
   st.textContent = [
     '.hfoot{position:relative;z-index:4;max-width:560px;margin:0 auto;padding:26px 18px calc(132px + env(safe-area-inset-bottom));text-align:center}',
     '.hfoot .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:12.5px;font-weight:700}',
-    '.hfoot a{color:#c2d8ea;text-decoration:none;opacity:.92;padding:4px 2px}',
+    '.hfoot a{color:#f2f8ff;text-decoration:none;padding:4px 2px;text-shadow:0 1px 4px rgba(4,8,20,.75)}',
     '.hfoot a:active{opacity:.55}',
-    '.hfoot .cp{margin:14px 0 0;font-size:11px;font-weight:600;color:#7f96ac;letter-spacing:.2px}',
+    '.hfoot .cp{margin:14px 0 0;font-size:11px;font-weight:700;color:#d7e6f3;letter-spacing:.2px;text-shadow:0 1px 4px rgba(4,8,20,.75)}',
     '@media (max-width:560px){.hfoot{padding:22px 16px calc(140px + env(safe-area-inset-bottom))}.hfoot .fl{gap:8px 16px;font-size:12px}.hfoot .cp{font-size:10.5px}}'
   ].join('');
   document.head.appendChild(st);
