@@ -519,6 +519,7 @@ main.paid .done{margin:0; width:100%}
     <p class="dnum">رقم الطلب <b id="dnum">—</b></p>
     <p class="dline" id="dline">—</p>
     <p class="dnote">طلب على موقع تخيلي — مفيش أي مبلغ اتسحب من أي كارت.</p>
+    <a class="gobtn" id="dtrack" href="track.html" style="margin-inline-end:8px">تتبع الطلب</a>
     <a class="gobtn" href="products.html">كمّل تسوّق</a>
   </div>
 </main>
@@ -650,6 +651,7 @@ document.getElementById('place').onclick = async ()=>{
     const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
       ship_name:shipName, ship_cost:shipCost, pay:payName });
     document.getElementById('dnum').textContent = res.code;
+    const dt = document.getElementById('dtrack'); if (dt) dt.href = 'track.html?code=' + encodeURIComponent(res.code);
     document.getElementById('dline').textContent = 'الشحن مع ' + shipName + ' إلى ' + gov + ' · الدفع: ' + payName + ' · الإجمالي ' + money(res.total);
     hint.textContent = '';
     document.getElementById('co').style.display = 'none';

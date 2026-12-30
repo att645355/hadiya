@@ -112,9 +112,19 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
     const orders = await HAD.myOrders().catch(()=>[]);
     const n = await HAD.unseenNotifications().catch(()=>0);
     const notes = await HAD.notifications(20).catch(()=>[]);
+    const favs = await HAD.favorites().catch(()=>[]);
     const notifHtml = notes.length
       ? '<div class="card">'+notes.map(x=>'<div class="sub" style="padding:7px 0;border-bottom:1px solid rgba(150,205,255,.10)"><b style="color:#eaf4ff;font-weight:700">'+HAD.esc(x.title)+'</b><br>'+HAD.esc(x.body||'')+' · '+HAD.fmtDate(x.created_at)+'</div>').join('')+'</div>'
       : '<div class="card"><div class="empty">مفيش إشعارات</div></div>';
+    const favsHtml = favs.length
+      ? favs.map(f=>'<div class="card"><div class="row between">'+
+          '<a href="product.html?id='+encodeURIComponent(f.slug||'')+'" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;min-width:0">'+
+            '<img src="'+HAD.esc(f.img||'')+'" alt="" style="width:54px;height:54px;border-radius:14px;object-fit:cover;background:#fff;flex:0 0 auto">'+
+            '<span style="min-width:0"><span class="nm" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+HAD.esc(f.name||'')+'</span>'+
+            '<span class="sub">'+HAD.money(f.price)+'</span></span></a>'+
+          '<button class="btn alt" data-unfav="'+f.product_id+'" style="padding:9px 15px;font-size:12px;flex:0 0 auto">إزالة</button>'+
+        '</div></div>').join('')
+      : '<div class="card"><div class="empty">مفيش منتجات في المفضلة. اضغط على القلب في أي منتج.</div></div>';
     if (n) HAD.markNotificationsSeen();
 
     const ordersHtml = orders.length
@@ -143,10 +153,12 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
           '<button class="btn alt" id="pOut">خروج من الحساب</button>'+
         '</div>'+
       '</div>'+
-      '<h2 class="sec">طلباتي</h2>'+
+      '<div class="row between" style="align-items:center"><h2 class="sec" style="margin:0">طلباتي</h2><a href="track.html" style="font-size:12px;font-weight:700;color:#ffb9d6;text-decoration:none">تتبع طلب برقمه →</a></div>'+
       ordersHtml+
       '<h2 class="sec">إشعاراتي</h2>'+
-      notifHtml;
+      notifHtml+
+      '<h2 class="sec">المفضلة</h2>'+
+      favsHtml;
 
     $('#pSave').onclick = async function(){
       const h = $('#pHint'); h.className='hint'; h.textContent='بنحفظ…';
@@ -157,6 +169,13 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
       }catch(e){ h.className='hint'; h.textContent=e.message; }
     };
     $('#pOut').onclick = async function(){ await HAD.signOut(); location.href = 'login.html'; };
+    document.querySelectorAll('[data-unfav]').forEach(b=>{
+      b.onclick = async function(){
+        b.disabled = true;
+        try{ await HAD.toggleFavorite(Number(b.getAttribute('data-unfav'))); render(); }
+        catch(e){ b.disabled = false; toast(e.message, false); }
+      };
+    });
   }
 
   render();

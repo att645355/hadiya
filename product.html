@@ -417,6 +417,21 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .pdp .desc{font-size:13px; line-height:1.75; margin-bottom:14px}
   .pdp .chip{margin-bottom:9px}
 }
+
+/* ---------- منتجات مقترحة ---------- */
+.related{margin:34px 0 8px}
+.related h2{margin:0 0 13px;font-size:16px;font-weight:900;color:#eaf4ff}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rcard{display:block;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(16,26,52,.66),rgba(6,10,24,.78));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.14), 0 14px 34px rgba(0,0,0,.34);
+  transition:transform .3s, box-shadow .3s}
+.rcard:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(212,240,255,.2), 0 18px 40px rgba(0,0,0,.4), 0 0 26px rgba(255,45,132,.18)}
+.rcard .rimg{display:block;aspect-ratio:1/1;background:#fff}
+.rcard .rimg img{width:100%;height:100%;object-fit:contain;display:block}
+.rcard .rname{font-size:12px;font-weight:700;padding:9px 11px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eef6ff}
+.rcard .rprice{font-size:12px;font-weight:800;color:#ffd2e6;padding:0 11px 11px;direction:ltr}
+@media (max-width:560px){ .related{margin:24px 0 6px} .rgrid{gap:9px} .rcard{border-radius:15px} .rcard .rname{font-size:11px;padding:7px 8px 2px} .rcard .rprice{font-size:11px;padding:0 8px 9px} }
 </style>
 </head>
 <body>
@@ -445,6 +460,11 @@ body{margin:0; background:#040a1e; color:#eef6ff;
       </ul>
     </div>
   </div>
+
+  <section class="related" id="related" hidden>
+    <h2>من نفس القسم</h2>
+    <div class="rgrid" id="rgrid"></div>
+  </section>
 </main>
 <div class="toast" id="toast">اتضافت للسلة ✓</div>
 
@@ -570,6 +590,24 @@ document.getElementById('pname').textContent = p.name;
 document.getElementById('pprice').textContent = 'EGP ' + p.price;
 document.getElementById('pdesc').textContent = p.desc || '';
 setMeta(p);
+paintRelated(p);
+
+/* ---------- منتجات من نفس القسم ---------- */
+function paintRelated(p){
+  const box = document.getElementById('rgrid'), sec = document.getElementById('related');
+  if (!box || !sec || typeof PRODUCTS === 'undefined') return;
+  const pool = PRODUCTS.filter(x=>x.cat===p.cat && x.img!==p.img).slice(0,3);
+  if (!pool.length){ sec.hidden = true; return; }
+  box.innerHTML = pool.map(x=>{
+    const slug = (x.img.match(/p\d+/)||[''])[0];
+    return '<a class="rcard" href="product.html?id='+encodeURIComponent(slug)+'">'+
+      '<span class="rimg"><img src="'+x.img+'" alt="'+x.name+'" loading="lazy"></span>'+
+      '<span class="rname">'+x.name+'</span>'+
+      '<span class="rprice">EGP '+x.price+'</span></a>';
+  }).join('');
+  sec.hidden = false;
+}
+
 /* عنوان ووصف الصفحة بيتبعوا المنتج نفسه عشان اللينك يبان صح على واتساب */
 function setMeta(p){
   const t = p.name + ' | هدية';
