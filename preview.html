@@ -1,9 +1,0 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><title>preview</title>
-<style>html,body{margin:0;background:#1b1b1b;display:flex;gap:8px;justify-content:center;align-items:flex-start}
-iframe{width:390px;height:700px;border:2px solid #0f0;background:#040a1e}</style></head>
-<body><script>
-const q = new URLSearchParams(location.search).get('p') || 'products.html';
-document.write(q.split(',').map(u => '<iframe src="' + u + '"></iframe>').join(''));
-</script></body></html>
