@@ -273,6 +273,13 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock{width:calc(100vw - 26px); max-width:472px; min-width:0}
   .dock .nav, .dock .row{width:100%; justify-content:space-around}
 }
+/* ---------- السلة الفاضية: نص عريان من غير كارت ولا أيقونة ولا زر ---------- */
+.cempty.bare{background:none !important; box-shadow:none !important; border:0 !important;
+  border-radius:0 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  padding:34px 6px !important; max-width:none !important}
+.cempty.bare .cring, .cempty.bare .gobtn, .cempty.bare svg{display:none !important}
+.cempty.bare h2{margin:0 0 10px; font-size:22px}
+.cempty.bare p{margin:0; color:#a9c6de; font-size:13.5px; font-weight:400}
 </style>
 </head>
 <body>
@@ -283,11 +290,9 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   <header class="ph"><h1>السلة</h1></header>
   <section class="cartwrap">
     <div class="cwrap" id="cwrap">
-      <div class="cempty" id="cempty">
-        <span class="cring"><svg viewBox="0 0 24 24"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></span>
+      <div class="cempty bare" id="cempty">
         <h2>السلة فاضية</h2>
         <p>لسه محطّتش حاجة. اختار هدية من المتجر وهتلاقيها هنا.</p>
-        <a class="gobtn" href="products.html">روح للمتجر</a>
       </div>
       <div class="clist" id="clist" style="display:none"></div>
       <div class="ctotal" id="ctotal" style="display:none"><span>الإجمالي</span><span id="ctval">EGP 0</span></div>
