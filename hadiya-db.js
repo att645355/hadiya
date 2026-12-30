@@ -278,6 +278,10 @@ const HAD = (function () {
     const { count } = await client.from('notifications').select('id', { count: 'exact', head: true }).eq('seen', false);
     return count || 0;
   }
+  async function clearNotifications() {
+    if (!_user) return;
+    await client.from('notifications').delete().eq('user_id', _user.id);
+  }
   async function markNotificationsSeen() {
     if (!_user) return;
     await client.from('notifications').update({ seen: true }).eq('seen', false);
@@ -384,7 +388,7 @@ const HAD = (function () {
     cartClear: cartClear, cartCount: cartCount, cartTotal: cartTotal, paintBadge: paintBadge,
     favorites: favorites, isFavorite: isFavorite, toggleFavorite: toggleFavorite,
     placeOrder: placeOrder, myOrders: myOrders,
-    notifications: notifications, unseenNotifications: unseenNotifications, markNotificationsSeen: markNotificationsSeen,
+    notifications: notifications, unseenNotifications: unseenNotifications, markNotificationsSeen: markNotificationsSeen, clearNotifications: clearNotifications,
     adminStats: adminStats, adminUsers: adminUsers, adminUpdateUser: adminUpdateUser,
     setProductStatus: setProductStatus, allProducts: allProducts, allOrders: allOrders, setOrderStatus: setOrderStatus,
     myProducts: myProducts, saveProduct: saveProduct, deleteProduct: deleteProduct,

@@ -251,7 +251,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=2"></script>
+<script src="hadiya-db.js?v=3"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -514,7 +514,10 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     const box = $('#notifs');
     if (box.classList.contains('on')) { box.classList.remove('on'); return; }
     const list = await HAD.notifications(30);
-    box.innerHTML = list.map(x=>'<div class="n"><b>'+HAD.esc(x.title)+'</b><span>'+HAD.esc(x.body||'')+' · '+HAD.fmtDate(x.created_at)+'</span></div>').join('') || '<div class="empty">مفيش إشعارات</div>';
+    const head = '<div class="row between" style="padding:2px 4px 8px"><span class="sub">الإشعارات</span>' + (list.length ? '<button class="btn alt mini" id="nClear">مسح الكل</button>' : '') + '</div>';
+    box.innerHTML = head + (list.map(x=>'<div class="n"><b>'+HAD.esc(x.title)+'</b><span>'+HAD.esc(x.body||'')+' · '+HAD.fmtDate(x.created_at)+'</span></div>').join('') || '<div class="empty">مفيش إشعارات</div>');
+    const cb = document.getElementById('nClear');
+    if (cb) cb.onclick = async (ev)=>{ ev.stopPropagation(); await HAD.clearNotifications(); box.innerHTML='<div class="empty">مفيش إشعارات</div>'; loadNotifs(); };
     box.classList.add('on');
     await HAD.markNotificationsSeen();
     loadNotifs();
