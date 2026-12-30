@@ -135,25 +135,28 @@ body.ready .namewrap img{opacity:1; transform:translateY(0) scale(1)}
   opacity:0; transition:opacity 1s ease .6s, transform 1s cubic-bezier(.2,.8,.2,1) .6s}
 body.ready .dock{opacity:1; transform:translate(-50%,0)}
 .dock .dblood{position:absolute; inset:0; z-index:1; overflow:hidden; border-radius:inherit; pointer-events:none}
-.dock .tide{position:absolute; left:0; right:0; bottom:-1px; height:82%;
+.dock .tide{position:absolute; left:0; right:-700px; bottom:-1px; height:82%;
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
   -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
   -webkit-mask-size:700px 100%; mask-size:700px 100%;
   background:linear-gradient(180deg,#ffb0d2 0%,#ff5b9f 9%,#ff2d84 24%,#d8006f 50%,#92003f 78%,#5e0028 100%);
-  animation:flow 16.3s linear infinite}
-@keyframes flow{
-  from{-webkit-mask-position:0 0; mask-position:0 0}
-  to{-webkit-mask-position:-700px 0; mask-position:-700px 0}}
-.dock .crest{position:absolute; left:0; right:0; bottom:-1px; height:82%; pointer-events:none;
+  -webkit-mask-position:0 0; mask-position:0 0;
+  animation:tideflow 16.3s linear infinite; will-change:transform}
+@keyframes tideflow{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-700px,0,0)}}
+.dock .crest{position:absolute; left:0; right:-700px; bottom:-1px; height:82%; pointer-events:none;
   background:linear-gradient(180deg,rgba(255,246,252,0) 15%,rgba(255,246,252,.95) 19.6%,rgba(255,150,200,.42) 22.4%,rgba(255,60,140,0) 28%);
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
   -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
   -webkit-mask-size:700px 100%; mask-size:700px 100%;
-  animation:flow 16.3s linear infinite; opacity:.95; filter:drop-shadow(0 -2px 6px rgba(255,90,160,.55))}
+  -webkit-mask-position:0 0; mask-position:0 0;
+  animation:tideflow 16.3s linear infinite; will-change:transform;
+  opacity:.95; filter:drop-shadow(0 -2px 6px rgba(255,90,160,.55))}
 .dock .dveil{position:absolute; inset:0; z-index:2;
-  background:linear-gradient(180deg,transparent 52%,rgba(3,6,18,.34) 78%,rgba(3,6,18,.46) 100%)}
+  background:linear-gradient(180deg,transparent 46%,rgba(3,6,18,.42) 74%,rgba(3,6,18,.62) 100%)}
 .dock .dsheen{position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
   background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 58%);
   mix-blend-mode:screen}
