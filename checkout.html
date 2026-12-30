@@ -519,6 +519,8 @@ main.paid .done{margin:0; width:100%}
   <a class="cart" href="cart.html" aria-label="السلة"><b class="cnum" id="cnum" aria-hidden="true"></b><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="hadiya-db.js"></script>
 <script>
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
@@ -530,31 +532,41 @@ infoBtn.onclick = ()=>{
 };
 document.body.classList.add('ready');
 
-const cartKey = 'hadiya-cart';
-const readCart = ()=>{ try { return JSON.parse(localStorage.getItem(cartKey)||'[]'); } catch(e){ return []; } };
-let cart = readCart();
+/* ---------- السلة والطلب ---------- */
+let CART = [], sub = 0, shipCost = 45;
 const itemsBox = document.getElementById('sitems');
-if (!cart.length){
-  document.getElementById('co').style.display='none';
-  const d = document.getElementById('done');
-  d.classList.add('on');
-  d.innerHTML = '<span class="dring" style="background:radial-gradient(circle at 50% 28%, rgba(255,120,190,.32), rgba(255,45,132,.10)); box-shadow:inset 0 0 0 1px rgba(255,150,200,.3), 0 0 38px rgba(255,45,132,.3)"><svg viewBox="0 0 24 24" style="width:32px;height:32px;fill:none;stroke:#ffd2e6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></span><h2>السلة فاضية</h2>'+
-    '<p class="dline">اختار حاجة من المتجر الأول وبعدين ارجع هنا.</p>'+
-    '<a class="gobtn" href="products.html">روح للمتجر</a>';
-} else {
-  itemsBox.innerHTML = cart.map(it=>
-    '<div class="sitem"><img src="'+it.img+'" alt=""><div><div class="n">'+it.name+'</div><div class="q">الكمية: '+it.qty+'</div></div>'+
-    '<div class="p">EGP '+(it.price*it.qty)+'</div></div>').join('');
-}
-const sub = cart.reduce((s,it)=>s+it.price*it.qty,0);
-const money = n => 'EGP ' + n;
-document.getElementById('ssub').textContent = money(sub);
-let shipCost = 45;
+const money = n => 'EGP ' + Number(n||0);
 const paint = ()=>{
+  document.getElementById('ssub').textContent = money(sub);
   document.getElementById('sship').textContent = money(shipCost);
   document.getElementById('stot').textContent = money(sub + shipCost);
 };
-paint();
+
+(async function(){
+  await HAD.ready();
+  HAD.paintBadge();
+  CART = await HAD.cartItems();
+  if (!CART.length){
+    document.getElementById('co').style.display='none';
+    const d = document.getElementById('done');
+    d.classList.add('on');
+    d.innerHTML = '<span class="dring" style="background:radial-gradient(circle at 50% 28%, rgba(255,120,190,.32), rgba(255,45,132,.10)); box-shadow:inset 0 0 0 1px rgba(255,150,200,.3), 0 0 38px rgba(255,45,132,.3)"><svg viewBox="0 0 24 24" style="width:32px;height:32px;fill:none;stroke:#ffd2e6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></span><h2>السلة فاضية</h2>'+
+      '<p class="dline">اختار حاجة من المتجر الأول وبعدين ارجع هنا.</p>'+
+      '<a class="gobtn" href="products.html">روح للمتجر</a>';
+    return;
+  }
+  itemsBox.innerHTML = CART.map(it=>
+    '<div class="sitem"><img src="'+it.img+'" alt=""><div><div class="n">'+it.name+'</div><div class="q">الكمية: '+it.qty+'</div></div>'+
+    '<div class="p">EGP '+(Number(it.price)*Number(it.qty||1))+'</div></div>').join('');
+  sub = CART.reduce((s,it)=>s+Number(it.price)*Number(it.qty||1),0);
+  paint();
+  const pr = HAD.profile();
+  if (pr){
+    const fn = document.getElementById('fname'), fp = document.getElementById('fphone');
+    if (fn && !fn.value) fn.value = pr.name || '';
+    if (fp && !fp.value) fp.value = pr.phone || '';
+  }
+})();
 
 /* اختيار شركة الشحن */
 const ship = document.getElementById('ship');
@@ -575,9 +587,9 @@ const cnum = document.getElementById('cnum'), cexp = document.getElementById('ce
 cnum.addEventListener('input', ()=>{ cnum.value = cnum.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim(); });
 cexp.addEventListener('input', ()=>{ let v = cexp.value.replace(/\D/g,'').slice(0,4); if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2); cexp.value = v; });
 
-/* تأكيد الطلب */
+/* تأكيد الطلب — بيتسجل في قاعدة البيانات */
 const hint = document.getElementById('hint');
-document.getElementById('place').onclick = ()=>{
+document.getElementById('place').onclick = async ()=>{
   const name = document.getElementById('fname').value.trim();
   const phone = document.getElementById('fphone').value.replace(/\s/g,'');
   const addr = document.getElementById('faddr').value.trim();
@@ -595,17 +607,25 @@ document.getElementById('place').onclick = ()=>{
     if (document.getElementById('ccvv').value.length < 3){ hint.textContent = 'CVV ناقص'; return; }
     if (document.getElementById('cname').value.trim().length < 3){ hint.textContent = 'اكتب الاسم على الكارت'; return; }
   }
-  hint.textContent = '';
-  const num = 'HDY-' + Math.random().toString(36).slice(2,7).toUpperCase();
-  document.getElementById('dnum').textContent = num;
-  document.getElementById('dline').textContent = 'الشحن مع ' + shipName + ' إلى ' + gov + ' · الدفع: ' + payName + ' · الإجمالي ' + money(sub + shipCost);
-  document.getElementById('co').style.display = 'none';
-  document.querySelector('.ph').style.display = 'none';
-  document.getElementById('done').classList.add('on');
-  document.querySelector('main').classList.add('paid');
-  const ab=document.querySelector('.dock .row.acts'); if(ab) ab.style.display='none';
-  localStorage.removeItem(cartKey);
-  window.scrollTo(0,0);
+  hint.textContent = 'بنأكد الطلب…';
+  const btn = document.getElementById('place');
+  btn.disabled = true;
+  try{
+    const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
+      ship_name:shipName, ship_cost:shipCost, pay:payName });
+    document.getElementById('dnum').textContent = res.code;
+    document.getElementById('dline').textContent = 'الشحن مع ' + shipName + ' إلى ' + gov + ' · الدفع: ' + payName + ' · الإجمالي ' + money(res.total);
+    hint.textContent = '';
+    document.getElementById('co').style.display = 'none';
+    document.querySelector('.ph').style.display = 'none';
+    document.getElementById('done').classList.add('on');
+    document.querySelector('main').classList.add('paid');
+    const ab = document.querySelector('.dock .row.acts'); if(ab) ab.style.display='none';
+    window.scrollTo(0,0);
+  }catch(e){
+    btn.disabled = false;
+    hint.textContent = e.message;
+  }
 };
 
 /* عدّاد السلة: رقم المنتجات على زرار السلة */

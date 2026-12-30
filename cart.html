@@ -314,6 +314,8 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   <span class="cartgap" aria-hidden="true"></span>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="hadiya-db.js"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -390,36 +392,42 @@ infoBtn.onclick = ()=>{
 };
 document.body.classList.add('ready');
 
-const cartKey = 'hadiya-cart';
-const readCart = ()=>{ try { return JSON.parse(localStorage.getItem(cartKey)||'[]'); } catch(e){ return []; } };
-const saveCart = c => localStorage.setItem(cartKey, JSON.stringify(c));
+/* السلة: من قاعدة البيانات لو داخل، أو من المتصفح لو زائر */
+let CART = [];
+const clist = document.getElementById('clist');
 
-function render(){
-  const c = readCart();
-  const list = document.getElementById('clist');
+async function paintCart(){
+  CART = await HAD.cartItems();
   const empty = document.getElementById('cempty');
   const total = document.getElementById('ctotal');
   const acts = document.getElementById('cacts');
-  if (!c.length){ empty.style.display=''; list.style.display='none'; total.style.display='none'; acts.style.display='none'; return; }
-  empty.style.display='none'; list.style.display='grid'; total.style.display='flex'; acts.style.display='';
-  list.innerHTML = c.map((it,i)=>
+  if (!CART.length){
+    clist.innerHTML = ''; empty.style.display=''; clist.style.display='none';
+    total.style.display='none'; acts.style.display='none'; return;
+  }
+  empty.style.display='none'; clist.style.display='grid'; total.style.display='flex'; acts.style.display='';
+  clist.innerHTML = CART.map((it)=>
     '<div class="crow"><img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div>'+
     '<div class="cp">EGP '+it.price+'</div></div>'+
-    '<div class="qty"><button data-m="'+i+'">−</button><span>'+it.qty+'</span><button data-p="'+i+'">+</button></div>'+
-    '<button class="del" data-d="'+i+'" aria-label="شيل">✕</button></div>'
+    '<div class="qty"><button data-m="'+it.product_id+'">−</button><span>'+it.qty+'</span><button data-p="'+it.product_id+'">+</button></div>'+
+    '<button class="del" data-d="'+it.product_id+'" aria-label="شيل">✕</button></div>'
   ).join('');
-  document.getElementById('ctval').textContent = 'EGP ' + c.reduce((s,it)=>s+it.price*it.qty,0);
+  const sum = CART.reduce((s,it)=>s+Number(it.price)*Number(it.qty||1),0);
+  document.getElementById('ctval').textContent = 'EGP ' + sum;
 }
-document.getElementById('clist').addEventListener('click', e=>{
+clist.addEventListener('click', async (e)=>{
   const b = e.target.closest('button'); if(!b) return;
-  const c = readCart();
-  if (b.dataset.d!==undefined){ c.splice(+b.dataset.d,1); }
-  if (b.dataset.p!==undefined){ c[+b.dataset.p].qty++; }
-  if (b.dataset.m!==undefined){ const it=c[+b.dataset.m]; it.qty--; if(it.qty<1) c.splice(+b.dataset.m,1); }
-  saveCart(c); render();
+  const key = b.dataset.d || b.dataset.p || b.dataset.m;
+  const it = CART.find(x=>String(x.product_id)===String(key));
+  if (!it) return;
+  if (b.dataset.d !== undefined) await HAD.cartRemove(it.product_id);
+  if (b.dataset.p !== undefined) await HAD.cartSetQty(it.product_id, Number(it.qty)+1);
+  if (b.dataset.m !== undefined) await HAD.cartSetQty(it.product_id, Number(it.qty)-1);
+  await paintCart(); HAD.paintBadge();
 });
 document.getElementById('checkout').onclick = ()=>{ location.href = 'checkout.html'; };
-render();
+HAD.ready().then(()=>{ paintCart(); HAD.paintBadge(); });
+addEventListener('pageshow', ()=>{ paintCart(); HAD.paintBadge(); });
 
 
 /* الشريط: الاختيار من غير إطار، ضوء بس. والزرار اللي ليه data-href بينقّل */

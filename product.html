@@ -404,6 +404,8 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   <a class="cart" href="cart.html" aria-label="السلة"><b class="cnum" id="cnum" aria-hidden="true"></b><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="hadiya-db.js"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -428,7 +430,7 @@ const CATS = [
 
 
 /* ====== منتجات مؤقتة (من أمازون) — تتبدل بالحقيقية ====== */
-const PRODUCTS = [
+let PRODUCTS = [
   {cat:'هدايا', sub:'بوكسات', name:'سيروم وبلسم جوز الهند', price:515, img:'images/products/p01.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
   {cat:'هدايا', sub:'بوكسات', name:'طقم العناية فانيليا دريم', price:1300, img:'images/products/p02.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
   {cat:'هدايا', sub:'بوكسات', name:'بوكس هدايا كوكيز كراش', price:1600, img:'images/products/p03.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
@@ -510,37 +512,64 @@ document.getElementById('thumbs').addEventListener('click', e=>{
   pimg.style.objectPosition = v.style ? '50% 35%' : '50% 50%';
 });
 
-/* السلة محفوظة في المتصفح */
-const cartKey = 'hadiya-cart';
-const readCart = ()=>{ try { return JSON.parse(localStorage.getItem(cartKey)||'[]'); } catch(e){ return []; } };
-function addToCart(){
-  const c = readCart();
-  const found = c.find(x=>x.img===p.img);
-  if (found) found.qty++; else c.push({img:p.img, name:p.name, price:p.price, qty:1});
-  localStorage.setItem(cartKey, JSON.stringify(c));
-}
+/* السلة: قاعدة بيانات لو داخل، أو المتصفح لو زائر */
 const toast = document.getElementById('toast');
 const flash = (msg)=>{ toast.textContent = msg; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'), 1800); };
 const addBtn = document.getElementById('add');
-const inCart = ()=> readCart().some(x=>x.img===p.img);
-const syncAdd = ()=>{
-  const has = inCart();
-  addBtn.classList.toggle('added', has);
-  addBtn.textContent = has ? 'إزالة' : 'أضف للسلة';
+let IN_CART = false;
+const syncAdd = ()=>{ addBtn.classList.toggle('added', IN_CART); addBtn.textContent = IN_CART ? 'إزالة' : 'أضف للسلة'; };
+const cartKey = 'hadiya-cart';
+async function refreshCartState(){
+  try{
+    await HAD.ready();
+    const c = await HAD.cartItems();
+    IN_CART = c.some(x => (p.id && x.product_id === p.id) || (p.slug && x.slug === p.slug));
+    syncAdd();
+  }catch(e){}
+}
+addBtn.onclick = async ()=>{
+  try{
+    await HAD.ready();
+    if (IN_CART){
+      const c = await HAD.cartItems();
+      const it = c.find(x => (p.id && x.product_id === p.id) || (p.slug && x.slug === p.slug));
+      if (it) await HAD.cartRemove(it.product_id);
+      flash('اتشالت من السلة');
+    } else {
+      await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, 1);
+      flash('اتضافت للسلة ✓');
+    }
+    await refreshCartState();
+    HAD.paintBadge();
+  }catch(e){ flash(e.message); }
 };
-addBtn.onclick = ()=>{
-  if (inCart()){
-    localStorage.setItem(cartKey, JSON.stringify(readCart().filter(x=>x.img!==p.img)));
-    flash('اتشالت من السلة');
-  } else {
-    addToCart();
-    flash('اتضافت للسلة ✓');
-  }
-  cartNum(); syncAdd();
+document.getElementById('buy').onclick = async ()=>{
+  try{
+    await HAD.ready();
+    if (!IN_CART) await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, 1);
+  }catch(e){}
+  location.href = 'cart.html';
 };
-syncAdd();
-addEventListener('pageshow', syncAdd);
-document.getElementById('buy').onclick = ()=>{ addToCart(); location.href = 'cart.html'; };
+refreshCartState();
+addEventListener('pageshow', ()=>{ refreshCartState(); HAD.paintBadge(); });
+
+/* المنتج من قاعدة البيانات */
+(async ()=>{
+  try{
+    await HAD.ready();
+    const d = await HAD.product(id);
+    if (!d) return;
+    p.id = d.id; p.slug = d.slug; p.img = d.img; p.name = d.name; p.price = d.price;
+    p.cat = d.cat; p.sub = d.sub; p.desc = d.descr;
+    pimg.src = d.img; pimg.alt = d.name;
+    document.getElementById('pchip').textContent = d.cat + ' · ' + (d.sub||'');
+    document.getElementById('pname').textContent = d.name;
+    document.getElementById('pprice').textContent = 'EGP ' + d.price;
+    document.getElementById('pdesc').textContent = d.descr || '';
+    document.querySelectorAll('#thumbs img').forEach(im=> im.src = d.img);
+    await refreshCartState();
+  }catch(e){ console.warn(e); }
+})();
 
 /* عدّاد السلة: رقم المنتجات على زرار السلة */
 const cartNum = ()=>{

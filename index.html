@@ -339,6 +339,8 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
 
 <div id="load">HADIYA</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="hadiya-db.js"></script>
 <script>
 /* =========================================================
    HADIYA
@@ -964,5 +966,6 @@ cartNum();
 addEventListener('pageshow', cartNum);
 addEventListener('focus', cartNum);
 </script>
+<script>HAD.ready().then(function(){ HAD.paintBadge(); });</script>
 </body>
 </html>

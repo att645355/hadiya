@@ -339,7 +339,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
     </div>
     <form class="aform" id="fin" novalidate>
       <label>الموبايل أو الإيميل
-        <input id="lin" autocomplete="username" placeholder="01xxxxxxxxx أو name@mail.com">
+        <input id="lin" autocomplete="username" placeholder="01xxxxxxxxx">
       </label>
       <label>كلمة السر
         <div class="pwwrap">
@@ -414,25 +414,12 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   <!-- إحنا في صفحة السلة أصلاً: مفيش زر سلة هنا، والمكان محفوظ عشان ⓘ ما يتحركش -->
   <span class="cartgap" aria-hidden="true"></span>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="hadiya-db.js"></script>
 <script>
-const USERS='hadiya-users', SESS='hadiya-user';
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 const card=$('authcard'), fin=$('fin'), fup=$('fup'), adone=$('adone');
 const hintIn=$('hintIn'), hintUp=$('hintUp');
-
-/* تشفير بسيط لكلمة السر (SHA-256) — مش بديل عن سيرفر حقيقي */
-const hash = async (txt)=>{
-  try{
-    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
-    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-  }catch(e){
-    let h=0; for(let i=0;i<txt.length;i++){ h=((h<<5)-h+txt.charCodeAt(i))|0; }
-    return 'x'+Math.abs(h).toString(16);
-  }
-};
-const users = ()=>{ try{ return JSON.parse(localStorage.getItem(USERS)||'[]'); }catch(e){ return []; } };
-const saveUsers = u=>localStorage.setItem(USERS, JSON.stringify(u));
-const session = ()=>{ try{ return JSON.parse(localStorage.getItem(SESS)||'null'); }catch(e){ return null; } };
 
 function setTab(t){
   card.dataset.tab = t;
@@ -452,26 +439,40 @@ document.querySelectorAll('.eye').forEach(b=>{
   };
 });
 
-function welcome(u){
+function welcome(pr){
   fin.style.display='none'; fup.style.display='none';
   document.querySelector('.atabs').style.display='none';
   adone.classList.add('on');
-  $('hiName').textContent = 'أهلاً ' + (u.name||'بيك');
-  $('hiSub').textContent = u.phone ? ('حسابك مربوط بـ ' + u.phone) : 'دخلت على حسابك.';
+  $('hiName').textContent = 'أهلاً ' + ((pr && (pr.name||pr.store_name)) || 'بيك');
+  $('hiSub').textContent = pr && pr.phone ? ('حسابك مربوط بـ ' + pr.phone) : 'دخلت على حسابك.';
+  const old = document.getElementById('roleLinks');
+  if (old) old.remove();
+  let extra = '';
+  if (pr && (pr.role==='vendor' || pr.role==='admin'))
+    extra += '<a class="gobtn" href="vendor.html" style="margin-inline-start:8px">لوحة المتجر</a>';
+  if (pr && pr.role==='admin')
+    extra += '<a class="gobtn" href="admin.html" style="margin-inline-start:8px">لوحة التحكم</a>';
+  if (extra){
+    const d = document.createElement('div');
+    d.id = 'roleLinks'; d.style.marginTop = '12px'; d.innerHTML = extra;
+    adone.appendChild(d);
+  }
 }
-$('logout').onclick = ()=>{ localStorage.removeItem(SESS); location.reload(); };
+
+$('logout').onclick = async ()=>{ await HAD.signOut(); location.reload(); };
 
 fin.onsubmit = async (e)=>{
   e.preventDefault();
-  const key = $('lin').value.trim().toLowerCase(), pw = $('lpw').value;
-  if(!key || !pw){ hintIn.className='ahint'; hintIn.textContent='اكتب الموبايل/الإيميل وكلمة السر'; return; }
-  const u = users().find(x=> (x.phone&&x.phone===key) || (x.mail&&x.mail.toLowerCase()===key));
-  if(!u){ hintIn.className='ahint'; hintIn.textContent='مفيش حساب بالبيانات دي'; return; }
-  const h = await hash(pw);
-  if(h!==u.pw){ hintIn.className='ahint'; hintIn.textContent='كلمة السر غلط'; return; }
-  localStorage.setItem(SESS, JSON.stringify({name:u.name, phone:u.phone, mail:u.mail}));
-  hintIn.className='ahint ok'; hintIn.textContent='تمام…';
-  setTimeout(()=>welcome(u), 260);
+  const phone = $('lin').value.trim(), pw = $('lpw').value;
+  if (!phone || !pw){ hintIn.className='ahint'; hintIn.textContent='اكتب الموبايل وكلمة السر'; return; }
+  hintIn.className='ahint'; hintIn.textContent='بندخل…';
+  try{
+    const pr = await HAD.signIn(phone, pw);
+    hintIn.className='ahint ok'; hintIn.textContent='تمام…';
+    setTimeout(()=>welcome(pr), 240);
+  }catch(err){
+    hintIn.className='ahint'; hintIn.textContent = err.message;
+  }
 };
 
 fup.onsubmit = async (e)=>{
@@ -479,23 +480,26 @@ fup.onsubmit = async (e)=>{
   const name=$('uname').value.trim(), phone=$('uphone').value.replace(/\s/g,''), mail=$('umail').value.trim(),
         pw=$('upw').value, pw2=$('upw2').value;
   const bad = t=>{ hintUp.className='ahint'; hintUp.textContent=t; };
-  if(name.length<3) return bad('اكتب اسمك (٣ حروف على الأقل)');
-  if(!/^01\d{9}$/.test(phone)) return bad('الموبايل لازم ١١ رقم ويبدأ بـ 01');
-  if(mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return bad('الإيميل مش مظبوط');
-  if(pw.length<6) return bad('كلمة السر ٦ حروف على الأقل');
-  if(pw!==pw2) return bad('كلمة السر مش متطابقة');
-  const list = users();
-  if(list.some(x=>x.phone===phone)) return bad('الموبايل ده معمول بيه حساب قبل كده');
-  const rec = {name, phone, mail, pw: await hash(pw), at: Date.now()};
-  list.push(rec); saveUsers(list);
-  localStorage.setItem(SESS, JSON.stringify({name, phone, mail}));
-  hintUp.className='ahint ok'; hintUp.textContent='تم إنشاء الحساب';
-  setTimeout(()=>welcome(rec), 260);
+  if (name.length<3) return bad('اكتب اسمك (٣ حروف على الأقل)');
+  if (!/^01\d{9}$/.test(phone)) return bad('الموبايل لازم ١١ رقم ويبدأ بـ 01');
+  if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return bad('الإيميل مش مظبوط');
+  if (pw.length<6) return bad('كلمة السر ٦ حروف على الأقل');
+  if (pw!==pw2) return bad('كلمة السر مش متطابقة');
+  hintUp.className='ahint'; hintUp.textContent='بنعمل الحساب…';
+  try{
+    const pr = await HAD.signUp({name:name, phone:phone, email:mail, password:pw});
+    hintUp.className='ahint ok'; hintUp.textContent='تم إنشاء الحساب';
+    setTimeout(()=>welcome(pr), 240);
+  }catch(err){
+    bad(err.message);
+  }
 };
 
-/* لو داخل قبل كده */
-const s = session();
-if(s && s.name){ welcome(s); }
+HAD.ready().then(()=>{
+  const pr = HAD.profile();
+  if (pr) welcome(pr);
+  HAD.paintBadge();
+});
 </script>
 </body>
 </html>
