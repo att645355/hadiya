@@ -391,4 +391,16 @@ const HAD = (function () {
     vendorOrders: vendorOrders, uploadImage: uploadImage
   };
 })();
+
+/* أي زرار في الشريط عليه data-href يودّي لمكانه من أي صفحة */
+document.addEventListener('click', function (e) {
+  var el = e.target && e.target.closest ? e.target.closest('[data-href]') : null;
+  if (!el) return;
+  var href = el.getAttribute('data-href');
+  if (!href) return;
+  e.preventDefault();
+  if (href.indexOf('#') === 0) { location.hash = href.slice(1); return; }
+  location.href = href;
+}, true);
+
 window.HAD = HAD;
