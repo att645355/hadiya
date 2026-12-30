@@ -344,6 +344,9 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .authcard.slim .agobtns{display:block}
 .authcard.slim .agobtns .main{display:flex; width:100%; justify-content:center}
 .authcard.slim .aswitch{margin:12px 0 0}
+.authcard.slim #roleLinks{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+.authcard.slim #roleLinks a{font-size:11.5px; font-weight:600; color:#9fbdd8; text-decoration:none}
+.authcard.slim #roleLinks a:hover{color:#ffd0e4}
 </style>
 </head>
 <body>
@@ -473,11 +476,11 @@ function welcome(pr){
   $('hiSub').textContent = pr && pr.phone ? ('حسابك مربوط بـ ' + pr.phone) : 'دخلت على حسابك.';
   const old = document.getElementById('roleLinks');
   if (old) old.remove();
-  let extra = '<a class="gobtn" href="account.html">حسابي وطلباتي</a>';
+  let extra = '<a href="account.html">حسابي وطلباتي</a>';
   if (pr && (pr.role==='vendor' || pr.role==='admin'))
-    extra += '<a class="gobtn" href="vendor.html" style="margin-inline-start:8px">لوحة المتجر</a>';
+    extra += '<a href="vendor.html">لوحة المتجر</a>';
   if (pr && pr.role==='admin')
-    extra += '<a class="gobtn" href="admin.html" style="margin-inline-start:8px">لوحة التحكم</a>';
+    extra += '<a href="admin.html">لوحة التحكم</a>';
   if (extra){
     const d = document.createElement('div');
     d.id = 'roleLinks'; d.style.marginTop = '12px'; d.innerHTML = extra;
