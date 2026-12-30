@@ -512,7 +512,7 @@ main.paid .done{margin:0; width:100%}
       </div>
       <div class="sline" id="cLine" style="display:none"><span>خصم <b id="cName"></b></span><b id="cdisc">EGP 0</b></div>
       <div class="sline"><span>المجموع</span><b id="ssub">EGP 0</b></div>
-      <div class="sline"><span>الشحن</span><b id="sship">EGP 45</b></div>
+      <div class="sline"><span>الشحن</span><b id="sship">—</b></div>
       <div class="stotal"><span>الإجمالي</span><b id="stot">EGP 0</b></div>
       <p class="hint" id="hint"></p>
     </aside>
@@ -602,7 +602,7 @@ const paint = ()=>{
   }
   itemsBox.innerHTML = CART.map(it=>
     '<div class="sitem"><img src="'+it.img+'" alt=""><div><div class="n">'+it.name+'</div><div class="q">الكمية: '+it.qty+'</div></div>'+
-    '<div class="p">EGP '+(Number(it.price)*Number(it.qty||1))+'</div></div>').join('');
+    '<div class="p">'+money(Number(it.price)*Number(it.qty||1))+'</div></div>').join('');
   sub = CART.reduce((s,it)=>s+Number(it.price)*Number(it.qty||1),0);
   paint();
   try{
