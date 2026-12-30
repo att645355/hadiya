@@ -244,6 +244,14 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .card .pic{background:linear-gradient(160deg,rgba(24,36,68,.92),rgba(8,12,28,.96)) !important}
 .card .pic img{opacity:0; transition:opacity .35s}
 .card .pic img.ld{opacity:1}
+/* ---------- موبايل: الاسم سطر كامل والسعر تحته ---------- */
+@media (max-width:560px){
+  .card{border-radius:20px}
+  .card .pic{left:8px; right:8px; top:8px; bottom:58px; border-radius:14px}
+  .card .meta{flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; padding:9px 12px 11px}
+  .card .nm{font-size:12px; width:100%}
+  .card .pr{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -495,12 +503,3 @@ addEventListener('focus', cartNum);
 </script>
 </body>
 </html>
-
-/* ---------- موبايل: الاسم سطر كامل والسعر تحته ---------- */
-@media (max-width:560px){
-  .card{border-radius:20px}
-  .card .pic{left:8px; right:8px; top:8px; bottom:58px; border-radius:14px}
-  .card .meta{flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; padding:9px 12px 11px}
-  .card .nm{font-size:12px; width:100%}
-  .card .pr{font-size:12.5px}
-}

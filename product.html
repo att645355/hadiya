@@ -389,6 +389,17 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   font-weight:800; color:#eaf4ff; background:rgba(255,255,255,.07)}
 .qtyrow button:hover{background:rgba(255,45,132,.22)}
 .qtyrow span{min-width:30px; text-align:center; font-size:13.5px; font-weight:800}
+/* ---------- موبايل: صورة أقصر عشان الاسم والسعر يبانوا فوق شريط الشراء ---------- */
+@media (max-width:560px){
+  .pdp .shot{aspect-ratio:4/3}
+  .pdp .thumbs{margin-top:10px; gap:8px}
+  .pdp .thumbs button{width:52px; height:52px; border-radius:14px}
+  .pdp .acts{display:none}
+  .pdp h1{font-size:21px; margin-bottom:6px}
+  .pdp .price{font-size:23px; margin-bottom:10px}
+  .pdp .desc{font-size:13px; line-height:1.75; margin-bottom:14px}
+  .pdp .chip{margin-bottom:9px}
+}
 </style>
 </head>
 <body>
@@ -673,15 +684,3 @@ addEventListener('focus', cartNum);
 </script>
 </body>
 </html>
-
-/* ---------- موبايل: صورة أقصر عشان الاسم والسعر يبانوا فوق شريط الشراء ---------- */
-@media (max-width:560px){
-  .pdp .shot{aspect-ratio:4/3}
-  .pdp .thumbs{margin-top:10px; gap:8px}
-  .pdp .thumbs button{width:52px; height:52px; border-radius:14px}
-  .pdp .acts{display:none}
-  .pdp h1{font-size:21px; margin-bottom:6px}
-  .pdp .price{font-size:23px; margin-bottom:10px}
-  .pdp .desc{font-size:13px; line-height:1.75; margin-bottom:14px}
-  .pdp .chip{margin-bottom:9px}
-}
