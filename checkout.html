@@ -27,7 +27,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   opacity:.34; mix-blend-mode:screen; filter:saturate(1.35) blur(.4px); animation:drift 58s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.18) translate3d(-2%,-2%,0)}}
 /* ---------- header ---------- */
-.page{position:relative; z-index:1; padding:38px 26px 140px; max-width:1180px; margin:0 auto}
+.page{position:relative; z-index:1; padding:38px 26px 200px; max-width:1180px; margin:0 auto}
 .ph{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:30px}
 .ph h1{margin:0; font-size:clamp(30px,5vw,46px); font-weight:900; letter-spacing:-.5px; line-height:1;
   text-shadow:0 0 26px rgba(90,180,255,.55), 0 0 60px rgba(255,45,132,.30)}
@@ -356,6 +356,24 @@ main.paid .done{margin:0; width:100%}
 @keyframes cnumpulse{
   0%,100%{box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 10px rgba(255,45,132,.75), 0 0 18px rgba(255,45,132,.35)}
   50%{box-shadow:0 0 0 1.5px rgba(8,10,26,.92), 0 0 16px rgba(255,45,132,1), 0 0 30px rgba(255,45,132,.6)}}
+
+/* ---------- شريط الأكشن الكبير فوق البار ---------- */
+.actbar{position:fixed; z-index:27; left:50%; transform:translateX(-50%); bottom:119px;
+  display:flex; gap:10px; width:min(472px,calc(100vw - 40px)); height:58px}
+.actbar button{flex:1 1 0; border:0; border-radius:999px; cursor:pointer; font-family:inherit;
+  font-size:15px; font-weight:900; letter-spacing:.2px; display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:transform .18s, box-shadow .3s, background .3s}
+.actbar button:active{transform:scale(.985)}
+.actbar .a-buy{flex:1.3 1 0; color:#fff; background:linear-gradient(180deg,#ff4f9e,#d8006f);
+  box-shadow:inset 0 1px 0 rgba(255,200,225,.55), 0 16px 36px rgba(0,0,0,.5), 0 0 30px rgba(255,45,132,.55)}
+.actbar .a-buy:hover{box-shadow:inset 0 1px 0 rgba(255,200,225,.7), 0 18px 40px rgba(0,0,0,.55), 0 0 44px rgba(255,45,132,.75)}
+.actbar .a-add{color:#eaf4ff; background:linear-gradient(180deg,rgba(9,15,34,.94),rgba(3,6,20,.96));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.28), inset 0 0 0 1px rgba(150,205,255,.20), 0 16px 36px rgba(0,0,0,.5)}
+.actbar .a-add:hover{background:linear-gradient(180deg,rgba(14,22,46,.96),rgba(5,9,26,.97))}
+.actbar .a-add.added{color:#ffc9e0; background:rgba(255,45,132,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,120,180,.6), 0 14px 30px rgba(0,0,0,.45)}
+@media (max-width:900px){ .actbar{height:52px} .actbar button{font-size:13.5px} }
+@media (max-width:560px){ .actbar{width:calc(100vw - 26px); height:50px; gap:8px} .actbar button{font-size:12.5px} }
 </style>
 </head>
 <body>
@@ -431,7 +449,6 @@ main.paid .done{margin:0; width:100%}
       <div class="sline"><span>المجموع</span><b id="ssub">EGP 0</b></div>
       <div class="sline"><span>الشحن</span><b id="sship">EGP 45</b></div>
       <div class="stotal"><span>الإجمالي</span><b id="stot">EGP 0</b></div>
-      <button class="pay-btn" id="place">تأكيد الطلب</button>
       <p class="hint" id="hint"></p>
     </aside>
   </div>
@@ -445,6 +462,9 @@ main.paid .done{margin:0; width:100%}
   </div>
 </main>
 
+<div class="actbar" id="actbar">
+  <button class="a-buy" id="place">تأكيد الطلب</button>
+</div>
 <div class="dockglow" aria-hidden="true"></div>
 <nav class="dock" id="dock" data-mode="main">
   <div class="dblood" aria-hidden="true">
@@ -558,6 +578,7 @@ document.getElementById('place').onclick = ()=>{
   document.querySelector('.ph').style.display = 'none';
   document.getElementById('done').classList.add('on');
   document.querySelector('main').classList.add('paid');
+  const ab=document.getElementById('actbar'); if(ab) ab.style.display='none';
   localStorage.removeItem(cartKey);
   window.scrollTo(0,0);
 };
@@ -573,6 +594,14 @@ const cartNum = ()=>{
 cartNum();
 addEventListener('pageshow', cartNum);
 addEventListener('focus', cartNum);
+
+/* شريط الأكشن بيقعد فوق البار بنفس عرضه بالظبط */
+const placeAct = ()=>{
+  const b = document.getElementById('actbar'), d = document.getElementById('dock');
+  if(!b || !d) return;
+  b.style.bottom = Math.round(window.innerHeight - d.getBoundingClientRect().top + 10) + 'px';
+};
+placeAct(); addEventListener('resize', placeAct); addEventListener('load', placeAct);
 </script>
 </body>
 </html>
