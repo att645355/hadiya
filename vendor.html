@@ -63,7 +63,12 @@ input,select,textarea{font-family:inherit;font-size:13px;color:#eaf4ff;backgroun
 input:focus,select:focus,textarea:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,132,.12)}
 label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.empty{padding:26px 10px;text-align:center;color:var(--dim);font-size:12.5px}
+.empty{padding:34px 22px;text-align:center;color:#9fbdd8;font-size:13px;line-height:1.8;
+  border-radius:22px;background:linear-gradient(160deg,rgba(16,26,52,.55),rgba(6,10,24,.66));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.12), inset 0 -18px 36px rgba(40,0,24,.22), 0 16px 40px rgba(0,0,0,.30)}
+.empty::before{content:'';display:block;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%, rgba(255,120,190,.34), rgba(255,45,132,.08));
+  box-shadow:inset 0 0 0 1px rgba(255,150,200,.28), 0 0 28px rgba(255,45,132,.26)}
 .items{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
 .item{display:flex;gap:9px;align-items:center;font-size:12px}
 .item img{width:34px;height:34px;border-radius:10px;object-fit:cover}
