@@ -333,6 +333,17 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock{width:calc(100vw - 26px); max-width:472px; min-width:0}
   .dock .nav, .dock .row{width:100%; justify-content:space-around}
 }
+/* ---------- بعد الدخول: كارت واحد بسيط بس ---------- */
+.authcard.slim{padding:24px 20px}
+.authcard.slim .ahead,
+.authcard.slim .arng,
+.authcard.slim .atabs,
+.authcard.slim .agobtns a:not(.main){display:none !important}
+.authcard.slim .adone h2{margin:0 0 4px; font-size:20px}
+.authcard.slim .adone p{margin:0 0 16px; font-size:12.5px}
+.authcard.slim .agobtns{display:block}
+.authcard.slim .agobtns .main{display:flex; width:100%; justify-content:center}
+.authcard.slim .aswitch{margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -435,6 +446,7 @@ const card=$('authcard'), fin=$('fin'), fup=$('fup'), adone=$('adone');
 const hintIn=$('hintIn'), hintUp=$('hintUp');
 
 function setTab(t){
+  card.classList.remove('slim');
   card.dataset.tab = t;
   document.querySelectorAll('.atab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
   fin.style.display = t==='in' ? 'grid' : 'none';
@@ -455,6 +467,7 @@ document.querySelectorAll('.eye').forEach(b=>{
 function welcome(pr){
   fin.style.display='none'; fup.style.display='none';
   document.querySelector('.atabs').style.display='none';
+  card.classList.add('slim');
   adone.classList.add('on');
   $('hiName').textContent = 'أهلاً ' + ((pr && (pr.name||pr.store_name)) || 'بيك');
   $('hiSub').textContent = pr && pr.phone ? ('حسابك مربوط بـ ' + pr.phone) : 'دخلت على حسابك.';
