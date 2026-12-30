@@ -344,7 +344,7 @@ const svg = k => '<svg class="ic" viewBox="0 0 24 24">'+ICONS[k]+'</svg>';
 /* ====== الأقسام وأقسامها الفرعية — عدّل القائمة دي بس والباقي بيتظبط لوحده ====== */
 const grid = document.getElementById('grid');
 const catsRow = document.getElementById('cats');
-let curCat = CATS[0].label, curSub = CATS[0].subs[0].label, level = 1;
+let curCat = null, curSub = null, level = 1;   /* أول ما تفتح الصفحة: مفيش قسم مختار وكل المنتجات ظاهرة */
 
 /* بيرسم الشبكة: قسم + قسم فرعي، أو نتايج بحث */
 function drawProducts(cat, sub, q){
@@ -386,7 +386,7 @@ function drawCats(){
 catsRow.addEventListener('click', e=>{
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.back){ level = 1; drawCats(); drawProducts(curCat, null); return; }
+  if (b.dataset.back){ level = 1; curCat = null; curSub = null; drawCats(); drawProducts(null, null); return; }
   if (b.dataset.sub){
     curCat = b.dataset.cat; curSub = b.dataset.sub;
     drawCats(); drawProducts(curCat, curSub);
