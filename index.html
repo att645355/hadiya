@@ -147,6 +147,41 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   font-family:"Inter",Georgia,serif; font-style:italic; font-size:14px; color:#88a8c8; font-weight:400}
 .dock .info:hover{background:rgba(160,220,255,.12)}
 
+/* ================= footer / أسفل الموقع ================= */
+.foot{position:fixed; z-index:22; right:26px; bottom:26px; display:flex; gap:14px; align-items:center;
+  opacity:0; transform:translateY(10px); transition:opacity .9s ease .75s, transform .9s cubic-bezier(.2,.8,.2,1) .75s}
+body.ready .foot{opacity:1; transform:translateY(0)}
+.gi{position:relative; display:block; width:64px; height:64px; border-radius:21px; overflow:hidden; cursor:pointer;
+  background:linear-gradient(152deg,rgba(14,20,44,.34),rgba(5,8,20,.46) 52%,rgba(20,12,34,.36));
+  border:1px solid rgba(208,238,255,.15);
+  box-shadow:0 9px 22px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -9px 15px rgba(40,0,18,.26);
+  -webkit-backdrop-filter:blur(7px) saturate(1.22); backdrop-filter:blur(7px) saturate(1.22);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+.gi:hover{transform:translateY(-2px); border-color:rgba(226,244,255,.24);
+  box-shadow:0 13px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -9px 15px rgba(60,0,26,.2)}
+.gi[data-net="fb"],.gi[data-net="wa"]{border-radius:50%}
+.gi canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.gi .logo{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:32px; height:32px; display:block;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 5px rgba(50,0,16,.7))}
+.gi .logo svg{width:100%; height:100%; display:block}
+.gi .logo .f{fill:#f4faff}
+.gi .logo .s{fill:none; stroke:#f4faff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.gi .crack{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible}
+.gi .spec{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.80;
+  background:
+    radial-gradient(96% 60% at 16% 0%, rgba(255,255,255,.70), rgba(255,255,255,0) 50%),
+    radial-gradient(54% 40% at 86% 100%, rgba(255,255,255,.14), rgba(255,255,255,0) 64%),
+    linear-gradient(124deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.30) 34%, rgba(255,255,255,.03) 41%, rgba(255,255,255,0) 52%)}
+.gi .crack .ckd{stroke:rgba(26,0,14,.46); stroke-width:1.5; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round}
+.gi .crack .ck{stroke:rgba(238,248,255,.80); stroke-width:.8; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round;
+  filter:drop-shadow(0 0 1.6px rgba(255,110,165,.5))}
+.gi .crack .ck2{stroke:rgba(238,248,255,.40); stroke-width:.7; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round}
+@media (max-width:900px){
+  .foot{right:14px; bottom:96px; gap:10px}
+  .gi{width:54px; height:54px; border-radius:18px}
+  .gi .logo{width:27px; height:27px}
+}
+
 /* ================= panel ================= */
 .panel{position:fixed; z-index:30; inset:0; display:grid; place-items:center; padding:24px;
   background:rgba(3,6,18,.66); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
@@ -233,6 +268,27 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   <div class="sep"></div>
   <button class="info" id="infoBtn" aria-label="عن المتجر">i</button>
 </nav>
+
+<footer class="foot" id="foot" aria-label="أسفل الموقع">
+  <a class="gi" data-net="ig" href="#" aria-label="Instagram">
+    <canvas></canvas>
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle class="s" cx="12" cy="12" r="4.1"/><circle class="f" cx="17.1" cy="6.9" r="1.25"/></svg></span>
+    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ckd" fill="none"/><path class="ck" fill="none"/><path class="ck2" fill="none"/></svg>
+    <span class="spec"></span>
+  </a>
+  <a class="gi" data-net="fb" href="#" aria-label="Facebook">
+    <canvas></canvas>
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.84.23-1.41 1.44-1.41h1.55V5.2c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.0H8.05v2.9h2.5V21h3.05Z"/></svg></span>
+    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ckd" fill="none"/><path class="ck" fill="none"/><path class="ck2" fill="none"/></svg>
+    <span class="spec"></span>
+  </a>
+  <a class="gi" data-net="wa" href="#" aria-label="WhatsApp">
+    <canvas></canvas>
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M20.2 11.9a8.2 8.2 0 0 1-12.1 7.2L3.9 20.2l1.1-4.1A8.2 8.2 0 1 1 20.2 11.9Z"/><path class="f" d="M9.1 7.6c-.2 0-.5.07-.72.35-.24.28-.9.87-.9 2.1s.92 2.42 1.05 2.6c.13.18 1.79 2.83 4.4 3.86 2.17.85 2.61.68 3.08.63.47-.05 1.52-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.16-.5-.29-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.18-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.51-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.06-.13-.58-1.4-.79-1.9-.2-.5-.41-.43-.57-.44h-.45Z"/></svg></span>
+    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ckd" fill="none"/><path class="ck" fill="none"/><path class="ck2" fill="none"/></svg>
+    <span class="spec"></span>
+  </a>
+</footer>
 
 <div class="panel" id="panel">
   <div class="card">
@@ -398,7 +454,7 @@ function size(){
   }
   ctx.setTransform(DPR,0,0,DPR,0,0);
   fctx.setTransform(DPR,0,0,DPR,0,0);
-  makeStars(); measure();
+  makeStars(); measure(); sizeIcons();
 }
 function measure(){
   const prev = charw.style.transform;
@@ -783,6 +839,230 @@ function drawFloor(t){
   ctx.globalAlpha = 1;
 }
 
+/* =========================================================
+   footer glass icons — cracked glass, blood crawling inside
+   ========================================================= */
+const gicons = [...document.querySelectorAll('.gi')].map(el => {
+  const c = el.querySelector('canvas');
+  return { el, c, x: c.getContext('2d'), net: el.dataset.net, w:0, h:0,
+           runs:[], drops:[], bump:[], mouths:[], built:false };
+});
+
+/* fractures: [ main path, branch paths, mouth x, mouth y ] — 0..100 box.
+   every crack sits in the lower half: the blood comes up out of the sea, not down from the sky */
+const FRAC = [
+  /* instagram */
+  [['M76 100 L70 93 L73 86 L66 78','M70 93 L81 96',76,100],
+   ['M28 100 L32 92 L26 85','M32 92 L40 89',28,100],
+   ['M0 66 L10 64 L18 71','M10 64 L14 55',0,66],
+   ['M100 60 L90 62 L82 56','M90 62 L86 71',100,60]],
+  /* facebook */
+  [['M14 80 L22 78 L28 85','M22 78 L26 69',14,80],
+   ['M86 80 L78 78 L72 85','M78 78 L74 69',86,80],
+   ['M42 99 L46 91 L40 84','M46 91 L54 88',42,99],
+   ['M68 96 L65 88 L69 81','M65 88 L57 85',68,96]],
+  /* whatsapp */
+  [['M18 76 L26 74 L32 81','M26 74 L30 65',18,76],
+   ['M84 76 L76 74 L70 81','M76 74 L72 65',84,76],
+   ['M46 99 L49 91 L44 84','M49 91 L57 88',46,99],
+   ['M72 95 L69 87 L72 80','M69 87 L61 84',72,95]]
+];
+
+let bloodSprite = null;
+function makeBloodSprite(){
+  const sz = 96, cv = document.createElement('canvas'); cv.width = cv.height = sz;
+  const c = cv.getContext('2d');
+  const g = c.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);
+  g.addColorStop(0,'rgba(208,0,58,.97)'); g.addColorStop(.46,'rgba(198,0,55,.93)');
+  g.addColorStop(.76,'rgba(152,0,40,.62)'); g.addColorStop(1,'rgba(120,0,30,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(sz/2,sz/2,sz/2,0,6.2832); c.fill();
+  const rnd = mkRand(77);
+  for (let i=0;i<5;i++){
+    const a = rnd()*6.2832, rr = rnd()*sz*0.24;
+    const bx = sz/2+Math.cos(a)*rr, by = sz/2+Math.sin(a)*rr, br = sz*0.16+rnd()*sz*0.16;
+    const g2 = c.createRadialGradient(bx,by,0,bx,by,br);
+    g2.addColorStop(0,'rgba(92,0,22,.22)'); g2.addColorStop(1,'rgba(92,0,22,0)');
+    c.fillStyle = g2; c.beginPath(); c.arc(bx,by,br,0,6.2832); c.fill();
+  }
+  const g3 = c.createRadialGradient(sz*0.40,sz*0.36,0,sz*0.40,sz*0.36,sz*0.26);
+  g3.addColorStop(0,'rgba(255,150,190,.22)'); g3.addColorStop(1,'rgba(255,150,190,0)');
+  c.fillStyle = g3; c.beginPath(); c.arc(sz*0.40,sz*0.36,sz*0.26,0,6.2832); c.fill();
+  return cv;
+}
+
+function mkRand(seed){ let s = seed>>>0; return ()=>{ s = (s*1664525 + 1013904223)>>>0; return s/4294967296; }; }
+
+gicons.forEach((g,i)=>{
+  const fr = FRAC[i % FRAC.length];
+  const sv = g.el.querySelector('.crack');
+  const mains = fr.map(f=>f[0]).join(' '), br = fr.map(f=>f[1]).join(' ');
+  sv.querySelector('.ckd').setAttribute('d', mains);
+  sv.querySelector('.ck').setAttribute('d', mains);
+  sv.querySelector('.ck2').setAttribute('d', br);
+  g.mouths = fr.map(f=>[f[2], f[3]]);
+
+  const rnd = mkRand(9137 + i*4421);
+  g.bump = Array.from({length:29}, ()=> rnd()*2-1);
+  g.runs = []; g.drops = [];
+
+  for (const f of fr){
+    for (let k=0;k<(i===0?2:1);k++){
+      let x = f[2] + (rnd()-.5)*5, y = f[3] + (rnd()-.5)*5;
+      let ang = Math.atan2(50 - f[3], 50 - f[2]) + (rnd()-.5)*0.9;
+      const pts = [{x:x, y:y, br:false}];
+      const n = 14 + Math.floor(rnd()*10);
+      for (let s2=0;s2<n;s2++){
+        ang += (rnd()-.5)*0.60;
+        /* keep away from the sealed logo pocket */
+        const toC = Math.atan2(50-y, 50-x);
+        let d = Math.abs(((ang - toC + Math.PI*3) % (Math.PI*2)) - Math.PI);
+        if (d < 1.15) ang -= (toC - ang)*0.6;
+        const step = 2.6 + rnd()*3.4;
+        x += Math.cos(ang)*step; y += Math.sin(ang)*step;
+        x = Math.max(4, Math.min(96, x)); y = Math.max(3, Math.min(97, y));
+        if (Math.hypot(x-50, y-50) < 21){
+          const a2 = Math.atan2((y-50)||.01, (x-50)||.01);
+          x = 50 + Math.cos(a2)*21; y = 50 + Math.sin(a2)*21;
+        }
+        pts.push({x:x, y:y, br:false});
+        if (rnd() < .18) g.drops.push({x: x+(rnd()-.5)*11, y: y+(rnd()-.5)*11, run:g.runs.length, at: s2/n, r: 0.9 + rnd()*2.0});
+        if (rnd() < .11){                     /* a splatter jump: it lands somewhere else and keeps creeping */
+          const a3 = rnd()*6.2832, rr = 31 + rnd()*20;
+          const nx = Math.max(5, Math.min(95, 50+Math.cos(a3)*rr));
+          const ny = Math.max(4, Math.min(96, 50+Math.sin(a3)*rr));
+          pts.push({x:nx, y:ny, br:true});
+          g.drops.push({x:nx, y:ny, run:g.runs.length, at: s2/n, r: 1.4 + rnd()*2.4});
+        }
+      }
+      g.runs.push({pts, delay: .6 + rnd()*4.6, dur: 5.4 + rnd()*4.6, w0: 1.9 + rnd()*2.6});
+    }
+  }
+  g.built = true;
+});
+
+function iconDPR(){ return Math.min(devicePixelRatio || 1, 2); }
+function sizeIcons(){
+  const d = iconDPR();
+  for (const g of gicons){
+    const r = g.el.getBoundingClientRect();
+    if (!r.width) continue;
+    g.w = r.width; g.h = r.height;
+    g.c.width = Math.round(r.width*d); g.c.height = Math.round(r.height*d);
+    g.x.setTransform(d,0,0,d,0,0);
+  }
+}
+function surfAt(g,t,i){
+  const b = g.bump[i] || 0;
+  return g.surf + Math.sin(i*0.52 + t*1.30)*g.h*0.024
+               + Math.sin(i*0.23 - t*0.86)*g.h*0.016 + b*g.h*0.020;
+}
+function bloodPath(x,g,t){
+  x.beginPath(); x.moveTo(-1, g.h+1); x.lineTo(-1, surfAt(g,t,0));
+  for (let i=0;i<=28;i++) x.lineTo(-1 + (g.w+2)*i/28, surfAt(g,t,i));
+  x.lineTo(g.w+1, g.h+1); x.closePath();
+}
+
+function drawIcons(t){
+  for (const g of gicons){
+    const x = g.x, w = g.w, h = g.h;
+    if (!w || !g.c.width) continue;
+    x.clearRect(0,0,w,h);
+    const S = w/100, cx = w*0.5, cy = h*0.5;
+
+    /* ---- 2. fingers of blood crawling up the inside of the glass ---- */
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+    g.runs.forEach((r, ri)=>{
+      let pr = Math.min(1, Math.max(0,(t - r.delay)/r.dur));
+      if (pr <= 0) return;
+      /* arrives in bursts: it pushes, stalls, pushes again */
+      if (pr < 1) pr = Math.max(0, pr - 0.07*(0.5 + 0.5*Math.sin(t*4.7 + ri*2.3)));
+      const n = r.pts.length, vis = (n-1)*pr, full = Math.floor(vis);
+      x.beginPath();
+      for (let i=0;i<=full;i++){
+        const q = r.pts[i];
+        if (i === 0 || q.br) x.moveTo(q.x*S, q.y*S);
+        else {
+          const a = r.pts[i-1];
+          x.quadraticCurveTo(a.x*S, a.y*S, (a.x+q.x)*0.5*S, (a.y+q.y)*0.5*S);
+        }
+      }
+      if (full < n-1){
+        const a = r.pts[full], b = r.pts[full+1], f = vis-full;
+        x.lineTo((a.x+(b.x-a.x)*f)*S, (a.y+(b.y-a.y)*f)*S);
+      }
+      const rad = Math.max(2.2, r.w0*S*2.6);
+      for (let i=0;i<=full;i+=3){
+        const q = r.pts[i];
+        const rr = rad*(0.90 + 0.18*Math.abs(g.bump[i % 29]));
+        x.globalAlpha = .90;
+        x.drawImage(bloodSprite, q.x*S-rr, q.y*S-rr, rr*2, rr*2);
+      }
+      if (full < n-1){
+        const a = r.pts[full], b = r.pts[full+1], f = vis-full;
+        const tx = (a.x+(b.x-a.x)*f)*S, ty = (a.y+(b.y-a.y)*f)*S;
+        x.drawImage(bloodSprite, tx-rad*0.9, ty-rad*0.9, rad*1.8, rad*1.8);
+      }
+      x.globalAlpha = 1;
+    });
+    for (const d of g.drops){
+      const r = g.runs[d.run]; if (!r) continue;
+      const pr = Math.min(1, Math.max(0,(t - r.delay)/r.dur));
+      if (pr <= d.at) continue;
+      const k = Math.min(1, (pr - d.at)*5);
+      const dr = Math.max(.5, d.r*S*k);
+      x.drawImage(bloodSprite, d.x*S-dr, d.y*S-dr, dr*2, dr*2);
+    }
+    x.restore();
+
+    /* ---- 3. the pool, rising slowly ---- */
+    const p = Math.min(1, Math.max(0,(t-1.8)/13.0));
+    const e = Math.pow(p, 1.15);
+    g.surf = h*(1 - (0.05 + 0.40*e)) - Math.sin(t*0.52 + w*0.03)*h*0.006;
+    const surf = g.surf;
+    x.save();
+    bloodPath(x,g,t); x.clip();
+    const gr = x.createLinearGradient(0,surf,0,h);
+    gr.addColorStop(0,'#ff2f6e'); gr.addColorStop(.12,'#c90036');
+    gr.addColorStop(.40,'#7d001e'); gr.addColorStop(1,'#33000b');
+    x.fillStyle = gr; x.fillRect(-2,surf-3,w+4,h+4);
+
+    const ow = Math.max(26,w*1.30), oh = Math.max(30,h*1.9);
+    x.globalCompositeOperation = 'lighter'; x.globalAlpha = .55;
+    const ph = ((t*0.115) % 1)*oh;
+    for (let r=0;r<2;r++) x.drawImage(flowTex, -ow*0.16, surf + ph - oh + r*oh, ow, oh);
+    x.globalAlpha = .30;
+    const ph2 = ((t*0.058+0.42) % 1)*oh;
+    for (let r=0;r<2;r++) x.drawImage(flowTex, -ow*0.40, surf + ph2 - oh + r*oh, ow, oh);
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    const sg = x.createLinearGradient(0,surf,0,surf+h*0.30);
+    sg.addColorStop(0,'rgba(255,120,175,.20)'); sg.addColorStop(1,'rgba(255,120,175,0)');
+    x.fillStyle = sg; x.fillRect(0,surf,w,h*0.30);
+
+    const bg2 = x.createRadialGradient(w*0.5,h*1.02,0,w*0.5,h*1.02,w*0.62);
+    bg2.addColorStop(0,'rgba(255,80,140,.16)'); bg2.addColorStop(1,'rgba(255,70,130,0)');
+    x.fillStyle = bg2; x.fillRect(0,surf,w,h-surf);
+
+    const wg = x.createLinearGradient(0,0,w,0);
+    wg.addColorStop(0,'rgba(24,0,12,.44)'); wg.addColorStop(.20,'rgba(24,0,12,0)');
+    wg.addColorStop(.80,'rgba(24,0,12,0)'); wg.addColorStop(1,'rgba(24,0,12,.44)');
+    x.fillStyle = wg; x.fillRect(0,surf,w,h-surf);
+
+    x.beginPath();
+    for (let i=0;i<=28;i++){ const xx=-1+(w+2)*i/28; i ? x.lineTo(xx,surfAt(g,t,i)) : x.moveTo(xx,surfAt(g,t,i)); }
+    x.strokeStyle = 'rgba(255,186,214,.86)'; x.lineWidth = 1.3; x.stroke();
+    x.restore();
+
+    /* ---- 4. a wet pulse where each crack lets blood in ---- */
+    for (const [mx,my,ang] of g.mouths){
+      const rr = w*0.20, pulse = .35 + .25*Math.sin(t*1.7 + mx*0.05 + my*0.03);
+      const mg = x.createRadialGradient(mx*S,my*S,0,mx*S,my*S,rr);
+      mg.addColorStop(0,'rgba(255,95,150,'+(pulse*.9).toFixed(3)+')');
+      mg.addColorStop(1,'rgba(255,95,150,0)');
+      x.fillStyle = mg; x.beginPath(); x.arc(mx*S,my*S,rr,0,6.2832); x.fill();
+    }
+  }
+}
+
 /* ---------- frame ---------- */
 function drawDrip(t){
   ctx.clearRect(0,0,W,H);
@@ -811,6 +1091,7 @@ function frame(now){
 
   drawStars(t);
   drawDrip(t);
+  drawIcons(t);
   requestAnimationFrame(frame);
 }
 
@@ -824,7 +1105,10 @@ const panel = document.getElementById('panel');
 document.getElementById('infoBtn').onclick = ()=> panel.classList.add('on');
 document.getElementById('okBtn').onclick   = ()=> panel.classList.remove('on');
 
+document.querySelectorAll('.gi').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
 flowTex = makeFlowTex();
+bloodSprite = makeBloodSprite();
 size();
 const hero = new Image();
 hero.onload = hero.onerror = ()=>{
