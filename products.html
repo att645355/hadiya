@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هدية — المنتجات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d84}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0; background:#040a1e; color:#eef6ff;
+  font-family:"Cairo","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden}
+
+/* ---------- background ---------- */
+.bg{position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(120% 85% at 8% 96%, rgba(30,110,225,.62), transparent 58%),
+    radial-gradient(100% 80% at 76% 8%, rgba(90,30,150,.52), transparent 62%),
+    radial-gradient(80% 60% at 30% 110%, rgba(255,45,132,.20), transparent 68%),
+    radial-gradient(90% 70% at 88% 92%, rgba(20,150,230,.34), transparent 66%),
+    linear-gradient(168deg,#050c22 0%,#07183f 34%,#0a2a63 62%,#061027 100%)}
+.bg::after{content:''; position:absolute; inset:0; background:url(images/bg.webp) center/cover no-repeat;
+  opacity:.34; mix-blend-mode:screen; filter:saturate(1.35) blur(.4px); animation:drift 58s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.18) translate3d(-2%,-2%,0)}}
+.sea{position:fixed; left:-12%; right:-12%; bottom:0; height:24%; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,#ff7fb4 0%,#ff3a8c 10%,#e0006f 34%,#a2004a 66%,#4d0022 100%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:300px 100%; mask-size:300px 100%;
+  animation:seaflow 14s linear infinite; will-change:transform}
+@keyframes seaflow{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+.sea::after{content:''; position:absolute; inset:0;
+  background:radial-gradient(60% 40% at 50% 0%, rgba(255,255,255,.34), transparent 70%); mix-blend-mode:screen}
+
+/* ---------- header ---------- */
+.page{position:relative; z-index:1; padding:38px 26px 140px; max-width:1180px; margin:0 auto}
+.ph{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:30px}
+.ph h1{margin:0; font-size:clamp(30px,5vw,46px); font-weight:900; letter-spacing:-.5px; line-height:1;
+  text-shadow:0 0 26px rgba(90,180,255,.55), 0 0 60px rgba(255,45,132,.30)}
+.ph p{margin:8px 0 0; font-size:13px; color:#9fbdd8; font-weight:300; letter-spacing:.4px}
+.ph .back{flex:0 0 auto; text-decoration:none; color:#cfe3f5; font-size:12.5px; font-weight:600;
+  padding:10px 18px; border-radius:999px; background:rgba(10,18,38,.55);
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.22), 0 10px 26px rgba(0,0,0,.35); transition:color .3s, transform .3s}
+.ph .back:hover{color:#fff; transform:translateY(-1px)}
+
+/* ---------- grid ---------- */
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.card{position:relative; display:block; border-radius:24px; overflow:hidden; text-decoration:none;
+  aspect-ratio:4/5; background:linear-gradient(160deg,rgba(16,26,52,.66),rgba(6,10,24,.78));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.16), inset 0 -22px 40px rgba(40,0,24,.30), 0 18px 44px rgba(0,0,0,.40);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s}
+.card:hover{transform:translateY(-4px); box-shadow:inset 0 1px 0 rgba(212,240,255,.24), inset 0 -22px 40px rgba(60,0,34,.34), 0 24px 56px rgba(0,0,0,.46), 0 0 34px rgba(255,45,132,.20)}
+.card .art{position:absolute; inset:0; display:grid; place-items:center}
+.card .art svg{width:56px; height:56px; fill:none; stroke:rgba(255,150,196,.55); stroke-width:1.3;
+  stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 16px rgba(255,45,132,.45))}
+.card .art::before{content:''; position:absolute; inset:0;
+  background:radial-gradient(58% 44% at 50% 46%, rgba(255,45,132,.16), transparent 70%)}
+.card .gloss{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.55;
+  background:linear-gradient(124deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 52%)}
+.card .tide{position:absolute; left:-20%; right:-20%; bottom:0; height:26%; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,90,160,.55),rgba(160,0,72,.55) 60%,rgba(70,0,34,.55));
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 44 Q 50 10 100 44 T 200 44 T 300 44 T 400 44 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 44 Q 50 10 100 44 T 200 44 T 300 44 T 400 44 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:180px 100%; mask-size:180px 100%; opacity:.5}
+.card .meta{position:absolute; right:0; left:0; bottom:0; padding:16px 18px 18px; display:flex;
+  align-items:center; justify-content:space-between; gap:10px}
+.card .nm{height:11px; width:58%; border-radius:99px;
+  background:linear-gradient(90deg,rgba(226,240,255,.34),rgba(226,240,255,.16)); position:relative; overflow:hidden}
+.card .pr{height:11px; width:22%; border-radius:99px; background:rgba(255,140,196,.34); position:relative; overflow:hidden}
+.card .nm::after,.card .pr::after{content:''; position:absolute; inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-120%); animation:shine 3.6s ease-in-out infinite}
+.card .pr::after{animation-delay:.35s}
+@keyframes shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.card .soon{position:absolute; top:14px; left:14px; font-size:10.5px; font-weight:600; letter-spacing:.3px;
+  color:#ffd9e9; padding:5px 11px; border-radius:999px; background:rgba(255,45,132,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,120,180,.22)}
+
+/* ---------- dock ---------- */
+.dockglow{position:fixed; z-index:19; left:50%; bottom:-6px; width:min(620px,92vw); height:120px;
+  transform:translateX(-50%); pointer-events:none; filter:blur(30px);
+  background:radial-gradient(ellipse at 50% 52%, rgba(62,146,255,.40), rgba(120,60,255,.16) 42%, rgba(255,45,132,.14) 62%, transparent 76%)}
+.dock{position:fixed; z-index:20; left:50%; bottom:26px; transform:translateX(-50%);
+  display:flex; align-items:stretch; gap:1px; padding:10px 15px; overflow:hidden;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(9,15,34,.90),rgba(3,6,20,.95) 62%,rgba(24,3,16,.95));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.30), inset 0 0 0 1px rgba(150,205,255,.13),
+             inset 0 -18px 30px rgba(0,0,0,.42), 0 26px 70px rgba(0,0,0,.62),
+             0 0 34px rgba(255,45,132,.22), inset 0 -8px 22px rgba(255,45,132,.34)}
+.dock .dblood{position:absolute; inset:0; z-index:1; overflow:hidden; border-radius:inherit; pointer-events:none}
+.dock .tide{position:absolute; left:-100%; bottom:-1px; width:300%; height:82%;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:150px 100%; mask-size:150px 100%; will-change:transform}
+.dock .t1{background:linear-gradient(180deg,#ffb0d2 0%,#ff5b9f 9%,#ff2d84 24%,#d8006f 50%,#92003f 78%,#5e0028 100%);
+  animation:flow 6.5s linear infinite}
+.dock .t2{height:58%; opacity:.8;
+  background:linear-gradient(180deg,#ffc4dd 0%,#ff5b9f 18%,#c00068 58%,#700033 100%);
+  animation:flow 10s linear infinite reverse}
+.dock .crest{position:absolute; left:-100%; bottom:-1px; width:300%; height:82%; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,252,.92) 0%,rgba(255,150,200,.60) 7%,rgba(255,60,140,0) 20%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:150px 100%; mask-size:150px 100%;
+  animation:flow 6.5s linear infinite; opacity:.95; will-change:transform;
+  filter:drop-shadow(0 -2px 6px rgba(255,90,160,.55))}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-150px)}}
+.dock .dveil{position:absolute; inset:0; z-index:2;
+  background:linear-gradient(180deg,transparent 52%,rgba(3,6,18,.34) 78%,rgba(3,6,18,.46) 100%)}
+.dock .dsheen{position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 58%);
+  mix-blend-mode:screen}
+.dock button{position:relative; z-index:4; appearance:none; border:0; background:transparent; cursor:pointer;
+  font-family:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; font-weight:600; color:#e4f0fb; text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6);
+  padding:6px 15px; border-radius:16px; transition:color .35s, transform .35s}
+.dock button .ic{width:23px; height:23px; display:block; fill:none; stroke:currentColor; stroke-width:1.55;
+  stroke-linecap:round; stroke-linejoin:round; opacity:.9; transition:opacity .35s, filter .35s}
+.dock button:hover{color:#fff; transform:translateY(-1px)}
+.dock button.on{color:#fff; text-shadow:0 0 14px rgba(255,120,190,.85), 0 0 34px rgba(255,45,132,.55)}
+.dock button.on .ic{opacity:1; filter:drop-shadow(0 0 7px rgba(255,130,196,.95))}
+.dock button.on::after{content:''; position:absolute; z-index:-1; inset:-10px -12px; border-radius:24px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 58%, rgba(255,70,158,.34), rgba(255,70,158,0) 70%); filter:blur(6px)}
+.dock .rows{display:grid; place-items:center}
+.dock .rows>*{grid-area:1/1}
+.dock .nav{display:flex; align-items:stretch; gap:1px}
+.dock .row{display:flex; align-items:stretch; gap:1px}
+.dock[data-mode="main"] .apps{visibility:hidden; pointer-events:none}
+.dock[data-mode="apps"] .main,.dock[data-mode="apps"] .cats{visibility:hidden; pointer-events:none}
+.dock .row.apps{gap:6px}
+.dock[data-mode="apps"] .row.apps{gap:28px}
+.dock .app{width:58px; height:58px; padding:0; border-radius:0; align-self:center;
+  background:none; box-shadow:none}
+.dock .app svg{width:33px; height:33px; display:block; filter:drop-shadow(0 2px 6px rgba(30,0,20,.55))}
+.dock .app svg .f{fill:#f4faff}
+.dock .app svg .s{fill:none; stroke:#f4faff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.dock .app[data-net="fb"] svg{transform:scale(1.22)}
+.dock .app:hover{transform:translateY(-1px)}
+.dock .info.on{color:#fff; filter:drop-shadow(0 0 8px rgba(255,120,190,.9))}
+.dock .sep{width:1px; align-self:center; height:26px; margin:0 9px;
+  background:linear-gradient(180deg,transparent,rgba(200,235,255,.30),transparent)}
+.dock .info{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%; color:#c8dcf0}
+
+@media (max-width:900px){
+  .dock .app{width:50px; height:50px}
+  .dock .app svg{width:28px; height:28px}
+  .dock .row.apps{gap:4px}
+  .dock[data-mode="apps"] .row.apps{gap:14px}
+  .page{padding:26px 16px 120px}
+  .grid{grid-template-columns:repeat(2,1fr); gap:13px}
+  .dock{bottom:14px; padding:7px 9px}
+  .dock button{font-size:11px; padding:5px 11px; gap:3px}
+  .dock button .ic{width:19px; height:19px}
+  .dock .sep{margin:0 5px}
+}
+@media (max-width:560px){
+  .dock .app{width:44px; height:44px}
+  .dock .app svg{width:26px; height:26px}
+  .dock .row.apps{gap:2px}
+  .dock[data-mode="apps"] .row.apps{gap:10px}
+
+  .ph h1{font-size:30px}
+  .dock{padding:6px 6px; bottom:12px}
+  .dock button{padding:4px 8px; font-size:10.5px}
+  .dock button .ic{width:18px; height:18px}
+  .dock .sep{margin:0 3px}
+  .dockglow{height:96px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="sea" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="ph">
+    <div>
+      <h1>المنتجات</h1>
+      <p>هدية — كل اللي بيتقدّم</p>
+    </div>
+    <a class="back" href="index.html">الرئيسية</a>
+  </header>
+
+  <section class="grid" id="grid"></section>
+
+
+</main>
+
+<div class="dockglow" aria-hidden="true"></div>
+<nav class="dock" id="dock" data-mode="main">
+  <div class="dblood" aria-hidden="true">
+    <i class="tide t2"></i>
+    <i class="tide t1"></i>
+    <i class="crest"></i>
+    <i class="dveil"></i>
+  </div>
+  <span class="dsheen" aria-hidden="true"></span>
+  <div class="rows">
+  <div class="nav">
+    <div class="row main">
+    <button data-href="index.html"><svg class="ic" viewBox="0 0 24 24"><path d="M6.2 8h11.6l1.1 12.2H5.1L6.2 8Z"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8"/></svg><span>المتجر</span></button>
+  </div>
+    <div class="row cats">
+    <button class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/></svg><span>هدايا</span></button>
+    <button><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6.4" width="16" height="13.6" rx="2.4"/><path d="M8 3.6v4M16 3.6v4M4 11.2h16"/></svg><span>مناسبات</span></button>
+    <button><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.4 3.8 7.8v8.4L12 20.6l8.2-4.4V7.8L12 3.4Z"/><path d="M3.8 7.8 12 12.2l8.2-4.4M12 12.2v8.4"/></svg><span>تغليف</span></button>
+  </div>
+  </div>
+
+    <div class="row apps">
+    <button class="app" data-net="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path class="s" d="M20.2 11.9a8.2 8.2 0 0 1-12.1 7.2L3.9 20.2l1.1-4.1A8.2 8.2 0 1 1 20.2 11.9Z"/><path class="f" d="M9.1 7.6c-.2 0-.5.07-.72.35-.24.28-.9.87-.9 2.1s.92 2.42 1.05 2.6c.13.18 1.79 2.83 4.4 3.86 2.17.85 2.61.68 3.08.63.47-.05 1.52-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.16-.5-.29-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.18-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.51-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.06-.13-.58-1.4-.79-1.9-.2-.5-.41-.43-.57-.44h-.45Z"/></svg></button>
+    <button class="app" data-net="fb" aria-label="Facebook"><svg viewBox="0 0 24 24"><path class="f" d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.84.23-1.41 1.44-1.41h1.55V5.2c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.0H8.05v2.9h2.5V21h3.05Z"/></svg></button>
+    <button class="app" data-net="ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect class="s" x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle class="s" cx="12" cy="12" r="4.1"/><circle class="f" cx="17.1" cy="6.9" r="1.25"/></svg></button>
+  </div>
+  </div>
+  </div>
+
+  <div class="sep"></div>
+  <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
+</nav>
+
+<script>
+/* product cards — placeholders until the real products arrive */
+const giftIcon = '<svg viewBox="0 0 24 24"><path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/></svg>';
+const grid = document.getElementById('grid');
+grid.innerHTML = Array.from({length:9}).map(()=>(
+  '<a class="card" href="#"><span class="art">'+giftIcon+'</span><span class="tide"></span>'+
+  '<span class="gloss"></span><span class="soon">قريبًا</span>'+
+  '<span class="meta"><span class="nm"></span><span class="pr"></span></span></a>'
+)).join('');
+
+/* dock: selection keeps no frame — only light */
+document.querySelectorAll('.dock button:not(.info):not(.app)').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    if (b.dataset.href) location.href = b.dataset.href;
+  });
+});
+const dockNav = document.getElementById('dock');
+const infoBtn = document.getElementById('infoBtn');
+infoBtn.onclick = ()=>{
+  const apps = dockNav.dataset.mode !== 'apps';
+  dockNav.dataset.mode = apps ? 'apps' : 'main';
+  infoBtn.classList.toggle('on', apps);
+  infoBtn.setAttribute('aria-expanded', apps ? 'true' : 'false');
+};
+</script>
+</body>
+</html>

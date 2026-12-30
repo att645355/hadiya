@@ -114,58 +114,91 @@ body{
   background:radial-gradient(ellipse 92% 82% at 40% 46%, transparent 42%, rgba(2,4,14,.5) 84%, rgba(2,4,14,.8) 100%)}
 
 /* ================= big vertical name in the light ================= */
-.namewrap{position:fixed; z-index:12; right:19%; top:4%; height:72vh; pointer-events:none; will-change:transform}
+.namewrap{position:fixed; z-index:1; right:18%; top:2%; height:78vh; pointer-events:none; will-change:transform}
 .namewrap img{height:100%; width:auto; display:block; opacity:0; transform:translateY(18px) scale(.97);
   transition:opacity 1.5s ease .45s, transform 1.6s cubic-bezier(.2,.8,.2,1) .45s;
   filter:drop-shadow(0 0 34px rgba(70,170,255,.40)) drop-shadow(0 22px 46px rgba(0,0,0,.55))}
 body.ready .namewrap img{opacity:1; transform:translateY(0) scale(1)}
 
-/* ================= dock ================= */
-.dock{position:fixed; z-index:20; left:50%; bottom:28px; transform:translate(-50%,18px);
-  display:flex; align-items:center; gap:2px; padding:6px;
-  background:rgba(10,20,42,.70);
-  border-radius:999px; box-shadow:0 22px 64px rgba(0,0,0,.6), 0 1px 0 rgba(185,228,255,.16) inset;
+/* ================= dock — liquid glass, blood running inside ================= */
+.dockglow{position:fixed; z-index:19; left:50%; bottom:-6px; width:min(620px,92vw); height:120px;
+  transform:translateX(-50%); pointer-events:none; filter:blur(30px);
+  background:radial-gradient(ellipse at 50% 52%, rgba(62,146,255,.40), rgba(120,60,255,.16) 42%, rgba(255,45,132,.14) 62%, transparent 76%)}
+.dock{position:fixed; z-index:20; left:50%; bottom:26px; transform:translate(-50%,18px);
+  display:flex; align-items:stretch; gap:1px; padding:10px 15px; overflow:hidden;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(9,15,34,.90),rgba(3,6,20,.95) 62%,rgba(24,3,16,.95));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.30), inset 0 0 0 1px rgba(150,205,255,.13),
+             inset 0 -18px 30px rgba(0,0,0,.42), 0 26px 70px rgba(0,0,0,.62),
+             0 0 34px rgba(255,45,132,.22), inset 0 -8px 22px rgba(255,45,132,.34);
   opacity:0; transition:opacity 1s ease .6s, transform 1s cubic-bezier(.2,.8,.2,1) .6s}
 body.ready .dock{opacity:1; transform:translate(-50%,0)}
-.dock button{appearance:none; border:0; background:transparent; cursor:pointer; font-family:inherit;
-  font-size:13.5px; font-weight:600; color:#8fb0d0; padding:9px 17px; border-radius:999px;
-  transition:background .4s, color .4s, transform .4s}
-.dock button:hover{color:#fff; transform:translateY(-1px)}
-.dock button.on{background:linear-gradient(180deg,#ffffff,#d6e8fb); color:#08101f;
-  box-shadow:0 8px 24px rgba(140,200,255,.34)}
-.dock .sep{width:1px; height:15px; background:rgba(160,220,255,.18); margin:0 7px}
-.dock .info{width:32px; height:32px; padding:0; border-radius:50%; display:grid; place-items:center;
-  font-family:"Inter",Georgia,serif; font-style:italic; font-size:14px; color:#88a8c8; font-weight:400}
-.dock .info:hover{background:rgba(160,220,255,.12)}
-
-/* ================= footer / أسفل الموقع ================= */
-.foot{position:fixed; z-index:22; right:26px; bottom:26px; display:flex; gap:14px; align-items:center;
-  opacity:0; transform:translateY(10px); transition:opacity .9s ease .75s, transform .9s cubic-bezier(.2,.8,.2,1) .75s}
-body.ready .foot{opacity:1; transform:translateY(0)}
-.gi{position:relative; display:block; width:64px; height:64px; border-radius:21px; overflow:hidden; cursor:pointer;
-  background:linear-gradient(152deg,rgba(14,20,44,.52),rgba(5,8,20,.66) 52%,rgba(20,12,34,.54));
-  border:1px solid rgba(208,238,255,.15);
-  box-shadow:0 9px 22px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -9px 15px rgba(40,0,18,.26);
-  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
-.gi:hover{transform:translateY(-2px); border-color:rgba(226,244,255,.24);
-  box-shadow:0 13px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -9px 15px rgba(60,0,26,.2)}
-.gi[data-net="fb"],.gi[data-net="wa"]{border-radius:50%}
-.gi canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
-.gi .logo{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:32px; height:32px; display:block;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 5px rgba(50,0,16,.7))}
-.gi .logo svg{width:100%; height:100%; display:block}
-.gi .logo .f{fill:#f4faff}
-.gi .logo .s{fill:none; stroke:#f4faff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-.gi .spec{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.80;
-  background:
-    radial-gradient(96% 60% at 16% 0%, rgba(255,255,255,.70), rgba(255,255,255,0) 50%),
-    radial-gradient(54% 40% at 86% 100%, rgba(255,255,255,.14), rgba(255,255,255,0) 64%),
-    linear-gradient(124deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.30) 34%, rgba(255,255,255,.03) 41%, rgba(255,255,255,0) 52%)}
-@media (max-width:900px){
-  .foot{right:14px; bottom:96px; gap:10px}
-  .gi{width:54px; height:54px; border-radius:18px}
-  .gi .logo{width:27px; height:27px}
-}
+.dock .dblood{position:absolute; inset:0; z-index:1; overflow:hidden; border-radius:inherit; pointer-events:none}
+.dock .tide{position:absolute; left:-100%; bottom:-1px; width:300%; height:82%;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:150px 100%; mask-size:150px 100%;
+  will-change:transform}
+.dock .t1{background:linear-gradient(180deg,#ffb0d2 0%,#ff5b9f 9%,#ff2d84 24%,#d8006f 50%,#92003f 78%,#5e0028 100%);
+  animation:flow 6.5s linear infinite}
+.dock .t2{height:58%; opacity:.8;
+  background:linear-gradient(180deg,#ffc4dd 0%,#ff5b9f 18%,#c00068 58%,#700033 100%);
+  animation:flow 10s linear infinite reverse}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-150px)}}
+.dock .crest{position:absolute; left:-100%; bottom:-1px; width:300%; height:82%; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,252,.92) 0%,rgba(255,150,200,.60) 7%,rgba(255,60,140,0) 20%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q 50 12 100 46 T 200 46 T 300 46 T 400 46 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:150px 100%; mask-size:150px 100%;
+  animation:flow 6.5s linear infinite; opacity:.95; will-change:transform; filter:drop-shadow(0 -2px 6px rgba(255,90,160,.55))}
+.dock .drop{--dh:56px; position:absolute; top:-2px; left:var(--x); width:3px; height:5px; border-radius:50%;
+  background:radial-gradient(circle at 40% 30%,#ffd6e8,#ff3a8c 60%,#b8005e);
+  box-shadow:0 0 5px rgba(255,80,150,.7); opacity:0;
+  animation:drip var(--s) linear var(--d) infinite}
+@keyframes drip{
+  0%{transform:translateY(0) scaleY(.7); opacity:0}
+  12%{opacity:.95}
+  70%{opacity:.9}
+  100%{transform:translateY(calc(var(--dh,34px))) scaleY(1.5); opacity:0}}
+.dock .dveil{position:absolute; inset:0; z-index:2;
+  background:linear-gradient(180deg,transparent 52%,rgba(3,6,18,.34) 78%,rgba(3,6,18,.46) 100%)}
+.dock .dsheen{position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 58%);
+  mix-blend-mode:screen}
+.dock button{position:relative; z-index:4; appearance:none; border:0; background:transparent; cursor:pointer;
+  font-family:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; font-weight:600; color:#e4f0fb; text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6); padding:6px 15px; border-radius:16px;
+  transition:color .35s, transform .35s}
+.dock button .ic{width:23px; height:23px; display:block; fill:none; stroke:currentColor; stroke-width:1.55;
+  stroke-linecap:round; stroke-linejoin:round; opacity:.9; transition:opacity .35s, filter .35s}
+.dock button:hover{color:#eaf6ff; transform:translateY(-1px)}
+.dock button.on{color:#fff; text-shadow:0 0 14px rgba(255,120,190,.85), 0 0 34px rgba(255,45,132,.55)}
+.dock button.on .ic{opacity:1; filter:drop-shadow(0 0 7px rgba(255,130,196,.95))}
+.dock button.on::after{content:''; position:absolute; z-index:-1; inset:-10px -12px; border-radius:24px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 58%, rgba(255,70,158,.34), rgba(255,70,158,0) 70%);
+  filter:blur(6px)}
+.dock .rows{display:grid; place-items:center}
+.dock .rows>*{grid-area:1/1}
+.dock .nav{display:flex; align-items:stretch; gap:1px}
+.dock .row{display:flex; align-items:stretch; gap:1px}
+.dock[data-mode="main"] .apps{visibility:hidden; pointer-events:none}
+.dock[data-mode="apps"] .main,.dock[data-mode="apps"] .cats{visibility:hidden; pointer-events:none}
+.dock .row.apps{gap:6px}
+.dock[data-mode="apps"] .row.apps{gap:28px}
+.dock .app{width:58px; height:58px; padding:0; border-radius:0; align-self:center;
+  background:none; box-shadow:none}
+.dock .app svg{width:33px; height:33px; display:block; filter:drop-shadow(0 2px 6px rgba(30,0,20,.55))}
+.dock .app svg .f{fill:#f4faff}
+.dock .app svg .s{fill:none; stroke:#f4faff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.dock .app[data-net="fb"] svg{transform:scale(1.22)}
+.dock .app:hover{transform:translateY(-1px)}
+.dock .info.on{color:#fff; filter:drop-shadow(0 0 8px rgba(255,120,190,.9))}
+.dock .sep{width:1px; align-self:center; height:26px; margin:0 9px;
+  background:linear-gradient(180deg,transparent,rgba(200,235,255,.30),transparent)}
+.dock .info{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%; color:#c8dcf0}
 
 /* ================= panel ================= */
 .panel{position:fixed; z-index:30; inset:0; display:grid; place-items:center; padding:24px;
@@ -193,19 +226,30 @@ body.ready .foot{opacity:1; transform:translateY(0)}
 @media (max-width:900px){
   :root{--char-h:72vh; --char-left:3vw}
   .halo{--mw:calc(var(--char-h)*0.64)}
-  .namewrap{right:1.5%; top:3%; height:30vh}
-  .dock{bottom:16px; padding:5px}
-  .dock button{font-size:12px; padding:8px 12px}
+  .namewrap{right:9%; top:4%; height:60vh}
+  .dock{bottom:14px; padding:7px 9px}
+  .dock button{font-size:11px; padding:5px 11px; gap:3px}
+  .dock button .ic{width:19px; height:19px}
+  .dock .sep{margin:0 5px}
   .stage{width:60%}
   .stage .horizon{display:none}
 }
 @media (max-width:560px){
+  .dock .app{width:44px; height:44px}
+  .dock .app svg{width:26px; height:26px}
+  .dock .row.apps{gap:2px}
+  .dock[data-mode="apps"] .row.apps{gap:10px}
+
   :root{--char-h:50vh; --char-left:4vw}
   .char-wrap{bottom:30vh}
   .char-glow{bottom:27vh}
   .halo{--mw:calc(var(--char-h)*0.58)}
-  .dock button{padding:8px 10px; font-size:11.5px}
+  .dock{padding:6px 6px; bottom:12px}
+  .dock button{padding:4px 8px; font-size:10.5px}
+  .dock button .ic{width:18px; height:18px}
+  .dock .drop{--dh:44px}
   .dock .sep{margin:0 3px}
+  .dockglow{height:96px}
 }
 </style>
 </head>
@@ -238,32 +282,44 @@ body.ready .foot{opacity:1; transform:translateY(0)}
   <div class="vig"></div>
 </div>
 
-<nav class="dock" id="dock">
-  <button class="on">المتجر</button>
-  <button>هدايا</button>
-  <button>مناسبات</button>
-  <button>تغليف</button>
-  <div class="sep"></div>
-  <button class="info" id="infoBtn" aria-label="عن المتجر">i</button>
-</nav>
+<div class="dockglow" aria-hidden="true"></div>
+<nav class="dock" id="dock" data-mode="main">
+  <div class="dblood" aria-hidden="true">
+    <i class="tide t2"></i>
+    <i class="tide t1"></i>
+    <i class="crest"></i>
+    <span class="drop" style="--x:12%;--d:0s;--s:3.4s"></span>
+    <span class="drop" style="--x:31%;--d:.9s;--s:2.8s"></span>
+    <span class="drop" style="--x:48%;--d:1.7s;--s:3.9s"></span>
+    <span class="drop" style="--x:66%;--d:.4s;--s:3.1s"></span>
+    <span class="drop" style="--x:84%;--d:2.1s;--s:3.6s"></span>
+    <i class="dveil"></i>
+  </div>
+  <span class="dsheen" aria-hidden="true"></span>
 
-<footer class="foot" id="foot" aria-label="أسفل الموقع">
-  <a class="gi" data-net="ig" href="#" aria-label="Instagram">
-    <canvas></canvas>
-    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle class="s" cx="12" cy="12" r="4.1"/><circle class="f" cx="17.1" cy="6.9" r="1.25"/></svg></span>
-    <span class="spec"></span>
-  </a>
-  <a class="gi" data-net="fb" href="#" aria-label="Facebook">
-    <canvas></canvas>
-    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.84.23-1.41 1.44-1.41h1.55V5.2c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.0H8.05v2.9h2.5V21h3.05Z"/></svg></span>
-    <span class="spec"></span>
-  </a>
-  <a class="gi" data-net="wa" href="#" aria-label="WhatsApp">
-    <canvas></canvas>
-    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M20.2 11.9a8.2 8.2 0 0 1-12.1 7.2L3.9 20.2l1.1-4.1A8.2 8.2 0 1 1 20.2 11.9Z"/><path class="f" d="M9.1 7.6c-.2 0-.5.07-.72.35-.24.28-.9.87-.9 2.1s.92 2.42 1.05 2.6c.13.18 1.79 2.83 4.4 3.86 2.17.85 2.61.68 3.08.63.47-.05 1.52-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.16-.5-.29-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.18-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.51-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.06-.13-.58-1.4-.79-1.9-.2-.5-.41-.43-.57-.44h-.45Z"/></svg></span>
-    <span class="spec"></span>
-  </a>
-</footer>
+  <div class="rows">
+  <div class="nav">
+    <div class="row main">
+    <button class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M6.2 8h11.6l1.1 12.2H5.1L6.2 8Z"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8"/></svg><span>المتجر</span></button>
+  </div>
+    <div class="row cats">
+    <button data-href="products.html"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/></svg><span>هدايا</span></button>
+    <button><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6.4" width="16" height="13.6" rx="2.4"/><path d="M8 3.6v4M16 3.6v4M4 11.2h16"/></svg><span>مناسبات</span></button>
+    <button><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.4 3.8 7.8v8.4L12 20.6l8.2-4.4V7.8L12 3.4Z"/><path d="M3.8 7.8 12 12.2l8.2-4.4M12 12.2v8.4"/></svg><span>تغليف</span></button>
+  </div>
+  </div>
+
+    <div class="row apps">
+    <button class="app" data-net="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path class="s" d="M20.2 11.9a8.2 8.2 0 0 1-12.1 7.2L3.9 20.2l1.1-4.1A8.2 8.2 0 1 1 20.2 11.9Z"/><path class="f" d="M9.1 7.6c-.2 0-.5.07-.72.35-.24.28-.9.87-.9 2.1s.92 2.42 1.05 2.6c.13.18 1.79 2.83 4.4 3.86 2.17.85 2.61.68 3.08.63.47-.05 1.52-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.16-.5-.29-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.18-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.51-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.06-.13-.58-1.4-.79-1.9-.2-.5-.41-.43-.57-.44h-.45Z"/></svg></button>
+    <button class="app" data-net="fb" aria-label="Facebook"><svg viewBox="0 0 24 24"><path class="f" d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.84.23-1.41 1.44-1.41h1.55V5.2c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.0H8.05v2.9h2.5V21h3.05Z"/></svg></button>
+    <button class="app" data-net="ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect class="s" x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle class="s" cx="12" cy="12" r="4.1"/><circle class="f" cx="17.1" cy="6.9" r="1.25"/></svg></button>
+  </div>
+  </div>
+  </div>
+
+  <div class="sep"></div>
+  <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
+</nav>
 
 <div class="panel" id="panel">
   <div class="card">
@@ -430,7 +486,7 @@ function size(){
   }
   ctx.setTransform(DPR,0,0,DPR,0,0);
   fctx.setTransform(DPR,0,0,DPR,0,0);
-  makeStars(); measure(); sizeIcons();
+  makeStars(); measure();
 }
 function measure(){
   const prev = charw.style.transform;
@@ -824,208 +880,6 @@ function drawFloor(t){
   ctx.globalAlpha = 1;
 }
 
-/* =========================================================
-   footer glass icons — whole glass, the sea's blood seeping in and creeping inside
-   ========================================================= */
-const gicons = [...document.querySelectorAll('.gi')].map(el => {
-  const c = el.querySelector('canvas');
-  return { el, c, x: c.getContext('2d'), net: el.dataset.net, w:0, h:0,
-           runs:[], bump:[], mouths:[], built:false };
-});
-
-/* entry points [x,y] on the rim of the glass, 0..100 box — the glass stays whole,
-   the sea soaks in through the edges and creeps up inside */
-const FRAC = [
-  /* instagram */
-  [[76,100],[28,100],[0,66],[100,60]],
-  /* facebook */
-  [[0,80],[100,80],[42,100],[68,100]],
-  /* whatsapp */
-  [[0,76],[100,76],[46,100],[72,100]]
-];
-
-let bloodSprite = null;
-function makeBloodSprite(){
-  const sz = 96, cv = document.createElement('canvas'); cv.width = cv.height = sz;
-  const c = cv.getContext('2d');
-  const g = c.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);
-  g.addColorStop(0,'rgba(186,12,108,.96)'); g.addColorStop(.46,'rgba(152,18,94,.92)');
-  g.addColorStop(.76,'rgba(104,3,62,.62)'); g.addColorStop(1,'rgba(72,0,44,0)');
-  c.fillStyle = g; c.beginPath(); c.arc(sz/2,sz/2,sz/2,0,6.2832); c.fill();
-  const rnd = mkRand(77);
-  for (let i=0;i<5;i++){
-    const a = rnd()*6.2832, rr = rnd()*sz*0.24;
-    const bx = sz/2+Math.cos(a)*rr, by = sz/2+Math.sin(a)*rr, br = sz*0.16+rnd()*sz*0.16;
-    const g2 = c.createRadialGradient(bx,by,0,bx,by,br);
-    g2.addColorStop(0,'rgba(64,0,40,.22)'); g2.addColorStop(1,'rgba(64,0,40,0)');
-    c.fillStyle = g2; c.beginPath(); c.arc(bx,by,br,0,6.2832); c.fill();
-  }
-  const g3 = c.createRadialGradient(sz*0.40,sz*0.36,0,sz*0.40,sz*0.36,sz*0.26);
-  g3.addColorStop(0,'rgba(232,120,172,.20)'); g3.addColorStop(1,'rgba(232,120,172,0)');
-  c.fillStyle = g3; c.beginPath(); c.arc(sz*0.40,sz*0.36,sz*0.26,0,6.2832); c.fill();
-  return cv;
-}
-
-function mkRand(seed){ let s = seed>>>0; return ()=>{ s = (s*1664525 + 1013904223)>>>0; return s/4294967296; }; }
-
-gicons.forEach((g,i)=>{
-  const fr = FRAC[i % FRAC.length];
-  g.mouths = fr.map(f=>[f[0], f[1]]);
-
-  const rnd = mkRand(9137 + i*4421);
-  g.bump = Array.from({length:29}, ()=> rnd()*2-1);
-  g.runs = [];
-
-  for (const f of fr){
-    for (let k=0;k<(i===0?2:1);k++){
-      let x = f[0] + (rnd()-.5)*5, y = f[1] + (rnd()-.5)*5;
-      let ang = Math.atan2(50 - f[1], 50 - f[0]) + (rnd()-.5)*0.9;
-      const pts = [{x:x, y:y, br:false}];
-      const n = 14 + Math.floor(rnd()*10);
-      for (let s2=0;s2<n;s2++){
-        ang += (rnd()-.5)*0.60;
-        /* keep away from the sealed logo pocket */
-        const toC = Math.atan2(50-y, 50-x);
-        let d = Math.abs(((ang - toC + Math.PI*3) % (Math.PI*2)) - Math.PI);
-        if (d < 1.15) ang -= (toC - ang)*0.6;
-        const step = 2.6 + rnd()*3.4;
-        x += Math.cos(ang)*step; y += Math.sin(ang)*step;
-        x = Math.max(4, Math.min(96, x)); y = Math.max(3, Math.min(97, y));
-        if (Math.hypot(x-50, y-50) < 21){
-          const a2 = Math.atan2((y-50)||.01, (x-50)||.01);
-          x = 50 + Math.cos(a2)*21; y = 50 + Math.sin(a2)*21;
-        }
-        pts.push({x:x, y:y, br:false});
-      }
-      g.runs.push({pts, delay: .6 + rnd()*4.6, dur: 5.4 + rnd()*4.6, w0: 1.9 + rnd()*2.6});
-    }
-  }
-  g.built = true;
-});
-
-function iconDPR(){ return Math.min(devicePixelRatio || 1, 2); }
-function sizeIcons(){
-  const d = iconDPR();
-  for (const g of gicons){
-    const r = g.el.getBoundingClientRect();
-    if (!r.width) continue;
-    g.w = r.width; g.h = r.height;
-    g.c.width = Math.round(r.width*d); g.c.height = Math.round(r.height*d);
-    g.x.setTransform(d,0,0,d,0,0);
-  }
-}
-function surfAt(g,t,i){
-  const b = g.bump[i] || 0;
-  return g.surf + Math.sin(i*0.52 + t*1.30)*g.h*0.024
-               + Math.sin(i*0.23 - t*0.86)*g.h*0.016 + b*g.h*0.020;
-}
-function bloodPath(x,g,t){
-  x.beginPath(); x.moveTo(-1, g.h+1); x.lineTo(-1, surfAt(g,t,0));
-  for (let i=0;i<=28;i++) x.lineTo(-1 + (g.w+2)*i/28, surfAt(g,t,i));
-  x.lineTo(g.w+1, g.h+1); x.closePath();
-}
-
-function drawIcons(t){
-  for (const g of gicons){
-    const x = g.x, w = g.w, h = g.h;
-    if (!w || !g.c.width) continue;
-    x.clearRect(0,0,w,h);
-    const S = w/100, cx = w*0.5, cy = h*0.5;
-
-    /* ---- 2. fingers of blood crawling up the inside of the glass ---- */
-    x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
-    g.runs.forEach((r, ri)=>{
-      let pr = Math.min(1, Math.max(0,(t - r.delay)/r.dur));
-      if (pr <= 0) return;
-      /* arrives in bursts: it pushes, stalls, pushes again */
-      if (pr < 1) pr = Math.max(0, pr - 0.035*(0.5 + 0.5*Math.sin(t*2.9 + ri*2.3)));
-      const n = r.pts.length, vis = (n-1)*pr, full = Math.floor(vis);
-      x.beginPath();
-      for (let i=0;i<=full;i++){
-        const q = r.pts[i];
-        if (i === 0 || q.br) x.moveTo(q.x*S, q.y*S);
-        else {
-          const a = r.pts[i-1];
-          x.quadraticCurveTo(a.x*S, a.y*S, (a.x+q.x)*0.5*S, (a.y+q.y)*0.5*S);
-        }
-      }
-      if (full < n-1){
-        const a = r.pts[full], b = r.pts[full+1], f = vis-full;
-        x.lineTo((a.x+(b.x-a.x)*f)*S, (a.y+(b.y-a.y)*f)*S);
-      }
-      const rad = Math.max(2.2, r.w0*S*2.6);
-      /* the finger is one soft continuous line under the volume blobs, so it reads as liquid, not beads */
-      x.save();
-      x.globalAlpha = .42;
-      x.strokeStyle = 'rgba(150,18,92,1)';
-      x.lineWidth = rad*0.90;
-      x.shadowColor = 'rgba(150,18,92,.95)'; x.shadowBlur = rad*1.05;
-      x.stroke();
-      x.restore();
-      for (let i=0;i<=full;i+=3){
-        const q = r.pts[i];
-        const rr = rad*(0.80 + 0.16*Math.abs(g.bump[i % 29]));
-        x.globalAlpha = .80;
-        x.drawImage(bloodSprite, q.x*S-rr, q.y*S-rr, rr*2, rr*2);
-      }
-      if (full < n-1){
-        const a = r.pts[full], b = r.pts[full+1], f = vis-full;
-        const tx = (a.x+(b.x-a.x)*f)*S, ty = (a.y+(b.y-a.y)*f)*S;
-        x.drawImage(bloodSprite, tx-rad*0.9, ty-rad*0.9, rad*1.8, rad*1.8);
-      }
-      x.globalAlpha = 1;
-    });
-    x.restore();
-
-    /* ---- 3. the pool, rising slowly ---- */
-    const p = Math.min(1, Math.max(0,(t-1.8)/13.0));
-    const e = Math.pow(p, 1.15);
-    g.surf = h*(1 - (0.05 + 0.40*e)) - Math.sin(t*0.52 + w*0.03)*h*0.006;
-    const surf = g.surf;
-    x.save();
-    bloodPath(x,g,t); x.clip();
-    const gr = x.createLinearGradient(0,surf,0,h);
-    gr.addColorStop(0,'#b42c66'); gr.addColorStop(.12,'#9a0a50');
-    gr.addColorStop(.40,'#69023c'); gr.addColorStop(1,'#30001a');
-    x.fillStyle = gr; x.fillRect(-2,surf-3,w+4,h+4);
-
-    const ow = Math.max(26,w*1.30), oh = Math.max(30,h*1.9);
-    x.globalCompositeOperation = 'lighter'; x.globalAlpha = .12;
-    const ph = ((t*0.115) % 1)*oh;
-    for (let r=0;r<2;r++) x.drawImage(flowTex, -ow*0.16, surf + ph - oh + r*oh, ow, oh);
-    x.globalAlpha = .06;
-    const ph2 = ((t*0.058+0.42) % 1)*oh;
-    for (let r=0;r<2;r++) x.drawImage(flowTex, -ow*0.40, surf + ph2 - oh + r*oh, ow, oh);
-    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-    const sg = x.createLinearGradient(0,surf,0,surf+h*0.30);
-    sg.addColorStop(0,'rgba(196,36,120,.07)'); sg.addColorStop(1,'rgba(196,36,120,0)');
-    x.fillStyle = sg; x.fillRect(0,surf,w,h*0.30);
-
-    const bg2 = x.createRadialGradient(w*0.5,h*1.02,0,w*0.5,h*1.02,w*0.62);
-    bg2.addColorStop(0,'rgba(160,20,100,.10)'); bg2.addColorStop(1,'rgba(160,20,100,0)');
-    x.fillStyle = bg2; x.fillRect(0,surf,w,h-surf);
-
-    const wg = x.createLinearGradient(0,0,w,0);
-    wg.addColorStop(0,'rgba(30,0,20,.40)'); wg.addColorStop(.20,'rgba(30,0,20,0)');
-    wg.addColorStop(.80,'rgba(30,0,20,0)'); wg.addColorStop(1,'rgba(30,0,20,.40)');
-    x.fillStyle = wg; x.fillRect(0,surf,w,h-surf);
-
-    x.beginPath();
-    for (let i=0;i<=28;i++){ const xx=-1+(w+2)*i/28; i ? x.lineTo(xx,surfAt(g,t,i)) : x.moveTo(xx,surfAt(g,t,i)); }
-    x.strokeStyle = 'rgba(228,126,172,.80)'; x.lineWidth = 1.3; x.stroke();
-    x.restore();
-
-    /* ---- 4. a soft wet pulse where the glass drinks it in ---- */
-    for (const [mx,my,ang] of g.mouths){
-      const rr = w*0.17, pulse = .30 + .18*Math.sin(t*1.2 + mx*0.05 + my*0.03);
-      const mg = x.createRadialGradient(mx*S,my*S,0,mx*S,my*S,rr);
-      mg.addColorStop(0,'rgba(190,30,112,'+(pulse*.55).toFixed(3)+')');
-      mg.addColorStop(1,'rgba(190,30,112,0)');
-      x.fillStyle = mg; x.beginPath(); x.arc(mx*S,my*S,rr,0,6.2832); x.fill();
-    }
-  }
-}
-
 /* ---------- frame ---------- */
 function drawDrip(t){
   ctx.clearRect(0,0,W,H);
@@ -1034,6 +888,7 @@ function drawDrip(t){
   drawBand(t);
   drawFloor(t);
 }
+
 
 /* =========================================================
    loop
@@ -1058,24 +913,30 @@ function frame(now){
 
   drawStars(t);
   drawDrip(t);
-  drawIcons(t);
   requestAnimationFrame(frame);
 }
 
-document.querySelectorAll('.dock button:not(.info)').forEach(b=>{
+document.querySelectorAll('.dock button:not(.info):not(.app)').forEach(b=>{
   b.addEventListener('click', ()=>{
     document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
+    if (b.dataset.href) location.href = b.dataset.href;
   });
 });
+/* ⓘ swaps the bar between the main row and the apps row */
+const dockNav = document.getElementById('dock');
+const infoBtn = document.getElementById('infoBtn');
+infoBtn.onclick = ()=>{
+  const apps = dockNav.dataset.mode !== 'apps';
+  dockNav.dataset.mode = apps ? 'apps' : 'main';
+  infoBtn.classList.toggle('on', apps);
+  infoBtn.setAttribute('aria-expanded', apps ? 'true' : 'false');
+};
 const panel = document.getElementById('panel');
-document.getElementById('infoBtn').onclick = ()=> panel.classList.add('on');
-document.getElementById('okBtn').onclick   = ()=> panel.classList.remove('on');
+document.getElementById('okBtn').onclick = ()=> panel.classList.remove('on');
 
-document.querySelectorAll('.gi').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
 flowTex = makeFlowTex();
-bloodSprite = makeBloodSprite();
 size();
 const hero = new Image();
 hero.onload = hero.onerror = ()=>{
