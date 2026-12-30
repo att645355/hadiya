@@ -308,7 +308,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
     <button class="on" data-href="products.html"><svg class="ic" viewBox="0 0 24 24"><path d="M6.2 8h11.6l1.1 12.2H5.1L6.2 8Z"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8"/></svg><span>المتجر</span></button>
   </div>
     <div class="row cats">
-    <button class="login" aria-label="تسجيل الدخول"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.8 20.2c.6-3.7 3.6-6.1 7.2-6.1s6.6 2.4 7.2 6.1"/></svg><span>دخول</span></button>
+    <button class="login" data-href="login.html" aria-label="تسجيل الدخول"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.8 20.2c.6-3.7 3.6-6.1 7.2-6.1s6.6 2.4 7.2 6.1"/></svg><span>دخول</span></button>
   </div>
   </div>
 
@@ -920,7 +920,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-document.querySelectorAll('.dock button:not(.info):not(.app):not(.login)').forEach(b=>{
+document.querySelectorAll('.dock button:not(.info):not(.app)').forEach(b=>{
   b.addEventListener('click', ()=>{
     document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
