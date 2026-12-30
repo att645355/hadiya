@@ -68,9 +68,6 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   text-shadow:0 1px 3px rgba(0,0,0,.75)}
 
 /* ---------- cart ---------- */
-.more{margin-top:34px; width:100%; padding-bottom:130px}
-.more h2{font-size:16px; font-weight:900; color:#fff; margin:0 0 14px}
-.moregrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
 .mcard{display:block; text-decoration:none; border-radius:18px; overflow:hidden;
   background:linear-gradient(160deg,rgba(16,26,52,.7),rgba(6,10,24,.8));
   box-shadow:inset 0 1px 0 rgba(212,240,255,.12), 0 14px 34px rgba(0,0,0,.35); transition:transform .35s}
@@ -79,7 +76,6 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .mcard .mn{font-size:11.5px; font-weight:700; color:#eaf4ff; padding:8px 10px 2px; line-height:1.3;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .mcard .mp{font-size:11.5px; font-weight:800; color:#ffd2e6; padding:0 10px 10px; direction:ltr; text-align:right}
-@media (max-width:900px){.moregrid{grid-template-columns:repeat(2,1fr)}}
 
 .clist{display:grid; gap:12px; margin:0 0 16px; width:100%; max-width:560px}
 .crow{display:grid; grid-template-columns:70px 1fr auto auto; gap:12px; align-items:center; padding:10px 12px;
@@ -282,7 +278,6 @@ body{margin:0; background:#040a1e; color:#eef6ff;
       <div class="clist" id="clist" style="display:none"></div>
       <div class="ctotal" id="ctotal" style="display:none"><span>الإجمالي</span><span id="ctval">EGP 0</span></div>
       <div id="cacts" style="display:none"><button class="gobtn" id="checkout" style="border:0;cursor:pointer;font-family:inherit">اشتري الآن</button></div>
-      <section class="more"><h2>شوف كمان</h2><div class="moregrid" id="moregrid"></div></section>
     </div>
   </section>
 </main>
@@ -423,12 +418,6 @@ document.getElementById('clist').addEventListener('click', e=>{
 document.getElementById('checkout').onclick = ()=>{ location.href = 'checkout.html'; };
 render();
 
-/* شوف كمان: 4 منتجات من أقسام مختلفة */
-const picks = ['p19','p07','p26','p34'].map(id=>PRODUCTS.find(p=>p.img.includes(id))).filter(Boolean);
-document.getElementById('moregrid').innerHTML = picks.map(p=>
-  '<a class="mcard" href="product.html?id='+p.img.split('/').pop().replace('.webp','')+'">'+
-  '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><div class="mn">'+p.name+'</div><div class="mp">EGP '+p.price+'</div></a>'
-).join('');
 </script>
 </body>
 </html>
