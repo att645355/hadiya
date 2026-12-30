@@ -435,6 +435,16 @@ main.paid .done{margin:0; width:100%}
 .done.bare .dring, .done.bare .gobtn, .done.bare svg{display:none !important}
 .done.bare h2{font-size:22px; margin:0 0 10px}
 .done.bare .dline{color:#a9c6de; font-size:13.5px}
+
+/* ---------- كود الخصم ---------- */
+.coup{display:flex;gap:8px;margin:14px 0 4px}
+.coup input{flex:1 1 auto;min-width:0;font-family:inherit;font-size:13px;font-weight:700;color:#fff;padding:11px 13px;
+  border-radius:14px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(150,205,255,.16);outline:none}
+.coup input:focus{box-shadow:inset 0 0 0 1.5px rgba(255,90,168,.75)}
+.coup button{flex:0 0 auto;border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:800;color:#fff;
+  padding:11px 16px;border-radius:14px;background:linear-gradient(180deg,#ff4f9e,#d8006f);
+  box-shadow:0 10px 24px rgba(255,45,132,.34), inset 0 1px 0 rgba(255,255,255,.3)}
+.coup button:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -507,6 +517,11 @@ main.paid .done{margin:0; width:100%}
     <aside class="summary">
       <h3>ملخص الطلب</h3>
       <div id="sitems"></div>
+      <div class="coup">
+        <input id="cCode" placeholder="كود الخصم" autocomplete="off" style="direction:ltr;text-align:right">
+        <button id="cApply" type="button">تطبيق</button>
+      </div>
+      <div class="sline" id="cLine" style="display:none"><span>خصم <b id="cName"></b></span><b id="cdisc">EGP 0</b></div>
       <div class="sline"><span>المجموع</span><b id="ssub">EGP 0</b></div>
       <div class="sline"><span>الشحن</span><b id="sship">EGP 45</b></div>
       <div class="stotal"><span>الإجمالي</span><b id="stot">EGP 0</b></div>
@@ -557,7 +572,7 @@ main.paid .done{margin:0; width:100%}
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=5"></script>
+<script src="hadiya-db.js?v=6"></script>
 <script>
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
@@ -570,13 +585,17 @@ infoBtn.onclick = ()=>{
 document.body.classList.add('ready');
 
 /* ---------- السلة والطلب ---------- */
-let CART = [], sub = 0, shipCost = 45;
+let CART = [], sub = 0, shipCost = 45, disc = 0, couponCode = '';
 const itemsBox = document.getElementById('sitems');
 const money = n => 'EGP ' + Number(n||0);
 const paint = ()=>{
   document.getElementById('ssub').textContent = money(sub);
   document.getElementById('sship').textContent = money(shipCost);
-  document.getElementById('stot').textContent = money(sub + shipCost);
+  const cl = document.getElementById('cLine');
+  if (disc > 0){ cl.style.display = 'flex'; document.getElementById('cName').textContent = '(' + couponCode + ')';
+    document.getElementById('cdisc').textContent = '- ' + money(disc); }
+  else { cl.style.display = 'none'; }
+  document.getElementById('stot').textContent = money(Math.max(0, sub + shipCost - disc));
 };
 
 (async function(){
@@ -624,6 +643,20 @@ const cnum = document.getElementById('cnum'), cexp = document.getElementById('ce
 cnum.addEventListener('input', ()=>{ cnum.value = cnum.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim(); });
 cexp.addEventListener('input', ()=>{ let v = cexp.value.replace(/\D/g,'').slice(0,4); if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2); cexp.value = v; });
 
+/* كود الخصم */
+document.getElementById('cApply').onclick = async function(){
+  const btn = this, code = (document.getElementById('cCode').value||'').trim();
+  if (!code){ return; }
+  btn.disabled = true;
+  try{
+    const r = await HAD.applyCoupon(code, sub);
+    if (r && r.ok){ disc = Number(r.discount)||0; couponCode = r.code; hint.className='hint ok'; hint.textContent = r.message; }
+    else { disc = 0; couponCode = ''; hint.className='hint'; hint.textContent = (r && r.message) || 'الكود مش صحيح'; }
+    paint();
+  }catch(e){ hint.className='hint'; hint.textContent = e.message; }
+  btn.disabled = false;
+};
+
 /* تأكيد الطلب — بيتسجل في قاعدة البيانات */
 const hint = document.getElementById('hint');
 document.getElementById('place').onclick = async ()=>{
@@ -649,7 +682,7 @@ document.getElementById('place').onclick = async ()=>{
   btn.disabled = true;
   try{
     const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
-      ship_name:shipName, ship_cost:shipCost, pay:payName });
+      ship_name:shipName, ship_cost:shipCost, pay:payName, coupon: couponCode || null });
     document.getElementById('dnum').textContent = res.code;
     const dt = document.getElementById('dtrack'); if (dt) dt.href = 'track.html?code=' + encodeURIComponent(res.code);
     document.getElementById('dline').textContent = 'الشحن مع ' + shipName + ' إلى ' + gov + ' · الدفع: ' + payName + ' · الإجمالي ' + money(res.total);

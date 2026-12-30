@@ -432,6 +432,31 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .rcard .rname{font-size:12px;font-weight:700;padding:9px 11px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eef6ff}
 .rcard .rprice{font-size:12px;font-weight:800;color:#ffd2e6;padding:0 11px 11px;direction:ltr}
 @media (max-width:560px){ .related{margin:24px 0 6px} .rgrid{gap:9px} .rcard{border-radius:15px} .rcard .rname{font-size:11px;padding:7px 8px 2px} .rcard .rprice{font-size:11px;padding:0 8px 9px} }
+
+/* ---------- التقييمات ---------- */
+.revs{margin:30px 0 6px}
+.revs h2{margin:0 0 12px;font-size:16px;font-weight:900;color:#eaf4ff}
+.rhead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.rbig{font-size:32px;font-weight:900;color:#fff;line-height:1;text-shadow:0 0 22px rgba(255,45,132,.45)}
+.rstars{font-size:15px;letter-spacing:2px;color:#ffb400}
+.rsub{font-size:12px;color:#9fbdd8;margin-top:3px}
+.rlist{display:grid;gap:9px}
+.rrow{border-radius:16px;padding:12px 14px;background:linear-gradient(160deg,rgba(16,26,52,.6),rgba(6,10,24,.7));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.10)}
+.rrow .rn{font-size:12.5px;font-weight:800;color:#eaf4ff}
+.rrow .rs{font-size:12px;color:#ffb400;letter-spacing:1px}
+.rrow .rb{font-size:12.5px;color:#b9d3e8;margin-top:4px;line-height:1.7}
+.rrow .rd{font-size:10.5px;color:#7f9db6;margin-top:4px}
+.rform{margin-top:14px;border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(16,26,52,.66),rgba(6,10,24,.78));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.12)}
+.rpick{display:flex;gap:6px;margin-bottom:10px;direction:ltr}
+.rpick button{border:0;background:none;cursor:pointer;font-size:24px;line-height:1;color:#4a6b86;padding:0}
+.rpick button.on{color:#ffb400}
+.rform textarea{width:100%;font-family:inherit;font-size:13px;color:#fff;padding:11px 13px;border-radius:14px;border:0;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(150,205,255,.16);outline:none;resize:vertical}
+.rbtn{margin-top:10px;border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#fff;
+  padding:11px 20px;border-radius:999px;background:linear-gradient(180deg,#ff4f9e,#d8006f);
+  box-shadow:0 12px 28px rgba(255,45,132,.34), inset 0 1px 0 rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
@@ -460,6 +485,21 @@ body{margin:0; background:#040a1e; color:#eef6ff;
       </ul>
     </div>
   </div>
+
+  <section class="revs" id="revs">
+    <h2>تقييمات العملاء</h2>
+    <div class="rhead">
+      <div class="rbig" id="ravg">—</div>
+      <div><div class="rstars" id="rstars"></div><div class="rsub" id="rcount">لسه مفيش تقييمات</div></div>
+    </div>
+    <div id="rlist"></div>
+    <div class="rform" id="rform" hidden>
+      <div class="rpick" id="rpick"></div>
+      <textarea id="rbody" rows="3" placeholder="اكتب رأيك في المنتج (اختياري)"></textarea>
+      <button class="rbtn" id="rsend">حفظ التقييم</button>
+      <div class="hint" id="rhint"></div>
+    </div>
+  </section>
 
   <section class="related" id="related" hidden>
     <h2>من نفس القسم</h2>
@@ -502,7 +542,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=5"></script>
+<script src="hadiya-db.js?v=6"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -591,6 +631,50 @@ document.getElementById('pprice').textContent = 'EGP ' + p.price;
 document.getElementById('pdesc').textContent = p.desc || '';
 setMeta(p);
 paintRelated(p);
+paintReviews(p.id);
+if (HAD.bumpViews) HAD.bumpViews(p.id);
+
+
+/* ---------- التقييمات والمشاهدات ---------- */
+const STAR = n => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+let myRate = 0;
+async function paintReviews(pid){
+  const sec = document.getElementById('revs'); if (!sec) return;
+  let list = [];
+  try{ list = await HAD.productReviews(pid); }catch(e){ list = []; }
+  const avg = list.length ? list.reduce((a,r)=>a+Number(r.rating||0),0)/list.length : 0;
+  document.getElementById('ravg').textContent = list.length ? avg.toFixed(1) : '—';
+  document.getElementById('rstars').textContent = list.length ? STAR(avg) : '';
+  document.getElementById('rcount').textContent = list.length ? (list.length + ' تقييم') : 'لسه مفيش تقييمات';
+  document.getElementById('rlist').innerHTML = list.map(r=>
+    '<div class="rrow"><div class="rn">'+ (r.name||'عميل') +'</div>'+
+    '<div class="rs">'+STAR(r.rating)+'</div>'+
+    (r.body? '<div class="rb">'+ String(r.body).replace(/[<>]/g,'') +'</div>' : '')+
+    '<div class="rd">'+ new Date(r.created_at).toLocaleDateString('ar-EG') +'</div></div>').join('');
+  const form = document.getElementById('rform');
+  if (HAD.user()){
+    form.hidden = false;
+    const mine = await HAD.myReview(pid).catch(()=>null);
+    myRate = mine ? mine.rating : 0;
+    if (mine && mine.body) document.getElementById('rbody').value = mine.body;
+    paintPick();
+  } else { form.hidden = true; }
+}
+function paintPick(){
+  const box = document.getElementById('rpick');
+  box.innerHTML = [1,2,3,4,5].map(n=>'<button data-star="'+n+'" class="'+(n<=myRate?'on':'')+'">★</button>').join('');
+  box.querySelectorAll('[data-star]').forEach(b=> b.onclick = ()=>{ myRate = Number(b.getAttribute('data-star')); paintPick(); });
+}
+
+document.getElementById('rsend') && (document.getElementById('rsend').onclick = async function(){
+  const h = document.getElementById('rhint'); h.className='hint'; h.textContent='بنحفظ…';
+  try{
+    if (!myRate) throw new Error('اختار عدد النجوم');
+    await HAD.reviewProduct(p.id, myRate, document.getElementById('rbody').value);
+    h.className='hint ok'; h.textContent='اتحفظ تقييمك، شكراً!';
+    paintReviews(p.id);
+  }catch(e){ h.className='hint'; h.textContent=e.message; }
+});
 
 /* ---------- منتجات من نفس القسم ---------- */
 function paintRelated(p){

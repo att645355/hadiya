@@ -38,6 +38,10 @@ const HAD = (function () {
     if (/bad_name/.test(m)) return 'اكتب الاسم بالكامل';
     if (/bad_address/.test(m)) return 'اكتب العنوان بالتفصيل شوية';
     if (/cart_empty|no_valid_items/.test(m)) return 'السلة فاضية';
+    if (/not_delivered/.test(m)) return 'تقدر تقييم المنتج بعد ما الطلب يتسلّم';
+    if (/login_required/.test(m)) return 'سجّل دخول الأول';
+    if (/bad_rating/.test(m)) return 'اختار عدد النجوم';
+    if (/duplicate key.*coupons_code/i.test(m)) return 'الكود ده موجود بالفعل';
     if (/not_admin/.test(m)) return 'الحساب ده مش أدمن';
     if (/new row violates row-level security/i.test(m)) return 'مش مسموح بالعملية دي';
     if (/JWT|token/i.test(m)) return 'لازم تدخل الأول';
@@ -253,7 +257,8 @@ const HAD = (function () {
       p_items: items,
       p_name: o.name, p_phone: clean(o.phone), p_address: o.address,
       p_gov: o.gov || null, p_ship_name: o.ship_name || null,
-      p_ship_cost: Number(o.ship_cost || 0), p_pay: o.pay || null, p_note: o.note || null
+      p_ship_cost: Number(o.ship_cost || 0), p_pay: o.pay || null, p_note: o.note || null,
+      p_coupon: o.coupon || null
     });
     if (error) throw new Error(errAr(error.message));
     if (!_user) setGuestCart([]);
@@ -378,6 +383,53 @@ const HAD = (function () {
     return data.publicUrl;
   }
 
+
+  /* ---------- كوبونات ---------- */
+  async function applyCoupon(code, subtotal) {
+    const { data, error } = await client.rpc('apply_coupon', { p_code: code, p_subtotal: Number(subtotal) || 0 });
+    if (error) throw new Error(errAr(error.message));
+    return data;
+  }
+  async function coupons() {
+    const { data, error } = await client.from('coupons').select('*').order('created_at', { ascending: false });
+    if (error) throw new Error(errAr(error.message));
+    return data || [];
+  }
+  async function saveCoupon(c) {
+    const row = { code: String(c.code || '').trim().toUpperCase(), kind: c.kind, value: Number(c.value),
+      min_total: Number(c.min_total || 0), expires_at: c.expires_at || null,
+      max_uses: c.max_uses ? Number(c.max_uses) : null, active: c.active !== false };
+    if (!row.code) throw new Error('اكتب الكود');
+    if (!(row.value > 0)) throw new Error('اكتب قيمة الخصم');
+    const q = c.id ? client.from('coupons').update(row).eq('id', c.id) : client.from('coupons').insert(row);
+    const { error } = await q;
+    if (error) throw new Error(errAr(error.message));
+    return true;
+  }
+  async function deleteCoupon(id) {
+    const { error } = await client.from('coupons').delete().eq('id', id);
+    if (error) throw new Error(errAr(error.message));
+  }
+
+  /* ---------- تقييمات ومشاهدات ---------- */
+  async function productReviews(product_id) {
+    const { data } = await client.rpc('product_reviews', { p_product_id: Number(product_id) });
+    return data || [];
+  }
+  async function reviewProduct(product_id, rating, body) {
+    const { data, error } = await client.rpc('review_product', { p_product_id: Number(product_id), p_rating: Number(rating), p_body: body || null });
+    if (error) throw new Error(errAr(error.message));
+    return data;
+  }
+  async function myReview(product_id) {
+    if (!_user) return null;
+    const { data } = await client.from('reviews').select('rating,body').eq('product_id', Number(product_id)).maybeSingle();
+    return data || null;
+  }
+  async function bumpViews(product_id) {
+    try { await client.rpc('increment_product_views', { p_id: Number(product_id) }); } catch (e) {}
+  }
+
   return {
     client: client, ready: ready, errAr: errAr, money: money, esc: esc, fmtDate: fmtDate,
     cleanPhone: clean, isPhone: isPhone,
@@ -387,6 +439,8 @@ const HAD = (function () {
     cartItems: cartItems, cartAdd: cartAdd, cartSetQty: cartSetQty, cartRemove: cartRemove,
     cartClear: cartClear, cartCount: cartCount, cartTotal: cartTotal, paintBadge: paintBadge,
     favorites: favorites, isFavorite: isFavorite, toggleFavorite: toggleFavorite,
+    applyCoupon: applyCoupon, coupons: coupons, saveCoupon: saveCoupon, deleteCoupon: deleteCoupon,
+    productReviews: productReviews, reviewProduct: reviewProduct, myReview: myReview, bumpViews: bumpViews,
     placeOrder: placeOrder, myOrders: myOrders,
     notifications: notifications, unseenNotifications: unseenNotifications, markNotificationsSeen: markNotificationsSeen, clearNotifications: clearNotifications,
     adminStats: adminStats, adminUsers: adminUsers, adminUpdateUser: adminUpdateUser,

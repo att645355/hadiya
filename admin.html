@@ -173,6 +173,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
   <button data-tab="orders">الطلبات</button>
   <button data-tab="pending">الموافقات<i id="pendCount"></i></button>
   <button data-tab="products">المنتجات</button>
+  <button data-tab="coupons">الكوبونات</button>
   <button data-tab="users">المستخدمين</button>
 </nav>
 
@@ -186,6 +187,8 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
   <section id="p-orders">
     <div class="row between" style="margin:6px 0 12px">
       <h2 class="sec" style="margin:0">الطلبات</h2>
+      <div class="row" style="gap:8px;align-items:center">
+      <button class="btn alt mini" id="csvBtn">تنزيل CSV</button>
       <select id="orderFilter" style="width:auto">
         <option value="">كل الحالات</option>
         <option value="new">جديد</option>
@@ -194,6 +197,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
         <option value="delivered">اتسلّم</option>
         <option value="cancelled">ملغي</option>
       </select>
+      </div>
     </div>
     <div id="orders"></div>
   </section>
@@ -220,6 +224,24 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
       <input id="userSearch" placeholder="اكتب اسم أو موبايل أو إيميل أو اسم متجر…">
     </div>
     <div id="users"></div>
+  </section>
+  <section id="p-coupons">
+    <h2 class="sec" style="margin:6px 0 12px">الكوبونات</h2>
+    <div class="card">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <div class="grow"><label class="f">الكود</label><input id="kCode" placeholder="HADIYA10" style="direction:ltr;text-align:right"></div>
+        <div><label class="f">النوع</label><select id="kKind" style="width:auto"><option value="percent">نسبة %</option><option value="amount">مبلغ ثابت</option></select></div>
+        <div><label class="f">القيمة</label><input id="kValue" type="number" min="0" step="1" style="width:110px"></div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+        <div><label class="f">أقل مبلغ</label><input id="kMin" type="number" min="0" step="1" value="0" style="width:120px"></div>
+        <div><label class="f">عدد الاستخدامات</label><input id="kMax" type="number" min="1" step="1" placeholder="بلا حد" style="width:130px"></div>
+        <div><label class="f">ينتهي في</label><input id="kExp" type="date" style="width:160px"></div>
+      </div>
+      <div class="hint" id="kHint"></div>
+      <button class="btn ok" id="kSave" style="margin-top:10px;width:100%">إضافة الكوبون</button>
+    </div>
+    <div id="coupons"></div>
   </section>
 </main>
 
@@ -278,7 +300,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="hadiya-db.js?v=5"></script>
+<script src="hadiya-db.js?v=6"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
@@ -368,7 +390,8 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     $('#orders').innerHTML = list.map(orderCard).join('') || '<div class="empty">مفيش طلبات</div>';
   }
   $('#orderFilter').onchange = renderOrders;
-  document.addEventListener('change', async function(e){
+  document.addEventListener('click', function(e){ if (e.target && e.target.getAttribute && e.target.getAttribute('data-tab')==='coupons') loadCoupons(); }, true);
+document.addEventListener('change', async function(e){
     const id = e.target.getAttribute && e.target.getAttribute('data-status');
     if (!id) return;
     try{
@@ -384,7 +407,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     return '<div class="card"><div class="row">'+
       '<img class="thumb" src="'+HAD.esc(p.img||'')+'" alt="">'+
       '<div class="grow"><div class="nm">'+HAD.esc(p.name)+'</div>'+
-      '<div class="sub">'+HAD.esc(p.cat)+(p.sub?' · '+HAD.esc(p.sub):'')+(v?' · متجر: '+HAD.esc(v):'')+'</div></div>'+
+      '<div class="sub">'+HAD.esc(p.cat)+(p.sub?' · '+HAD.esc(p.sub):'')+(v?' · متجر: '+HAD.esc(v):'')+' · 👁 '+(p.views||0)+' مشاهدة</div></div>'+
       '<div class="price">'+HAD.money(p.price)+'</div></div>'+
       '<div class="row between" style="margin-top:10px">'+
         '<span class="chip '+cls(p.status)+'">'+(PC[p.status]||p.status)+'</span>'+
@@ -476,6 +499,65 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
       toast('اتحفظ المنتج', true);
       loadProducts(); loadStats();
     }catch(e){ $('#mHint').textContent = e.message; }
+  };
+
+
+  /* ---------- الكوبونات ---------- */
+  let COUPONS = [];
+  async function loadCoupons(){
+    try{
+      COUPONS = await HAD.coupons();
+      const box = $('#coupons'); if (!box) return;
+      box.innerHTML = COUPONS.length ? COUPONS.map(c=>{
+        const val = c.kind==='percent' ? (c.value + '%') : (HAD.money(c.value));
+        const used = (c.used_count||0) + (c.max_uses ? ('/' + c.max_uses) : '');
+        const exp = c.expires_at ? new Date(c.expires_at).toLocaleDateString('ar-EG') : 'بلا تاريخ';
+        return '<div class="card"><div class="row between">'+
+          '<div class="grow"><div class="nm" style="direction:ltr;text-align:right">'+HAD.esc(c.code)+'</div>'+
+          '<div class="sub">خصم '+val+' · أقل مبلغ '+HAD.money(c.min_total)+' · استُخدم '+used+' · ينتهي '+exp+'</div></div>'+
+          '<div class="row" style="gap:6px"><span class="chip '+(c.active?'c-ok':'c-mute')+'">'+(c.active?'شغال':'موقوف')+'</span>'+
+          '<button class="btn alt mini" data-cstop="'+c.id+'">'+(c.active?'إيقاف':'تشغيل')+'</button>'+
+          '<button class="btn no mini" data-cdel="'+c.id+'">حذف</button></div></div></div>';
+      }).join('') : '<div class="empty">مفيش كوبونات لسه</div>';
+      box.querySelectorAll('[data-cdel]').forEach(b=>b.onclick = async ()=>{
+        if(!confirm('تحذف الكوبون؟')) return;
+        try{ await HAD.deleteCoupon(Number(b.getAttribute('data-cdel'))); toast('اتحذف', true); loadCoupons(); }catch(e){ toast(e.message,false); }
+      });
+      box.querySelectorAll('[data-cstop]').forEach(b=>b.onclick = async ()=>{
+        const c = COUPONS.find(x=>String(x.id)===b.getAttribute('data-cstop'));
+        try{ await HAD.saveCoupon({...c, active: !c.active}); toast('اتحفظ', true); loadCoupons(); }catch(e){ toast(e.message,false); }
+      });
+    }catch(e){ $('#coupons').innerHTML = '<div class="empty">'+HAD.esc(e.message)+'</div>'; }
+  }
+  const kSave = $('#kSave');
+  if (kSave) kSave.onclick = async function(){
+    const h = $('#kHint'); h.className='hint'; h.textContent='بنحفظ…';
+    try{
+      await HAD.saveCoupon({
+        code: $('#kCode').value, kind: $('#kKind').value, value: $('#kValue').value,
+        min_total: $('#kMin').value || 0, max_uses: $('#kMax').value || null,
+        expires_at: $('#kExp').value ? new Date($('#kExp').value + 'T23:59:59').toISOString() : null,
+        active: true
+      });
+      h.className='hint ok'; h.textContent='اتضاف';
+      $('#kCode').value=''; $('#kValue').value=''; $('#kMin').value='0'; $('#kMax').value=''; $('#kExp').value='';
+      loadCoupons();
+    }catch(e){ h.className='hint'; h.textContent=e.message; }
+  };
+
+  /* ---------- تصدير CSV ---------- */
+  const csvBtn = $('#csvBtn');
+  if (csvBtn) csvBtn.onclick = function(){
+    const rows = [['رقم الطلب','التاريخ','العميل','الموبايل','المحافظة','العنوان','الحالة','المنتجات','الإجمالي','الخصم','كوبون','الدفع']];
+    (ORDERS||[]).forEach(o=>{
+      rows.push([o.code, new Date(o.created_at).toLocaleString('ar-EG'), o.customer_name, o.phone, o.gov||'', o.address,
+                 (ST[o.status]||o.status), (o.order_items||[]).map(i=>i.name+' x'+i.qty).join(' | '),
+                 Number(o.total||0), Number(o.discount||0), o.coupon_code||'', o.pay_method||'']);
+    });
+    const csv = '\ufeff' + rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'hadiya-orders-' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 3000);
   };
 
   /* ---------- المستخدمين ---------- */
