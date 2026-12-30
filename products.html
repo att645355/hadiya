@@ -240,6 +240,10 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock{width:calc(100vw - 26px); max-width:472px; min-width:0}
   .dock .nav, .dock .row{width:100%; justify-content:space-around}
 }
+/* ---------- الكارت: من غير مربع أبيض وهو بيحمّل ---------- */
+.card .pic{background:linear-gradient(160deg,rgba(24,36,68,.92),rgba(8,12,28,.96)) !important}
+.card .pic img{opacity:0; transition:opacity .35s}
+.card .pic img.ld{opacity:1}
 </style>
 </head>
 <body>
@@ -386,7 +390,7 @@ function drawProducts(cat, sub, q){
   }
   grid.innerHTML = list.map(p=>
     '<a class="card" data-cat="'+p.cat+'" href="product.html?id='+(p.slug||p.img.split('/').pop().replace('.webp',''))+'">'+
-    '<span class="pic"><img src="'+p.img+'" alt="'+p.name+'" width="400" height="400" loading="lazy" decoding="async"></span>'+
+    '<span class="pic"><img src="'+p.img+'" alt="'+p.name+'" width="400" height="400" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')"></span>'+
     '<span class="tide"></span><span class="gloss"></span>'+
     '<span class="meta"><span class="nm">'+p.name+'</span><span class="pr">EGP '+p.price+'</span></span></a>'
   ).join('');
