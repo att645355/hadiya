@@ -240,6 +240,17 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock{width:calc(100vw - 26px); max-width:472px; min-width:0}
   .dock .nav, .dock .row{width:100%; justify-content:space-around}
 }
+/* ---------- البار = الموجة بالظبط: مفيش أي سواد فوق خط الموجة ---------- */
+.dock{background:transparent !important; box-shadow:none !important; overflow:visible !important;
+  filter:drop-shadow(0 14px 28px rgba(0,0,0,.48)) drop-shadow(0 0 20px rgba(255,45,132,.22))}
+.dock .dblood{background:transparent !important; border-radius:999px; overflow:hidden}
+.dock .tide{height:100% !important;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 16 Q 50 2 100 16 T 200 16 T 300 16 T 400 16 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 16 Q 50 2 100 16 T 200 16 T 300 16 T 400 16 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x; -webkit-mask-size:700px 100%; mask-size:700px 100%;
+  background:linear-gradient(180deg,#ff9cc8 0%,#ff5b9f 12%,#ff2d84 34%,#d8006f 64%,#92003f 88%,#700031 100%) !important}
+.dock .crest{display:none !important}
+.dock .dveil{background:linear-gradient(180deg,transparent 60%,rgba(3,6,18,.18) 100%) !important}
+.dock .dsheen{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 46%) !important}
 </style>
 </head>
 <body>
