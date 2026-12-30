@@ -673,3 +673,15 @@ addEventListener('focus', cartNum);
 </script>
 </body>
 </html>
+
+/* ---------- موبايل: صورة أقصر عشان الاسم والسعر يبانوا فوق شريط الشراء ---------- */
+@media (max-width:560px){
+  .pdp .shot{aspect-ratio:4/3}
+  .pdp .thumbs{margin-top:10px; gap:8px}
+  .pdp .thumbs button{width:52px; height:52px; border-radius:14px}
+  .pdp .acts{display:none}
+  .pdp h1{font-size:21px; margin-bottom:6px}
+  .pdp .price{font-size:23px; margin-bottom:10px}
+  .pdp .desc{font-size:13px; line-height:1.75; margin-bottom:14px}
+  .pdp .chip{margin-bottom:9px}
+}
