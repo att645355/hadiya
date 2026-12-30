@@ -169,7 +169,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   pointer-events:none;
   background:radial-gradient(ellipse at 50% 58%, rgba(255,70,158,.34), rgba(255,70,158,0) 70%);
   filter:blur(6px)}
-.dock .rows{display:grid; place-items:center}
+.dock .rows{display:grid; place-items:center start}
 .dock .rows>*{grid-area:1/1}
 .dock .nav{display:flex; align-items:stretch; gap:1px}
 .dock .row{display:flex; align-items:stretch; gap:1px}
@@ -187,6 +187,16 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
 .dock .sep{width:1px; align-self:center; height:26px; margin:0 9px;
   background:linear-gradient(180deg,transparent,rgba(200,235,255,.30),transparent)}
 .dock .info{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%; color:#c8dcf0}
+.dock .cart{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%;
+  display:grid; place-items:center; color:#c8dcf0; text-decoration:none; position:relative; z-index:4;
+  transition:color .35s, transform .35s}
+.dock .cart:hover{color:#fff; transform:translateY(-1px)}
+.dock .cart svg{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 1px 2px rgba(8,0,16,.6))}
+/* الشريط بعرض ثابت عشان الرئيسية وⓘ والسلة ما يتحركوش لما الأزرار تتغيّر */
+.dock{min-width:472px; justify-content:space-between}
+.dock .rows{flex:1 1 auto}
+
 
 /* ================= panel ================= */
 .panel{position:fixed; z-index:30; inset:0; display:grid; place-items:center; padding:24px;
@@ -216,6 +226,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   .halo{--mw:calc(var(--char-h)*0.64)}
   .namewrap{right:9%; top:4%; height:60vh}
   .dock{bottom:14px; padding:7px 9px}
+  .dock{min-width:340px}
   .dock button{font-size:11px; padding:5px 11px; gap:3px}
   .dock button .ic{width:19px; height:19px}
   .dock .sep{margin:0 5px}
@@ -232,6 +243,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   .char-glow{bottom:27vh}
   .halo{--mw:calc(var(--char-h)*0.58)}
   .dock{padding:6px 6px; bottom:12px}
+  .dock{min-width:340px}
   .dock button{padding:4px 8px; font-size:10.5px}
   .dock button .ic{width:18px; height:18px}
   .dock .sep{margin:0 3px}
@@ -297,6 +309,7 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
 
   <div class="sep"></div>
   <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
+  <a class="cart" href="cart.html" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
 </nav>
 
 <div class="panel" id="panel">

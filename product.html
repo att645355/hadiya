@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هدية — المنتج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d84}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0; background:#040a1e; color:#eef6ff;
+  font-family:"Cairo","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden}
+
+/* ---------- background ---------- */
+.bg{position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(120% 85% at 8% 96%, rgba(30,110,225,.62), transparent 58%),
+    radial-gradient(100% 80% at 76% 8%, rgba(90,30,150,.52), transparent 62%),
+    radial-gradient(80% 60% at 30% 110%, rgba(255,45,132,.20), transparent 68%),
+    radial-gradient(90% 70% at 88% 92%, rgba(20,150,230,.34), transparent 66%),
+    linear-gradient(168deg,#050c22 0%,#07183f 34%,#0a2a63 62%,#061027 100%)}
+.bg::after{content:''; position:absolute; inset:0; background:url(images/bg.webp) center/cover no-repeat;
+  opacity:.34; mix-blend-mode:screen; filter:saturate(1.35) blur(.4px); animation:drift 58s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.18) translate3d(-2%,-2%,0)}}
+/* ---------- header ---------- */
+.page{position:relative; z-index:1; padding:38px 26px 140px; max-width:1180px; margin:0 auto}
+.ph{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:30px}
+.ph h1{margin:0; font-size:clamp(30px,5vw,46px); font-weight:900; letter-spacing:-.5px; line-height:1;
+  text-shadow:0 0 26px rgba(90,180,255,.55), 0 0 60px rgba(255,45,132,.30)}
+.ph p{margin:8px 0 0; font-size:13px; color:#9fbdd8; font-weight:300; letter-spacing:.4px}
+.ph .back{flex:0 0 auto; text-decoration:none; color:#cfe3f5; font-size:12.5px; font-weight:600;
+  padding:10px 18px; border-radius:999px; background:rgba(10,18,38,.55);
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.22), 0 10px 26px rgba(0,0,0,.35); transition:color .3s, transform .3s}
+.ph .back:hover{color:#fff; transform:translateY(-1px)}
+
+/* ---------- grid ---------- */
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.card{position:relative; display:block; border-radius:24px; overflow:hidden; text-decoration:none;
+  aspect-ratio:4/5; background:linear-gradient(160deg,rgba(16,26,52,.66),rgba(6,10,24,.78));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.16), inset 0 -22px 40px rgba(40,0,24,.30), 0 18px 44px rgba(0,0,0,.40);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s}
+.card:hover{transform:translateY(-4px); box-shadow:inset 0 1px 0 rgba(212,240,255,.24), inset 0 -22px 40px rgba(60,0,34,.34), 0 24px 56px rgba(0,0,0,.46), 0 0 34px rgba(255,45,132,.20)}
+.card .art{position:absolute; inset:0; display:grid; place-items:center}
+.card .art svg{width:56px; height:56px; fill:none; stroke:rgba(255,150,196,.55); stroke-width:1.3;
+  stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 16px rgba(255,45,132,.45))}
+.card .art::before{content:''; position:absolute; inset:0;
+  background:radial-gradient(58% 44% at 50% 46%, rgba(255,45,132,.16), transparent 70%)}
+.card .pic{position:absolute; left:10px; right:10px; top:10px; bottom:66px; border-radius:16px; overflow:hidden;
+  background:#fff; display:block; box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.card .pic img{width:100%; height:100%; object-fit:contain; display:block; background:#fff}
+.card .gloss{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.55;
+  background:linear-gradient(124deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 52%)}
+.card .tide{position:absolute; left:-20%; right:-20%; bottom:0; height:26%; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,90,160,.55),rgba(160,0,72,.55) 60%,rgba(70,0,34,.55));
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 44 Q 50 10 100 44 T 200 44 T 300 44 T 400 44 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 44 Q 50 10 100 44 T 200 44 T 300 44 T 400 44 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:180px 100%; mask-size:180px 100%; opacity:.5}
+.card .meta{position:absolute; right:0; left:0; bottom:0; padding:12px 15px 14px; display:flex;
+  align-items:center; justify-content:space-between; gap:9px}
+.card .nm{font-size:12.5px; font-weight:700; color:#eef6ff; line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.card .pr{font-size:12px; font-weight:800; color:#ffd2e6; direction:ltr; white-space:nowrap; flex:0 0 auto;
+  text-shadow:0 1px 3px rgba(0,0,0,.75)}
+
+/* ---------- product page ---------- */
+.pdpback{position:fixed; z-index:26; top:20px; left:20px; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+  text-decoration:none; color:#fff; background:linear-gradient(180deg,rgba(9,15,34,.92),rgba(3,6,20,.95));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.28), 0 16px 40px rgba(0,0,0,.5), 0 0 26px rgba(255,45,132,.24)}
+.pdpback svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.pdp{display:grid; grid-template-columns:1.02fr .98fr; gap:36px; align-items:center; padding:4px 0 26px}
+.pdp .shot{position:relative; border-radius:30px; background:#fff; overflow:hidden; aspect-ratio:1/1;
+  box-shadow:0 30px 74px rgba(0,0,0,.46), 0 0 64px rgba(255,45,132,.22)}
+.pdp .shot img{width:100%; height:100%; object-fit:contain; display:block; transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pdp .shot.zoom img{transform:scale(1.55)}
+.pdp .thumbs{display:flex; gap:10px; margin-top:14px}
+.pdp .thumbs button{width:66px; height:66px; border-radius:18px; overflow:hidden; padding:0; border:0; background:#fff; cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(150,205,255,.18), 0 10px 22px rgba(0,0,0,.34); opacity:.6; transition:.3s}
+.pdp .thumbs button.on{opacity:1; box-shadow:inset 0 0 0 2px #ff5aa8, 0 12px 28px rgba(255,45,132,.34)}
+.pdp .thumbs img{width:100%; height:100%; object-fit:cover; display:block}
+.pdp .chip{display:inline-block; font-size:11.5px; font-weight:700; color:#ffd2e6; padding:5px 13px; border-radius:999px;
+  background:rgba(255,45,132,.16); box-shadow:inset 0 0 0 1px rgba(255,120,180,.25); margin-bottom:13px}
+.pdp h1{margin:0 0 10px; font-size:clamp(23px,3.2vw,36px); font-weight:900; line-height:1.18}
+.pdp .price{font-size:27px; font-weight:900; color:#fff; direction:ltr; text-align:right; margin:0 0 14px;
+  text-shadow:0 0 22px rgba(255,45,132,.55)}
+.pdp .desc{font-size:14px; line-height:1.8; color:#b9d3e8; margin:0 0 20px}
+.pdp .specs{display:grid; gap:9px; margin:0 0 24px; padding:0; list-style:none}
+.pdp .specs li{display:flex; justify-content:space-between; gap:12px; font-size:12.5px; color:#9fbdd8; padding-bottom:9px;
+  border-bottom:1px solid rgba(150,205,255,.12)}
+.pdp .specs b{color:#e6f2ff; font-weight:700}
+.pdp .acts{display:flex; gap:12px; flex-wrap:wrap}
+.pdp .add,.pdp .buy{padding:13px 24px; border-radius:999px; border:0; cursor:pointer; font-family:inherit; font-size:13.5px;
+  transition:transform .3s, box-shadow .3s}
+.pdp .add{font-weight:800; color:#eaf4ff; background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(180,220,255,.32), 0 10px 26px rgba(0,0,0,.34)}
+.pdp .buy{font-weight:900; color:#fff; background:linear-gradient(180deg,#ff4f9e,#d8006f);
+  box-shadow:0 14px 32px rgba(255,45,132,.4), inset 0 1px 0 rgba(255,255,255,.34)}
+.pdp .add:hover,.pdp .buy:hover{transform:translateY(-1px)}
+.toast{position:fixed; z-index:40; left:50%; bottom:124px; transform:translate(-50%,18px); opacity:0; pointer-events:none;
+  padding:11px 22px; border-radius:999px; font-size:13px; font-weight:800; color:#fff;
+  background:linear-gradient(180deg,rgba(255,79,158,.97),rgba(186,0,94,.97));
+  box-shadow:0 18px 42px rgba(0,0,0,.52), 0 0 32px rgba(255,45,132,.42); transition:.35s}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+@media (max-width:900px){
+  .pdp{grid-template-columns:1fr; gap:20px; padding-bottom:16px}
+  .pdp .thumbs button{width:56px; height:56px}
+  .pdpback{top:14px; left:14px; width:44px; height:44px}
+}
+
+/* ---------- cart ---------- */
+.cartwrap{display:grid; place-items:center; min-height:calc(100vh - 290px); padding:10px 0 30px}
+.cempty{max-width:420px; width:100%; text-align:center; padding:36px 26px; border-radius:28px;
+  background:linear-gradient(160deg,rgba(16,26,52,.74),rgba(6,10,24,.84));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.16), inset 0 -20px 40px rgba(40,0,24,.28), 0 24px 64px rgba(0,0,0,.48)}
+.cempty .cring{width:76px; height:76px; margin:0 auto 18px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 28%, rgba(255,120,190,.32), rgba(255,45,132,.10));
+  box-shadow:inset 0 0 0 1px rgba(255,150,200,.28), 0 0 38px rgba(255,45,132,.30)}
+.cempty .cring svg{width:33px; height:33px; fill:none; stroke:#ffd2e6; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.cempty h2{margin:0 0 9px; font-size:22px; font-weight:900; color:#fff}
+.cempty p{margin:0 0 22px; font-size:13.5px; color:#a9c6de; line-height:1.65}
+.gobtn{display:inline-block; padding:12px 26px; border-radius:999px; text-decoration:none; font-size:13.5px; font-weight:800; color:#fff;
+  background:linear-gradient(180deg,#ff4f9e,#d8006f);
+  box-shadow:0 12px 28px rgba(255,45,132,.36), inset 0 1px 0 rgba(255,255,255,.34);
+  transition:transform .3s, box-shadow .3s}
+.gobtn:hover{transform:translateY(-1px); box-shadow:0 16px 34px rgba(255,45,132,.46), inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* ---------- search ---------- */
+.search{position:fixed; z-index:26; top:20px; left:20px; display:flex; align-items:center;
+  height:50px; width:50px; padding:0 13px; border-radius:999px; overflow:hidden; cursor:pointer;
+  background:linear-gradient(180deg,rgba(9,15,34,.92),rgba(3,6,20,.95) 62%,rgba(24,3,16,.95));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.30), inset 0 0 0 1px rgba(150,205,255,.13),
+             inset 0 -14px 26px rgba(0,0,0,.42), 0 20px 50px rgba(0,0,0,.58), 0 0 30px rgba(255,45,132,.26);
+  transition:width .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, background .5s}
+.search:hover{box-shadow:inset 0 1px 0 rgba(212,240,255,.36), inset 0 0 0 1px rgba(150,205,255,.18),
+  inset 0 -14px 26px rgba(0,0,0,.42), 0 22px 54px rgba(0,0,0,.6), 0 0 42px rgba(255,45,132,.42)}
+.search.open{width:min(340px,calc(100vw - 40px)); cursor:text;
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.34), inset 0 0 0 1px rgba(180,220,255,.22),
+             inset 0 -14px 26px rgba(0,0,0,.42), 0 24px 60px rgba(0,0,0,.62), 0 0 56px rgba(255,45,132,.48)}
+.search .sic-btn{flex:0 0 auto; width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer;
+  color:#fff; display:grid; place-items:center; filter:drop-shadow(0 1px 3px rgba(8,0,16,.7))}
+.search .sic-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75;
+  stroke-linecap:round; stroke-linejoin:round}
+.search.open .sic-btn svg{stroke:#ffd0e4}
+.search input{flex:1 1 auto; min-width:0; border:0; background:none; outline:none; color:#fff;
+  font-family:inherit; font-size:14.5px; font-weight:600; padding:0 4px 0 10px;
+  opacity:0; pointer-events:none; transition:opacity .3s .08s}
+.search.open input{opacity:1; pointer-events:auto}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:rgba(255,205,228,.62); font-weight:500}
+.search .sclose{flex:0 0 auto; width:26px; height:26px; padding:0; border:0; background:none; cursor:pointer;
+  color:rgba(220,238,255,.72); font-size:15px; line-height:1; display:grid; place-items:center;
+  opacity:0; pointer-events:none; transition:opacity .3s, color .3s}
+.search.open .sclose{opacity:1; pointer-events:auto}
+.search .sclose:hover{color:#fff}
+/* the blood line running along the bottom of the capsule */
+.search .stide{position:absolute; left:0; right:0; bottom:-1px; height:18px; pointer-events:none; opacity:.95;
+  background:linear-gradient(180deg,rgba(255,196,224,.98) 0%,rgba(255,45,132,.92) 26%,rgba(176,0,82,.88) 72%,rgba(110,0,52,.85) 100%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x; -webkit-mask-size:700px 100%; mask-size:700px 100%;
+  animation:flow 16.3s linear infinite}
+/* a slow breath of light so the closed capsule glows without asking for attention */
+.search::after{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(70% 120% at 50% 118%, rgba(255,45,132,.55), transparent 68%);
+  animation:breathe 5.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.95}}
+.search::before{content:''; position:absolute; z-index:3; top:-40%; bottom:-40%; width:38%; left:-60%; pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));
+  transform:skewX(-14deg); animation:sweep 6.4s ease-in-out infinite}
+@keyframes sweep{0%,72%{left:-60%}100%{left:118%}}
+.search.open::after{opacity:.55; animation:none}
+.empty{grid-column:1/-1; text-align:center; color:#a9c6de; font-size:14.5px; font-weight:600; padding:56px 0 40px}
+
+/* ---------- dock ---------- */
+.dockglow{position:fixed; z-index:19; left:50%; bottom:-6px; width:min(620px,92vw); height:120px;
+  transform:translateX(-50%); pointer-events:none; filter:blur(30px);
+  background:radial-gradient(ellipse at 50% 52%, rgba(62,146,255,.40), rgba(120,60,255,.16) 42%, rgba(255,45,132,.14) 62%, transparent 76%)}
+.dock{position:fixed; z-index:20; left:50%; bottom:26px; transform:translateX(-50%);
+  display:flex; align-items:stretch; gap:1px; padding:10px 15px; overflow:hidden;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(9,15,34,.90),rgba(3,6,20,.95) 62%,rgba(24,3,16,.95));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.30), inset 0 0 0 1px rgba(150,205,255,.13),
+             inset 0 -18px 30px rgba(0,0,0,.42), 0 26px 70px rgba(0,0,0,.62),
+             0 0 34px rgba(255,45,132,.22), inset 0 -8px 22px rgba(255,45,132,.34)}
+.dock .dblood{position:absolute; inset:0; z-index:1; overflow:hidden; border-radius:inherit; pointer-events:none}
+.dock .tide{position:absolute; left:0; right:0; bottom:-1px; height:82%;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:700px 100%; mask-size:700px 100%;
+  background:linear-gradient(180deg,#ffb0d2 0%,#ff5b9f 9%,#ff2d84 24%,#d8006f 50%,#92003f 78%,#5e0028 100%);
+  animation:flow 16.3s linear infinite}
+@keyframes flow{
+  from{-webkit-mask-position:0 0; mask-position:0 0}
+  to{-webkit-mask-position:-700px 0; mask-position:-700px 0}}
+.dock .crest{position:absolute; left:0; right:0; bottom:-1px; height:82%; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,252,0) 15%,rgba(255,246,252,.95) 19.6%,rgba(255,150,200,.42) 22.4%,rgba(255,60,140,0) 28%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
+  -webkit-mask-size:700px 100%; mask-size:700px 100%;
+  animation:flow 16.3s linear infinite; opacity:.95; filter:drop-shadow(0 -2px 6px rgba(255,90,160,.55))}
+.dock .dveil{position:absolute; inset:0; z-index:2;
+  background:linear-gradient(180deg,transparent 52%,rgba(3,6,18,.34) 78%,rgba(3,6,18,.46) 100%)}
+.dock .dsheen{position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 58%);
+  mix-blend-mode:screen}
+.dock button{position:relative; z-index:4; appearance:none; border:0; background:transparent; cursor:pointer;
+  font-family:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  font-size:12.5px; font-weight:600; color:#e4f0fb; text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6);
+  padding:6px 15px; border-radius:16px; transition:color .35s, transform .35s}
+.dock button .ic{width:23px; height:23px; display:block; fill:none; stroke:currentColor; stroke-width:1.55;
+  stroke-linecap:round; stroke-linejoin:round; opacity:.94; filter:drop-shadow(0 1px 2px rgba(8,0,16,.72)); transition:opacity .35s, filter .35s}
+.dock button:hover{color:#eaf6ff; transform:translateY(-1px)}
+.dock button.on{color:#fff; text-shadow:0 0 14px rgba(255,120,190,.85), 0 0 34px rgba(255,45,132,.55)}
+.dock button.on .ic{opacity:1; filter:drop-shadow(0 1px 2px rgba(8,0,16,.7)) drop-shadow(0 0 7px rgba(255,130,196,.95))}
+.dock button.on::after{content:''; position:absolute; z-index:-1; inset:-10px -12px; border-radius:24px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 58%, rgba(255,70,158,.34), rgba(255,70,158,0) 70%); filter:blur(6px)}
+.dock .rows{display:grid; place-items:center start}
+.dock .rows>*{grid-area:1/1}
+.dock .nav{display:flex; align-items:stretch; gap:1px}
+.dock .row{display:flex; align-items:stretch; gap:1px}
+.dock[data-mode="main"] .apps{visibility:hidden; pointer-events:none}
+.dock[data-mode="apps"] .main,.dock[data-mode="apps"] .cats{visibility:hidden; pointer-events:none}
+.dock .row.apps{gap:28px}
+.dock .app{width:58px; height:58px; padding:0; border-radius:0; align-self:center;
+  background:none; box-shadow:none}
+.dock .app svg{width:33px; height:33px; display:block; filter:drop-shadow(0 2px 6px rgba(30,0,20,.55))}
+.dock .app svg .f{fill:#f4faff}
+.dock .app svg .s{fill:none; stroke:#f4faff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.dock .app[data-net="fb"] svg{transform:scale(1.22)}
+.dock .app:hover{transform:translateY(-1px)}
+.dock .info.on{color:#fff; filter:drop-shadow(0 0 8px rgba(255,120,190,.9))}
+.dock .sep{width:1px; align-self:center; height:26px; margin:0 9px;
+  background:linear-gradient(180deg,transparent,rgba(200,235,255,.30),transparent)}
+.dock .info{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%; color:#c8dcf0}
+.dock .cart{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%;
+  display:grid; place-items:center; color:#c8dcf0; text-decoration:none; position:relative; z-index:4;
+  transition:color .35s, transform .35s}
+.dock .cart:hover{color:#fff; transform:translateY(-1px)}
+.dock .cart svg{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 1px 2px rgba(8,0,16,.6))}
+/* الشريط بعرض ثابت عشان الرئيسية وⓘ والسلة ما يتحركوش لما الأزرار تتغيّر */
+.dock{min-width:0; justify-content:space-between}
+.dock .rows{flex:1 1 auto}
+
+
+@media (max-width:900px){
+  .dock .app{width:44px; height:44px}
+  .dock .app svg{width:26px; height:26px}
+  .dock .row.apps{gap:10px}
+  .page{padding:26px 16px 120px}
+  .grid{grid-template-columns:repeat(2,1fr); gap:13px}
+  .dock{bottom:14px; padding:7px 9px}
+  .dock{min-width:0}
+  .dock button{font-size:11px; padding:5px 11px; gap:3px}
+  .dock button .ic{width:19px; height:19px}
+  .dock .sep{margin:0 5px}
+}
+@media (max-width:560px){
+  .dock .app{width:44px; height:44px}
+  .dock .app svg{width:26px; height:26px}
+  .dock .row.apps{gap:10px}
+
+  .ph h1{font-size:30px}
+  .search{top:14px; left:14px; height:46px; width:46px; padding:0 11px}
+  .search.open{width:calc(100vw - 28px)}
+  .search input{font-size:13.5px}
+  .dock{padding:6px 6px; bottom:12px}
+  .dock{min-width:0}
+  .dock button{padding:4px 8px; font-size:10.5px}
+  .dock button .ic{width:18px; height:18px}
+  .dock .sep{margin:0 3px}
+  .dockglow{height:96px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<a class="pdpback" href="products.html" aria-label="رجوع للمتجر"><svg viewBox="0 0 24 24"><path d="M9.4 5.4 16 12l-6.6 6.6"/></svg></a>
+<main class="page">
+  <div class="pdp">
+    <div>
+      <div class="shot" id="shot"><img id="pimg" src="" alt=""></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div>
+      <span class="chip" id="pchip">—</span>
+      <h1 id="pname">—</h1>
+      <p class="price" id="pprice">EGP —</p>
+      <p class="desc" id="pdesc">—</p>
+      <ul class="specs">
+        <li><span>الحالة</span><b>جديد</b></li>
+        <li><span>التوصيل</span><b>٢–٥ أيام</b></li>
+        <li><span>الدفع</span><b>كاش عند الاستلام</b></li>
+        <li><span>الإرجاع</span><b>خلال ١٤ يوم</b></li>
+      </ul>
+      <div class="acts">
+        <button class="buy" id="buy">اشتري الآن</button>
+        <button class="add" id="add">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast">اتضافت للسلة ✓</div>
+
+<div class="dockglow" aria-hidden="true"></div>
+<nav class="dock" id="dock" data-mode="main">
+  <div class="dblood" aria-hidden="true">
+    <i class="tide t1"></i>
+    <i class="crest"></i>
+    <i class="dveil"></i>
+  </div>
+  <span class="dsheen" aria-hidden="true"></span>
+  <div class="rows">
+  <div class="nav">
+    <div class="row main">
+    <button data-href="index.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3.6 11.3 12 4.4l8.4 6.9"/><path d="M6.3 9.9v9.5h11.4V9.9"/><path d="M10.2 19.4v-4.7h3.6v4.7"/></svg><span>الرئيسية</span></button>
+  </div>
+    <div class="row cats" id="cats"></div>
+  </div>
+
+    <div class="row apps">
+    <button class="app" data-net="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path class="s" d="M20.2 11.9a8.2 8.2 0 0 1-12.1 7.2L3.9 20.2l1.1-4.1A8.2 8.2 0 1 1 20.2 11.9Z"/><path class="f" d="M9.1 7.6c-.2 0-.5.07-.72.35-.24.28-.9.87-.9 2.1s.92 2.42 1.05 2.6c.13.18 1.79 2.83 4.4 3.86 2.17.85 2.61.68 3.08.63.47-.05 1.52-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.16-.5-.29-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.66.83-.81 1-.15.18-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.51-1.43-1.77-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.18.04-.33-.02-.46-.06-.13-.58-1.4-.79-1.9-.2-.5-.41-.43-.57-.44h-.45Z"/></svg></button>
+    <button class="app" data-net="fb" aria-label="Facebook"><svg viewBox="0 0 24 24"><path class="f" d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.84.23-1.41 1.44-1.41h1.55V5.2c-.27-.04-1.2-.12-2.29-.12-2.26 0-3.81 1.38-3.81 3.92v2.0H8.05v2.9h2.5V21h3.05Z"/></svg></button>
+    <button class="app" data-net="ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect class="s" x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle class="s" cx="12" cy="12" r="4.1"/><circle class="f" cx="17.1" cy="6.9" r="1.25"/></svg></button>
+  </div>
+  </div>
+  </div>
+
+  <div class="sep"></div>
+  <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
+  <a class="cart" href="cart.html" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
+</nav>
+
+<script>
+/* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
+   بيتقرأ من products.html و product.html و cart.html */
+const ICONS = {
+  gift:'<path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/>',
+  box:'<path d="M4.4 8.6h15.2V20H4.4z"/><path d="M3.2 4.8h16.6v3.8H3.2z"/><path d="M12 4.8V20"/>',
+  perfume:'<path d="M9.6 9.2h4.8V20H9.6z"/><path d="M10.8 9.2V6.2h2.4v3"/><path d="M10.6 4h2.8v2.2h-2.8z"/>',
+  tee:'<path d="M9.1 3.9 4.2 6.3 2.9 10.6l3.1 1.3v8.3h12v-8.3l3.1-1.3-1.3-4.3-4.9-2.4a3.1 3.1 0 0 1-5.8 0Z"/>',
+  pants:'<path d="M7.2 3.8h9.6l1.1 16.4h-4.3L12 11.2l-1.6 9H6.1L7.2 3.8Z"/><path d="M7.2 6.6h9.6"/>',
+  shoe:'<path d="M2.8 16.4V9.3h3.7l3.3 2.7 4.6.9c2.4.4 3.9 1.6 3.9 3.1v.4H2.8Z"/><path d="M2.8 17.6h16.2"/>',
+  slipper:'<path d="M3.4 16.6V11h3.2l2.9 2.5 4.2.8c2.2.4 3.4 1.4 3.4 2.6H3.4Z"/><path d="M6.2 11.2a2.6 2.6 0 0 1 4.6 1.4"/>',
+  watch:'<circle cx="12" cy="12" r="4.7"/><path d="M9.1 7.7 10.2 3.2h3.6l1.1 4.5M9.1 16.3l1.1 4.5h3.6l1.1-4.5"/>',
+  ring:'<circle cx="12" cy="14.4" r="4.7"/><path d="M9.3 9.8 12 4.2l2.7 5.6"/>'
+};
+
+const CATS = [
+  { label:'هدايا',     icon:'gift',  subs:[{label:'بوكسات', icon:'box'},     {label:'عطور',  icon:'perfume'}] },
+  { label:'ملابس',     icon:'tee',   subs:[{label:'تيشيرت', icon:'tee'},     {label:'بنطلون', icon:'pants'}] },
+  { label:'أحذية',     icon:'shoe',  subs:[{label:'كوتشي',  icon:'shoe'},    {label:'شبشب',  icon:'slipper'}] },
+  { label:'إكسسوارات', icon:'watch', subs:[{label:'ساعات',  icon:'watch'},   {label:'خواتم', icon:'ring'}] }
+];
+
+
+/* ====== منتجات مؤقتة (من أمازون) — تتبدل بالحقيقية ====== */
+const PRODUCTS = [
+  {cat:'هدايا', sub:'بوكسات', name:'سيروم وبلسم جوز الهند', price:515, img:'images/products/p01.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'طقم العناية فانيليا دريم', price:1300, img:'images/products/p02.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'بوكس هدايا كوكيز كراش', price:1600, img:'images/products/p03.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'باندل العناية الذاتية', price:999, img:'images/products/p04.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'طقم العناية فراولة', price:1400, img:'images/products/p05.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'بوكس هدايا سيكرت سانتا', price:1030, img:'images/products/p06.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت إستانبول موديل', price:311, img:'images/products/p07.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت إستانبول كاجوال', price:326, img:'images/products/p08.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت إستانبول قطن', price:289, img:'images/products/p09.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت موباكو', price:280, img:'images/products/p10.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت سوتكس', price:198, img:'images/products/p11.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:"تيشيرت Levi's", price:476, img:'images/products/p12.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز كاجوال جلد', price:323, img:'images/products/p13.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز VL Court نسائي', price:339, img:'images/products/p14.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز RUN50S', price:359, img:'images/products/p15.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز رياضي بنعل سميك', price:323, img:'images/products/p16.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز تشانكي نسائي', price:690, img:'images/products/p17.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز بيسك نسائي', price:2845, img:'images/products/p18.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة ميني فوكس معدنية', price:1316, img:'images/products/p19.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة أورا مينيمال', price:114, img:'images/products/p20.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة كوارتز كلاسيك', price:499, img:'images/products/p21.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة كوارتز بالتاريخ', price:578, img:'images/products/p22.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة سكيمي ديجيتال', price:451, img:'images/products/p23.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة كاسيو جلد', price:1353, img:'images/products/p24.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'هدايا', sub:'عطور', name:'عطر رجالي كلاسيك', price:664, img:'images/products/p25.webp', desc:'عطر بريحة بتثبت معاك اليوم كله. رشّة واحدة على الرقبة أو الهدوم تكفي.'},
+  {cat:'هدايا', sub:'عطور', name:'عطر مسك فاخر', price:1700, img:'images/products/p26.webp', desc:'عطر بريحة بتثبت معاك اليوم كله. رشّة واحدة على الرقبة أو الهدوم تكفي.'},
+  {cat:'هدايا', sub:'عطور', name:'عطر أوود شرقي', price:384, img:'images/products/p27.webp', desc:'عطر بريحة بتثبت معاك اليوم كله. رشّة واحدة على الرقبة أو الهدوم تكفي.'},
+  {cat:'ملابس', sub:'بنطلون', name:'بنطلون قماش كلاسيك', price:699, img:'images/products/p28.webp', desc:'بنطلون بقَصة نضيفة وقماش مريح، ينفع للشغل والخروج.'},
+  {cat:'ملابس', sub:'بنطلون', name:'بنطلون جينز رجالي', price:550, img:'images/products/p29.webp', desc:'بنطلون بقَصة نضيفة وقماش مريح، ينفع للشغل والخروج.'},
+  {cat:'ملابس', sub:'بنطلون', name:'بنطلون كارجو', price:374, img:'images/products/p30.webp', desc:'بنطلون بقَصة نضيفة وقماش مريح، ينفع للشغل والخروج.'},
+  {cat:'أحذية', sub:'شبشب', name:'شبشب جلد مريح', price:507, img:'images/products/p31.webp', desc:'شبشب مريح للبيت والشاطئ، خفيف على الرجل وبيتنضّف بسهولة.'},
+  {cat:'أحذية', sub:'شبشب', name:'شبشب بيتي ناعم', price:135, img:'images/products/p32.webp', desc:'شبشب مريح للبيت والشاطئ، خفيف على الرجل وبيتنضّف بسهولة.'},
+  {cat:'أحذية', sub:'شبشب', name:'شبشب شاطئ', price:88, img:'images/products/p33.webp', desc:'شبشب مريح للبيت والشاطئ، خفيف على الرجل وبيتنضّف بسهولة.'},
+  {cat:'إكسسوارات', sub:'خواتم', name:'خاتم ستانلس ستيل', price:99, img:'images/products/p34.webp', desc:'خاتم ستانلس ستيل ما بيغمقش ولا بيسيب أثر، مقاس مريح وشكل هادي.'},
+  {cat:'إكسسوارات', sub:'خواتم', name:'خاتم فضة رجالي', price:149, img:'images/products/p35.webp', desc:'خاتم ستانلس ستيل ما بيغمقش ولا بيسيب أثر، مقاس مريح وشكل هادي.'},
+  {cat:'إكسسوارات', sub:'خواتم', name:'خاتم زفاف بسيط', price:133, img:'images/products/p36.webp', desc:'خاتم ستانلس ستيل ما بيغمقش ولا بيسيب أثر، مقاس مريح وشكل هادي.'}
+];
+
+
+</script>
+<script>
+const dockNav = document.getElementById('dock');
+const infoBtn = document.getElementById('infoBtn');
+infoBtn.onclick = ()=>{
+  const apps = dockNav.dataset.mode !== 'apps';
+  dockNav.dataset.mode = apps ? 'apps' : 'main';
+  infoBtn.classList.toggle('on', apps);
+  infoBtn.setAttribute('aria-expanded', apps ? 'true' : 'false');
+};
+document.body.classList.add('ready');
+
+/* المنتج من اللينك: product.html?id=p07 */
+const id = new URLSearchParams(location.search).get('id') || 'p01';
+const p = PRODUCTS.find(x=>x.img.includes(id)) || PRODUCTS[0];
+const shot = document.getElementById('shot');
+const pimg = document.getElementById('pimg');
+pimg.src = p.img; pimg.alt = p.name;
+document.getElementById('pchip').textContent = p.cat + ' · ' + (p.sub||'');
+document.getElementById('pname').textContent = p.name;
+document.getElementById('pprice').textContent = 'EGP ' + p.price;
+document.getElementById('pdesc').textContent = p.desc || '';
+
+/* تلات لقطات من نفس الصورة: كاملة + زوم + تفصيلة */
+const views = [
+  {cls:'', label:'كاملة'},
+  {cls:'zoom', label:'زوم'},
+  {cls:'', label:'تفصيلة', style:'object-fit:cover;object-position:50% 35%'}
+];
+document.getElementById('thumbs').innerHTML = views.map((v,i)=>
+  '<button class="'+(i===0?'on':'')+'" data-i="'+i+'" aria-label="'+v.label+'">'+
+  '<img src="'+p.img+'" alt="" style="'+(v.style||'')+'"></button>').join('');
+document.getElementById('thumbs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#thumbs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const v = views[+b.dataset.i];
+  shot.classList.toggle('zoom', v.cls==='zoom');
+  pimg.style.objectFit = v.style ? 'cover' : 'contain';
+  pimg.style.objectPosition = v.style ? '50% 35%' : '50% 50%';
+});
+
+/* السلة محفوظة في المتصفح */
+const cartKey = 'hadiya-cart';
+const readCart = ()=>{ try { return JSON.parse(localStorage.getItem(cartKey)||'[]'); } catch(e){ return []; } };
+function addToCart(){
+  const c = readCart();
+  const found = c.find(x=>x.img===p.img);
+  if (found) found.qty++; else c.push({img:p.img, name:p.name, price:p.price, qty:1});
+  localStorage.setItem(cartKey, JSON.stringify(c));
+}
+const toast = document.getElementById('toast');
+const flash = (msg)=>{ toast.textContent = msg; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'), 1800); };
+document.getElementById('add').onclick = ()=>{ addToCart(); flash('اتضافت للسلة ✓'); };
+document.getElementById('buy').onclick = ()=>{ addToCart(); location.href = 'cart.html'; };
+</script>
+</body>
+</html>

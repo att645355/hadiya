@@ -49,6 +49,9 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 16px rgba(255,45,132,.45))}
 .card .art::before{content:''; position:absolute; inset:0;
   background:radial-gradient(58% 44% at 50% 46%, rgba(255,45,132,.16), transparent 70%)}
+.card .pic{position:absolute; left:10px; right:10px; top:10px; bottom:66px; border-radius:16px; overflow:hidden;
+  background:#fff; display:block; box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.card .pic img{width:100%; height:100%; object-fit:contain; display:block; background:#fff}
 .card .gloss{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.55;
   background:linear-gradient(124deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 52%)}
 .card .tide{position:absolute; left:-20%; right:-20%; bottom:0; height:26%; pointer-events:none;
@@ -57,19 +60,59 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 44 Q 50 10 100 44 T 200 44 T 300 44 T 400 44 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
   -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x;
   -webkit-mask-size:180px 100%; mask-size:180px 100%; opacity:.5}
-.card .meta{position:absolute; right:0; left:0; bottom:0; padding:16px 18px 18px; display:flex;
-  align-items:center; justify-content:space-between; gap:10px}
-.card .nm{height:11px; width:58%; border-radius:99px;
-  background:linear-gradient(90deg,rgba(226,240,255,.34),rgba(226,240,255,.16)); position:relative; overflow:hidden}
-.card .pr{height:11px; width:22%; border-radius:99px; background:rgba(255,140,196,.34); position:relative; overflow:hidden}
-.card .nm::after,.card .pr::after{content:''; position:absolute; inset:0;
-  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-  transform:translateX(-120%); animation:shine 3.6s ease-in-out infinite}
-.card .pr::after{animation-delay:.35s}
-@keyframes shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
-.card .soon{position:absolute; top:14px; left:14px; font-size:10.5px; font-weight:600; letter-spacing:.3px;
-  color:#ffd9e9; padding:5px 11px; border-radius:999px; background:rgba(255,45,132,.16);
-  box-shadow:inset 0 0 0 1px rgba(255,120,180,.22)}
+.card .meta{position:absolute; right:0; left:0; bottom:0; padding:12px 15px 14px; display:flex;
+  align-items:center; justify-content:space-between; gap:9px}
+.card .nm{font-size:12.5px; font-weight:700; color:#eef6ff; line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.card .pr{font-size:12px; font-weight:800; color:#ffd2e6; direction:ltr; white-space:nowrap; flex:0 0 auto;
+  text-shadow:0 1px 3px rgba(0,0,0,.75)}
+
+/* ---------- search ---------- */
+.search{position:fixed; z-index:26; top:20px; left:20px; display:flex; align-items:center;
+  height:50px; width:50px; padding:0 13px; border-radius:999px; overflow:hidden; cursor:pointer;
+  background:linear-gradient(180deg,rgba(9,15,34,.92),rgba(3,6,20,.95) 62%,rgba(24,3,16,.95));
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.30), inset 0 0 0 1px rgba(150,205,255,.13),
+             inset 0 -14px 26px rgba(0,0,0,.42), 0 20px 50px rgba(0,0,0,.58), 0 0 30px rgba(255,45,132,.26);
+  transition:width .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, background .5s}
+.search:hover{box-shadow:inset 0 1px 0 rgba(212,240,255,.36), inset 0 0 0 1px rgba(150,205,255,.18),
+  inset 0 -14px 26px rgba(0,0,0,.42), 0 22px 54px rgba(0,0,0,.6), 0 0 42px rgba(255,45,132,.42)}
+.search.open{width:min(340px,calc(100vw - 40px)); cursor:text;
+  box-shadow:inset 0 1px 0 rgba(212,240,255,.34), inset 0 0 0 1px rgba(180,220,255,.22),
+             inset 0 -14px 26px rgba(0,0,0,.42), 0 24px 60px rgba(0,0,0,.62), 0 0 56px rgba(255,45,132,.48)}
+.search .sic-btn{flex:0 0 auto; width:24px; height:24px; padding:0; border:0; background:none; cursor:pointer;
+  color:#fff; display:grid; place-items:center; filter:drop-shadow(0 1px 3px rgba(8,0,16,.7))}
+.search .sic-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75;
+  stroke-linecap:round; stroke-linejoin:round}
+.search.open .sic-btn svg{stroke:#ffd0e4}
+.search input{flex:1 1 auto; min-width:0; border:0; background:none; outline:none; color:#fff;
+  font-family:inherit; font-size:14.5px; font-weight:600; padding:0 4px 0 10px;
+  opacity:0; pointer-events:none; transition:opacity .3s .08s}
+.search.open input{opacity:1; pointer-events:auto}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:rgba(255,205,228,.62); font-weight:500}
+.search .sclose{flex:0 0 auto; width:26px; height:26px; padding:0; border:0; background:none; cursor:pointer;
+  color:rgba(220,238,255,.72); font-size:15px; line-height:1; display:grid; place-items:center;
+  opacity:0; pointer-events:none; transition:opacity .3s, color .3s}
+.search.open .sclose{opacity:1; pointer-events:auto}
+.search .sclose:hover{color:#fff}
+/* the blood line running along the bottom of the capsule */
+.search .stide{position:absolute; left:0; right:0; bottom:-1px; height:18px; pointer-events:none; opacity:.95;
+  background:linear-gradient(180deg,rgba(255,196,224,.98) 0%,rgba(255,45,132,.92) 26%,rgba(176,0,82,.88) 72%,rgba(110,0,52,.85) 100%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q 50 8 100 40 T 200 40 T 300 40 T 400 40 V200 H0 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x; mask-repeat:repeat-x; -webkit-mask-size:700px 100%; mask-size:700px 100%;
+  animation:flow 16.3s linear infinite}
+/* a slow breath of light so the closed capsule glows without asking for attention */
+.search::after{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(70% 120% at 50% 118%, rgba(255,45,132,.55), transparent 68%);
+  animation:breathe 5.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.95}}
+.search::before{content:''; position:absolute; z-index:3; top:-40%; bottom:-40%; width:38%; left:-60%; pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));
+  transform:skewX(-14deg); animation:sweep 6.4s ease-in-out infinite}
+@keyframes sweep{0%,72%{left:-60%}100%{left:118%}}
+.search.open::after{opacity:.55; animation:none}
+.empty{grid-column:1/-1; text-align:center; color:#a9c6de; font-size:14.5px; font-weight:600; padding:56px 0 40px}
 
 /* ---------- dock ---------- */
 .dockglow{position:fixed; z-index:19; left:50%; bottom:-6px; width:min(620px,92vw); height:120px;
@@ -111,13 +154,13 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   padding:6px 15px; border-radius:16px; transition:color .35s, transform .35s}
 .dock button .ic{width:23px; height:23px; display:block; fill:none; stroke:currentColor; stroke-width:1.55;
   stroke-linecap:round; stroke-linejoin:round; opacity:.94; filter:drop-shadow(0 1px 2px rgba(8,0,16,.72)); transition:opacity .35s, filter .35s}
-.dock button:hover{color:#fff; transform:translateY(-1px)}
+.dock button:hover{color:#eaf6ff; transform:translateY(-1px)}
 .dock button.on{color:#fff; text-shadow:0 0 14px rgba(255,120,190,.85), 0 0 34px rgba(255,45,132,.55)}
 .dock button.on .ic{opacity:1; filter:drop-shadow(0 1px 2px rgba(8,0,16,.7)) drop-shadow(0 0 7px rgba(255,130,196,.95))}
 .dock button.on::after{content:''; position:absolute; z-index:-1; inset:-10px -12px; border-radius:24px;
   pointer-events:none;
   background:radial-gradient(ellipse at 50% 58%, rgba(255,70,158,.34), rgba(255,70,158,0) 70%); filter:blur(6px)}
-.dock .rows{display:grid; place-items:center}
+.dock .rows{display:grid; place-items:center start}
 .dock .rows>*{grid-area:1/1}
 .dock .nav{display:flex; align-items:stretch; gap:1px}
 .dock .row{display:flex; align-items:stretch; gap:1px}
@@ -135,14 +178,25 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .dock .sep{width:1px; align-self:center; height:26px; margin:0 9px;
   background:linear-gradient(180deg,transparent,rgba(200,235,255,.30),transparent)}
 .dock .info{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%; color:#c8dcf0}
+.dock .cart{flex:0 0 auto; width:34px; height:34px; padding:0; align-self:center; border-radius:50%;
+  display:grid; place-items:center; color:#c8dcf0; text-decoration:none; position:relative; z-index:4;
+  transition:color .35s, transform .35s}
+.dock .cart:hover{color:#fff; transform:translateY(-1px)}
+.dock .cart svg{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 1px 2px rgba(8,0,16,.6))}
+/* الشريط بعرض ثابت عشان الرئيسية وⓘ والسلة ما يتحركوش لما الأزرار تتغيّر */
+.dock{min-width:472px; justify-content:space-between}
+.dock .rows{flex:1 1 auto}
+
 
 @media (max-width:900px){
-  .dock .app{width:50px; height:50px}
-  .dock .app svg{width:28px; height:28px}
-  .dock .row.apps{gap:14px}
+  .dock .app{width:44px; height:44px}
+  .dock .app svg{width:26px; height:26px}
+  .dock .row.apps{gap:10px}
   .page{padding:26px 16px 120px}
   .grid{grid-template-columns:repeat(2,1fr); gap:13px}
   .dock{bottom:14px; padding:7px 9px}
+  .dock{min-width:340px}
   .dock button{font-size:11px; padding:5px 11px; gap:3px}
   .dock button .ic{width:19px; height:19px}
   .dock .sep{margin:0 5px}
@@ -153,7 +207,11 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock .row.apps{gap:10px}
 
   .ph h1{font-size:30px}
+  .search{top:14px; left:14px; height:46px; width:46px; padding:0 11px}
+  .search.open{width:calc(100vw - 28px)}
+  .search input{font-size:13.5px}
   .dock{padding:6px 6px; bottom:12px}
+  .dock{min-width:340px}
   .dock button{padding:4px 8px; font-size:10.5px}
   .dock button .ic{width:18px; height:18px}
   .dock .sep{margin:0 3px}
@@ -175,6 +233,14 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 
 </main>
 
+<div class="search" id="search" role="search">
+  <button class="sic-btn" id="sopen" aria-label="بحث في المتجر" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.3"/><path d="M15.3 15.3 20.2 20.2"/></svg>
+  </button>
+  <input id="sinput" type="search" placeholder="دوّر على هدية…" autocomplete="off" aria-label="بحث في المتجر">
+  <button class="sclose" id="sclose" aria-label="قفل البحث">✕</button>
+  <i class="stide" aria-hidden="true"></i>
+</div>
 <div class="dockglow" aria-hidden="true"></div>
 <nav class="dock" id="dock" data-mode="main">
   <div class="dblood" aria-hidden="true">
@@ -201,38 +267,172 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 
   <div class="sep"></div>
   <button class="info" id="infoBtn" aria-label="التطبيقات" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.4M12 7.7v.1"/></svg></button>
+  <a class="cart" href="cart.html" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5.6 8.2h12.8l-1.1 11.6H6.7L5.6 8.2Z"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"/></svg></a>
 </nav>
 
 <script>
+/* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
+   بيتقرأ من products.html و product.html و cart.html */
+const ICONS = {
+  gift:'<path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/>',
+  box:'<path d="M4.4 8.6h15.2V20H4.4z"/><path d="M3.2 4.8h16.6v3.8H3.2z"/><path d="M12 4.8V20"/>',
+  perfume:'<path d="M9.6 9.2h4.8V20H9.6z"/><path d="M10.8 9.2V6.2h2.4v3"/><path d="M10.6 4h2.8v2.2h-2.8z"/>',
+  tee:'<path d="M9.1 3.9 4.2 6.3 2.9 10.6l3.1 1.3v8.3h12v-8.3l3.1-1.3-1.3-4.3-4.9-2.4a3.1 3.1 0 0 1-5.8 0Z"/>',
+  pants:'<path d="M7.2 3.8h9.6l1.1 16.4h-4.3L12 11.2l-1.6 9H6.1L7.2 3.8Z"/><path d="M7.2 6.6h9.6"/>',
+  shoe:'<path d="M2.8 16.4V9.3h3.7l3.3 2.7 4.6.9c2.4.4 3.9 1.6 3.9 3.1v.4H2.8Z"/><path d="M2.8 17.6h16.2"/>',
+  slipper:'<path d="M3.4 16.6V11h3.2l2.9 2.5 4.2.8c2.2.4 3.4 1.4 3.4 2.6H3.4Z"/><path d="M6.2 11.2a2.6 2.6 0 0 1 4.6 1.4"/>',
+  watch:'<circle cx="12" cy="12" r="4.7"/><path d="M9.1 7.7 10.2 3.2h3.6l1.1 4.5M9.1 16.3l1.1 4.5h3.6l1.1-4.5"/>',
+  ring:'<circle cx="12" cy="14.4" r="4.7"/><path d="M9.3 9.8 12 4.2l2.7 5.6"/>'
+};
+
+const CATS = [
+  { label:'هدايا',     icon:'gift',  subs:[{label:'بوكسات', icon:'box'},     {label:'عطور',  icon:'perfume'}] },
+  { label:'ملابس',     icon:'tee',   subs:[{label:'تيشيرت', icon:'tee'},     {label:'بنطلون', icon:'pants'}] },
+  { label:'أحذية',     icon:'shoe',  subs:[{label:'كوتشي',  icon:'shoe'},    {label:'شبشب',  icon:'slipper'}] },
+  { label:'إكسسوارات', icon:'watch', subs:[{label:'ساعات',  icon:'watch'},   {label:'خواتم', icon:'ring'}] }
+];
+
+
+/* ====== منتجات مؤقتة (من أمازون) — تتبدل بالحقيقية ====== */
+const PRODUCTS = [
+  {cat:'هدايا', sub:'بوكسات', name:'سيروم وبلسم جوز الهند', price:515, img:'images/products/p01.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'طقم العناية فانيليا دريم', price:1300, img:'images/products/p02.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'بوكس هدايا كوكيز كراش', price:1600, img:'images/products/p03.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'باندل العناية الذاتية', price:999, img:'images/products/p04.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'طقم العناية فراولة', price:1400, img:'images/products/p05.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'هدايا', sub:'بوكسات', name:'بوكس هدايا سيكرت سانتا', price:1030, img:'images/products/p06.webp', desc:'بوكس هدايا متكامل بيتفتح على مفاجأة. جاهز للتغليف، وينفع لعيد ميلاد أو عيد أو مناسبة.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت إستانبول موديل', price:311, img:'images/products/p07.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت إستانبول كاجوال', price:326, img:'images/products/p08.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت إستانبول قطن', price:289, img:'images/products/p09.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت موباكو', price:280, img:'images/products/p10.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:'تيشيرت سوتكس', price:198, img:'images/products/p11.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'ملابس', sub:'تيشيرت', name:"تيشيرت Levi's", price:476, img:'images/products/p12.webp', desc:'تيشيرت قطن ناعم على الجسم، مريح وبيتنسّق مع أي حاجة. مقاسات من S لـ XXL.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز كاجوال جلد', price:323, img:'images/products/p13.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز VL Court نسائي', price:339, img:'images/products/p14.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز RUN50S', price:359, img:'images/products/p15.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز رياضي بنعل سميك', price:323, img:'images/products/p16.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز تشانكي نسائي', price:690, img:'images/products/p17.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'أحذية', sub:'كوتشي', name:'سنيكرز بيسك نسائي', price:2845, img:'images/products/p18.webp', desc:'سنيكرز مريح للمشي الطويل، نعل خفيف وثبات كويس على الأرض.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة ميني فوكس معدنية', price:1316, img:'images/products/p19.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة أورا مينيمال', price:114, img:'images/products/p20.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة كوارتز كلاسيك', price:499, img:'images/products/p21.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة كوارتز بالتاريخ', price:578, img:'images/products/p22.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة سكيمي ديجيتال', price:451, img:'images/products/p23.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'إكسسوارات', sub:'ساعات', name:'ساعة كاسيو جلد', price:1353, img:'images/products/p24.webp', desc:'ساعة بتصميم نضيف وحركة كوارتز دقيقة، تنفع كل يوم ومع أي لبس.'},
+  {cat:'هدايا', sub:'عطور', name:'عطر رجالي كلاسيك', price:664, img:'images/products/p25.webp', desc:'عطر بريحة بتثبت معاك اليوم كله. رشّة واحدة على الرقبة أو الهدوم تكفي.'},
+  {cat:'هدايا', sub:'عطور', name:'عطر مسك فاخر', price:1700, img:'images/products/p26.webp', desc:'عطر بريحة بتثبت معاك اليوم كله. رشّة واحدة على الرقبة أو الهدوم تكفي.'},
+  {cat:'هدايا', sub:'عطور', name:'عطر أوود شرقي', price:384, img:'images/products/p27.webp', desc:'عطر بريحة بتثبت معاك اليوم كله. رشّة واحدة على الرقبة أو الهدوم تكفي.'},
+  {cat:'ملابس', sub:'بنطلون', name:'بنطلون قماش كلاسيك', price:699, img:'images/products/p28.webp', desc:'بنطلون بقَصة نضيفة وقماش مريح، ينفع للشغل والخروج.'},
+  {cat:'ملابس', sub:'بنطلون', name:'بنطلون جينز رجالي', price:550, img:'images/products/p29.webp', desc:'بنطلون بقَصة نضيفة وقماش مريح، ينفع للشغل والخروج.'},
+  {cat:'ملابس', sub:'بنطلون', name:'بنطلون كارجو', price:374, img:'images/products/p30.webp', desc:'بنطلون بقَصة نضيفة وقماش مريح، ينفع للشغل والخروج.'},
+  {cat:'أحذية', sub:'شبشب', name:'شبشب جلد مريح', price:507, img:'images/products/p31.webp', desc:'شبشب مريح للبيت والشاطئ، خفيف على الرجل وبيتنضّف بسهولة.'},
+  {cat:'أحذية', sub:'شبشب', name:'شبشب بيتي ناعم', price:135, img:'images/products/p32.webp', desc:'شبشب مريح للبيت والشاطئ، خفيف على الرجل وبيتنضّف بسهولة.'},
+  {cat:'أحذية', sub:'شبشب', name:'شبشب شاطئ', price:88, img:'images/products/p33.webp', desc:'شبشب مريح للبيت والشاطئ، خفيف على الرجل وبيتنضّف بسهولة.'},
+  {cat:'إكسسوارات', sub:'خواتم', name:'خاتم ستانلس ستيل', price:99, img:'images/products/p34.webp', desc:'خاتم ستانلس ستيل ما بيغمقش ولا بيسيب أثر، مقاس مريح وشكل هادي.'},
+  {cat:'إكسسوارات', sub:'خواتم', name:'خاتم فضة رجالي', price:149, img:'images/products/p35.webp', desc:'خاتم ستانلس ستيل ما بيغمقش ولا بيسيب أثر، مقاس مريح وشكل هادي.'},
+  {cat:'إكسسوارات', sub:'خواتم', name:'خاتم زفاف بسيط', price:133, img:'images/products/p36.webp', desc:'خاتم ستانلس ستيل ما بيغمقش ولا بيسيب أثر، مقاس مريح وشكل هادي.'}
+];
+
+
+</script>
+<script>
 /* product cards — placeholders until the real products arrive */
 const giftIcon = '<svg viewBox="0 0 24 24"><path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/></svg>';
+/* ====== أيقونات الأقسام ====== */
+const svg = k => '<svg class="ic" viewBox="0 0 24 24">'+ICONS[k]+'</svg>';
+
+/* ====== الأقسام وأقسامها الفرعية — عدّل القائمة دي بس والباقي بيتظبط لوحده ====== */
 const grid = document.getElementById('grid');
-grid.innerHTML = Array.from({length:9}).map(()=>(
-  '<a class="card" href="#"><span class="art">'+giftIcon+'</span><span class="tide"></span>'+
-  '<span class="gloss"></span><span class="soon">قريبًا</span>'+
-  '<span class="meta"><span class="nm"></span><span class="pr"></span></span></a>'
-)).join('');
+const catsRow = document.getElementById('cats');
+let curCat = CATS[0].label, curSub = CATS[0].subs[0].label, level = 1;
 
-/* ====== أقسام المتجر — عدّل القائمة دي بس، والباقي بيتظبط لوحده ====== */
-const CATS = [
-  { label:'هدايا',      icon:'<path d="M4 11.4h16V20H4z"/><path d="M2.6 7.6h18.8v3.8H2.6z"/><path d="M12 7.6V20"/><path d="M12 7.6C9.7 7.6 8 6.3 8.7 5c.8-1.5 3-.5 3.3 2.6Zm0 0c2.3 0 4-1.3 3.3-2.6-.8-1.5-3-.5-3.3 2.6Z"/>' },
-  { label:'ملابس',      icon:'<path d="M9.1 3.9 4.2 6.3 2.9 10.6l3.1 1.3v8.3h12v-8.3l3.1-1.3-1.3-4.3-4.9-2.4a3.1 3.1 0 0 1-5.8 0Z"/>' },
-  { label:'أحذية',      icon:'<path d="M2.8 16.4V9.3h3.7l3.3 2.7 4.6.9c2.4.4 3.9 1.6 3.9 3.1v.4H2.8Z"/><path d="M2.8 17.6h16.2"/>' },
-  { label:'إكسسوارات',  icon:'<circle cx="12" cy="12" r="4.7"/><path d="M9.1 7.7 10.2 3.2h3.6l1.1 4.5M9.1 16.3l1.1 4.5h3.6l1.1-4.5"/>' }
-];
-document.getElementById('cats').innerHTML = CATS.map((c,i)=>
-  '<button'+(i===0?' class="on"':'')+' data-cat="'+c.label+'">'+
-  '<svg class="ic" viewBox="0 0 24 24">'+c.icon+'</svg><span>'+c.label+'</span></button>'
-).join('');
+/* بيرسم الشبكة: قسم + قسم فرعي، أو نتايج بحث */
+function drawProducts(cat, sub, q){
+  const term = (q||'').trim().toLowerCase();
+  const list = PRODUCTS.filter(p=>{
+    if (term) return p.name.toLowerCase().includes(term) || p.cat.toLowerCase().includes(term) || (p.sub||'').toLowerCase().includes(term);
+    if (cat && p.cat!==cat) return false;
+    if (sub && p.sub!==sub) return false;
+    return true;
+  });
+  if (!list.length){
+    grid.innerHTML = '<p class="empty">مفيش حاجة بالاسم ده… جرّب كلمة تانية</p>';
+    return;
+  }
+  grid.innerHTML = list.map(p=>
+    '<a class="card" data-cat="'+p.cat+'" href="product.html?id='+p.img.split('/').pop().replace('.webp','')+'">'+
+    '<span class="pic"><img src="'+p.img+'" alt="'+p.name+'" width="400" height="400" loading="lazy" decoding="async"></span>'+
+    '<span class="tide"></span><span class="gloss"></span>'+
+    '<span class="meta"><span class="nm">'+p.name+'</span><span class="pr">EGP '+p.price+'</span></span></a>'
+  ).join('');
+}
 
-/* dock: selection keeps no frame — only light */
+/* المستوى الأول: الأقسام. المستوى التاني: أقسام القسم المختار + سهم رجوع.
+   الرئيسية وⓘ برّه الصف ده خالص، مش بيتحركوا. */
+function drawCats(){
+  if (level === 1){
+    catsRow.innerHTML = CATS.map(c=>
+      '<button'+(c.label===curCat?' class="on"':'')+' data-cat="'+c.label+'">'+svg(c.icon)+'<span>'+c.label+'</span></button>'
+    ).join('');
+  } else {
+    const c = CATS.find(x=>x.label===curCat);
+    catsRow.innerHTML = c.subs.map(sb=>
+      '<button'+(sb.label===curSub?' class="on"':'')+' data-cat="'+c.label+'" data-sub="'+sb.label+'">'+svg(sb.icon)+'<span>'+sb.label+'</span></button>'
+    ).join('') + '<button class="sback" data-back="1" aria-label="رجوع للأقسام">'+
+      '<svg class="ic" viewBox="0 0 24 24"><path d="M14.6 5.4 8 12l6.6 6.6"/></svg><span>رجوع</span></button>';
+  }
+}
+
+catsRow.addEventListener('click', e=>{
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.back){ level = 1; drawCats(); drawProducts(curCat, null); return; }
+  if (b.dataset.sub){
+    curCat = b.dataset.cat; curSub = b.dataset.sub;
+    drawCats(); drawProducts(curCat, curSub);
+    return;
+  }
+  if (b.dataset.cat){
+    curCat = b.dataset.cat; level = 2;
+    curSub = (CATS.find(x=>x.label===curCat).subs[0]||{}).label || null;
+    drawCats(); drawProducts(curCat, curSub);
+  }
+});
+
+/* ====== البحث: بيفلتر المتجر كله وهو بيكتب ====== */
+const searchBox = document.getElementById('search');
+const sopen = document.getElementById('sopen');
+const sinput = document.getElementById('sinput');
+const sclose = document.getElementById('sclose');
+const runSearch = ()=>{
+  const term = sinput.value.trim();
+  if (term){
+    catsRow.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    drawProducts(null, null, term);
+  } else {
+    drawCats();
+    drawProducts(curCat, curSub);
+  }
+};
+sopen.onclick = ()=>{ searchBox.classList.add('open'); sopen.setAttribute('aria-expanded','true'); sinput.focus(); };
+sclose.onclick = (e)=>{ e.stopPropagation(); searchBox.classList.remove('open'); sopen.setAttribute('aria-expanded','false');
+  sinput.value=''; runSearch(); };
+searchBox.addEventListener('click', ()=>{ if(!searchBox.classList.contains('open')) sopen.click(); });
+sinput.addEventListener('input', runSearch);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && searchBox.classList.contains('open')) sclose.click(); });
+
+/* الشريط: الاختيار من غير إطار، ضوء بس. أزرار الأقسام بيتولّى أمرها الهاندلر فوق */
 document.querySelectorAll('.dock button:not(.info):not(.app)').forEach(b=>{
+  if (b.closest('.row.cats')) return;
   b.addEventListener('click', ()=>{
     document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
     if (b.dataset.href) location.href = b.dataset.href;
   });
 });
+
+drawCats();
+drawProducts(curCat, curSub);
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
 infoBtn.onclick = ()=>{
