@@ -33,7 +33,7 @@ body{
     radial-gradient(90% 70% at 88% 92%, rgba(20,150,230,.34), transparent 66%),
     linear-gradient(168deg,#050c22 0%,#07183f 34%,#0a2a63 62%,#061027 100%);
 }
-.sky .tex{position:absolute; inset:0; background:url(images/bg.png) center/cover no-repeat;
+.sky .tex{position:absolute; inset:0; background:url(images/bg.webp) center/cover no-repeat;
   opacity:.34; mix-blend-mode:screen; filter:saturate(1.35) blur(.4px);
   animation:drift 58s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.18) translate3d(-2%,-2%,0)}}
@@ -108,7 +108,7 @@ body{
 #drip{position:absolute; inset:0; z-index:6; pointer-events:none}
 
 /* ================= grain + vignette ================= */
-.grain{position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+.grain{position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.04;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .vig{position:absolute; inset:0; z-index:9; pointer-events:none;
   background:radial-gradient(ellipse 92% 82% at 40% 46%, transparent 42%, rgba(2,4,14,.5) 84%, rgba(2,4,14,.8) 100%)}
@@ -123,7 +123,7 @@ body.ready .namewrap img{opacity:1; transform:translateY(0) scale(1)}
 /* ================= dock ================= */
 .dock{position:fixed; z-index:20; left:50%; bottom:28px; transform:translate(-50%,18px);
   display:flex; align-items:center; gap:2px; padding:6px;
-  background:rgba(10,20,42,.58); backdrop-filter:blur(26px) saturate(1.5); -webkit-backdrop-filter:blur(26px) saturate(1.5);
+  background:rgba(10,20,42,.70);
   border-radius:999px; box-shadow:0 22px 64px rgba(0,0,0,.6), 0 1px 0 rgba(185,228,255,.16) inset;
   opacity:0; transition:opacity 1s ease .6s, transform 1s cubic-bezier(.2,.8,.2,1) .6s}
 body.ready .dock{opacity:1; transform:translate(-50%,0)}
@@ -143,10 +143,9 @@ body.ready .dock{opacity:1; transform:translate(-50%,0)}
   opacity:0; transform:translateY(10px); transition:opacity .9s ease .75s, transform .9s cubic-bezier(.2,.8,.2,1) .75s}
 body.ready .foot{opacity:1; transform:translateY(0)}
 .gi{position:relative; display:block; width:64px; height:64px; border-radius:21px; overflow:hidden; cursor:pointer;
-  background:linear-gradient(152deg,rgba(14,20,44,.34),rgba(5,8,20,.46) 52%,rgba(20,12,34,.36));
+  background:linear-gradient(152deg,rgba(14,20,44,.52),rgba(5,8,20,.66) 52%,rgba(20,12,34,.54));
   border:1px solid rgba(208,238,255,.15);
   box-shadow:0 9px 22px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -9px 15px rgba(40,0,18,.26);
-  -webkit-backdrop-filter:blur(7px) saturate(1.22); backdrop-filter:blur(7px) saturate(1.22);
   transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
 .gi:hover{transform:translateY(-2px); border-color:rgba(226,244,255,.24);
   box-shadow:0 13px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -9px 15px rgba(60,0,26,.2)}
@@ -171,8 +170,8 @@ body.ready .foot{opacity:1; transform:translateY(0)}
 /* ================= panel ================= */
 .panel{position:fixed; z-index:30; inset:0; display:grid; place-items:center; padding:24px;
   background:rgba(3,6,18,.66); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  opacity:0; pointer-events:none; transition:opacity .45s}
-.panel.on{opacity:1; pointer-events:auto}
+  opacity:0; pointer-events:none; visibility:hidden; transition:opacity .45s, visibility .45s}
+.panel.on{opacity:1; pointer-events:auto; visibility:visible}
 .panel .card{max-width:390px; width:100%; border-radius:28px; padding:32px 30px;
   background:linear-gradient(165deg,rgba(20,34,64,.96),rgba(9,16,34,.97));
   box-shadow:0 36px 110px rgba(0,0,0,.68), 0 1px 0 rgba(185,228,255,.16) inset; text-align:right}
@@ -230,7 +229,7 @@ body.ready .foot{opacity:1; transform:translateY(0)}
   </div>
 
   <div class="char-glow" id="charglow"></div>
-  <div class="char-wrap" id="charwrap"><div class="inner"><img class="char" src="images/head-ref.png" alt=""></div></div>
+  <div class="char-wrap" id="charwrap"><div class="inner"><img class="char" src="images/head-ref.webp" alt=""></div></div>
 
   <div class="namewrap" id="namewrap"><img class="sitename" src="images/name.webp" alt="هدية"></div>
 
@@ -406,7 +405,7 @@ function drawBand(t){
 
 
 let W = innerWidth, H = innerHeight;
-const DPR = Math.min(devicePixelRatio || 1, innerWidth < 1100 ? 1.5 : 2);
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
 let base = {left:0, top:0, width:0, height:0};
 
 let stars = [];
@@ -473,6 +472,7 @@ function drawStars(t){
 const ripples = [];
 const rnd = (a,b)=> a + Math.random()*(b-a);
 let t0s = 0;
+let floorGlow = null;
 
 function pathFrom(pts){
   const p = new Path2D();
@@ -667,15 +667,22 @@ function drawFloor(t){
 
   ctx.save();
 
-  /* deep glow under the mass */
-  ctx.filter = 'blur(50px)';
-  const gg = ctx.createLinearGradient(0, H-hgt*1.1, 0, H);
-  gg.addColorStop(0, 'rgba(255,45,132,0)');
-  gg.addColorStop(.55,'rgba(255,45,132,.28)');
-  gg.addColorStop(1,  'rgba(255,10,110,.46)');
-  ctx.fillStyle = gg;
-  ctx.fillRect(-60, H-hgt*1.15, W+120, hgt*1.2);
-  ctx.filter = 'none';
+  /* deep glow under the mass — drawn once into a cached layer */
+  if (!floorGlow || floorGlow.width !== Math.round((W+120)*DPR) || floorGlow.height !== Math.round(hgt*1.2*DPR)){
+    floorGlow = document.createElement('canvas');
+    floorGlow.width = Math.round((W+120)*DPR); floorGlow.height = Math.round(hgt*1.2*DPR);
+    const gc = floorGlow.getContext('2d');
+    gc.setTransform(DPR,0,0,DPR,0,0);
+    gc.filter = 'blur(50px)';
+    const gg = gc.createLinearGradient(0, hgt*0.05, 0, hgt*1.2);
+    gg.addColorStop(0, 'rgba(255,45,132,0)');
+    gg.addColorStop(.55,'rgba(255,45,132,.28)');
+    gg.addColorStop(1,  'rgba(255,10,110,.46)');
+    gc.fillStyle = gg;
+    gc.fillRect(0, 0, W+120, hgt*1.2);
+    gc.filter = 'none';
+  }
+  ctx.drawImage(floorGlow, -60, H-hgt*1.15, W+120, hgt*1.2);
 
   for (let i=0; i<N; i++){
     const fr    = i/(N-1);
@@ -685,12 +692,13 @@ function drawFloor(t){
 
     /* contact shadow on the fold behind */
     ctx.save();
-    foldPath(yTop, amp, slope, t, i*151);
-    ctx.strokeStyle = 'rgba(104,0,50,.50)';
-    ctx.lineWidth = 22 + 8*fr;
-    ctx.filter = 'blur(12px)';
     ctx.translate(0, 11);
-    ctx.stroke();
+    for (let k2 = 0; k2 < 3; k2++){
+      foldPath(yTop, amp, slope, t, i*151);
+      ctx.strokeStyle = 'rgba(104,0,50,' + (0.20 - k2*0.05).toFixed(2) + ')';
+      ctx.lineWidth = (22 + 8*fr) * (1 + k2*0.55);
+      ctx.stroke();
+    }
     ctx.restore();
 
     /* body */
@@ -1031,7 +1039,10 @@ function drawDrip(t){
    loop
    ========================================================= */
 const t0 = performance.now();
+let lastHeal = 0;
 function frame(now){
+  if (document.hidden){ requestAnimationFrame(frame); return; }
+  if (base.width < 20 && now - lastHeal > 400){ lastHeal = now; size(); }
   const t = Math.max(0,(now - t0)/1000);
   t0s = t;
   px += (tx - px) * .045;
@@ -1070,8 +1081,10 @@ const hero = new Image();
 hero.onload = hero.onerror = ()=>{
   document.body.classList.add('ready');
   document.getElementById('load').classList.add('gone');
+  size();
 };
-hero.src = 'images/head-ref.png';
+addEventListener('load', size);
+hero.src = 'images/head-ref.webp';
 requestAnimationFrame(frame);
 </script>
 </body>
