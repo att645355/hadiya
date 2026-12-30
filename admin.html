@@ -233,6 +233,8 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     </div>
     <label class="f">رفع صورة من الجهاز (بدل اللينك)</label>
     <input id="fFile" type="file" accept="image/*">
+    <label class="f">صور إضافية (لينك لكل صورة، افصل بينهم بفاصلة)</label>
+    <input id="fImgs" placeholder="https://… , https://…">
     <label class="f">الوصف</label>
     <textarea id="fDesc" rows="3"></textarea>
     <div class="hint" id="mHint"></div>
@@ -409,6 +411,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     $('#fPrice').value = CURPROD ? CURPROD.price : '';
     $('#fImg').value = CURPROD ? (CURPROD.img||'') : '';
     $('#fDesc').value = CURPROD ? (CURPROD.descr||'') : '';
+    $('#fImgs').value = CURPROD && CURPROD.images ? CURPROD.images.join(', ') : '';
     $('#fFile').value = '';
     $('#mHint').textContent = '';
     $('#modal').classList.add('on');
@@ -430,10 +433,12 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
     try{
       const f = $('#fFile').files[0];
       if (f) p.img = await HAD.uploadImage(f, 'store');
+      p.images = ($('#fImgs').value||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);
       if (!p.img) p.img = 'images/products/p01.webp';
       if (CURPROD){
         const { error } = await HAD.client.from('products').update({
-          name:p.name, cat:p.cat, sub:p.sub||null, price:p.price, img:p.img, descr:p.descr||null
+          name:p.name, cat:p.cat, sub:p.sub||null, price:p.price, img:p.img, descr:p.descr||null,
+          images: (p.images && p.images.length) ? p.images : null
         }).eq('id', CURPROD.id);
         if (error) throw new Error(HAD.errAr(error.message));
       } else {

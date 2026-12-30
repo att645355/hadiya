@@ -382,6 +382,13 @@ body{margin:0; background:#040a1e; color:#eef6ff;
   .dock{width:calc(100vw - 26px); max-width:472px; min-width:0}
   .dock .nav, .dock .row{width:100%; justify-content:space-around}
 }
+/* ---------- الكمية ---------- */
+.qtyrow{display:inline-flex; align-items:center; gap:2px; margin:4px 0 2px; padding:4px; border-radius:999px;
+  background:rgba(10,18,38,.6); box-shadow:inset 0 1px 0 rgba(212,240,255,.2), inset 0 0 0 1px rgba(150,205,255,.16)}
+.qtyrow button{width:32px; height:32px; border:0; border-radius:50%; cursor:pointer; font-family:inherit; font-size:16px;
+  font-weight:800; color:#eaf4ff; background:rgba(255,255,255,.07)}
+.qtyrow button:hover{background:rgba(255,45,132,.22)}
+.qtyrow span{min-width:30px; text-align:center; font-size:13.5px; font-weight:800}
 </style>
 </head>
 <body>
@@ -399,6 +406,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
       <span class="chip" id="pchip">—</span>
       <h1 id="pname">—</h1>
       <p class="price" id="pprice">EGP —</p>
+      <div class="qtyrow" id="qtyrow"><button id="qminus" aria-label="أقل">−</button><span id="qval">1</span><button id="qplus" aria-label="أكتر">+</button></div>
       <button class="favbtn" id="fav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.6-4.7-7.6-9.4A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.6 2.7c0 4.7-7.6 9.4-7.6 9.4Z"/></svg><span>أضف للمفضلة</span></button>
       <p class="desc" id="pdesc">—</p>
       <ul class="specs">
@@ -558,6 +566,11 @@ const toast = document.getElementById('toast');
 const flash = (msg)=>{ toast.textContent = msg; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'), 1800); };
 const addBtn = document.getElementById('add');
 let IN_CART = false;
+let QTY = 1;
+const qval = document.getElementById('qval');
+const setQty = (n)=>{ QTY = Math.max(1, Math.min(99, n)); if (qval) qval.textContent = QTY; };
+document.getElementById('qminus').onclick = ()=> setQty(QTY-1);
+document.getElementById('qplus').onclick = ()=> setQty(QTY+1);
 const syncAdd = ()=>{ addBtn.classList.toggle('added', IN_CART); addBtn.textContent = IN_CART ? 'إزالة' : 'أضف للسلة'; };
 const cartKey = 'hadiya-cart';
 async function refreshCartState(){
@@ -577,7 +590,7 @@ addBtn.onclick = async ()=>{
       if (it) await HAD.cartRemove(it.product_id);
       flash('اتشالت من السلة');
     } else {
-      await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, 1);
+      await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, QTY);
       flash('اتضافت للسلة ✓');
     }
     await refreshCartState();
@@ -587,7 +600,7 @@ addBtn.onclick = async ()=>{
 document.getElementById('buy').onclick = async ()=>{
   try{
     await HAD.ready();
-    if (!IN_CART) await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, 1);
+    if (!IN_CART) await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, QTY);
   }catch(e){}
   location.href = 'cart.html';
 };
@@ -625,7 +638,22 @@ if (favBtn){
     document.getElementById('pname').textContent = d.name;
     document.getElementById('pprice').textContent = 'EGP ' + d.price;
     document.getElementById('pdesc').textContent = d.descr || '';
-    document.querySelectorAll('#thumbs img').forEach(im=> im.src = d.img);
+    const gal = (d.images && d.images.length) ? d.images.slice(0,6) : null;
+    if (gal && gal.length > 1){
+      const tb = document.getElementById('thumbs');
+      tb.innerHTML = gal.map((u,i)=>'<button class="'+(i===0?'on':'')+'" data-g="'+i+'" aria-label="صورة '+(i+1)+'"><img src="'+u+'" alt=""></button>').join('');
+      pimg.src = gal[0];
+      tb.onclick = (ev)=>{
+        const b = ev.target.closest('button'); if(!b) return;
+        tb.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on');
+        shot.classList.remove('zoom');
+        pimg.style.objectFit = 'contain'; pimg.style.objectPosition = '50% 50%';
+        pimg.src = gal[+b.dataset.g];
+      };
+    } else {
+      document.querySelectorAll('#thumbs img').forEach(im=> im.src = d.img);
+    }
     await refreshCartState();
   }catch(e){ console.warn(e); }
 })();

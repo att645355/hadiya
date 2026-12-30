@@ -94,6 +94,11 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
     const p = HAD.profile() || {};
     const orders = await HAD.myOrders().catch(()=>[]);
     const n = await HAD.unseenNotifications().catch(()=>0);
+    const notes = await HAD.notifications(20).catch(()=>[]);
+    const notifHtml = notes.length
+      ? '<div class="card">'+notes.map(x=>'<div class="sub" style="padding:7px 0;border-bottom:1px solid rgba(150,205,255,.10)"><b style="color:#eaf4ff;font-weight:700">'+HAD.esc(x.title)+'</b><br>'+HAD.esc(x.body||'')+' · '+HAD.fmtDate(x.created_at)+'</div>').join('')+'</div>'
+      : '<div class="card"><div class="empty">مفيش إشعارات</div></div>';
+    if (n) HAD.markNotificationsSeen();
 
     const ordersHtml = orders.length
       ? orders.map(o =>
@@ -122,7 +127,9 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
         '</div>'+
       '</div>'+
       '<h2 class="sec">طلباتي</h2>'+
-      ordersHtml;
+      ordersHtml+
+      '<h2 class="sec">إشعاراتي</h2>'+
+      notifHtml;
 
     $('#pSave').onclick = async function(){
       const h = $('#pHint'); h.className='hint'; h.textContent='بنحفظ…';
