@@ -42,6 +42,7 @@ const HAD = (function () {
     if (/login_required/.test(m)) return 'سجّل دخول الأول';
     if (/bad_rating/.test(m)) return 'اختار عدد النجوم';
     if (/out_of_stock/.test(m)) return 'منتج من اللي في السلة خلص من المخزن، شيله وجرّب تاني';
+    if (/too_many_orders/.test(m)) return 'عملت طلبات كتير في وقت قصير. استنى شوية وجرّب تاني';
     if (/duplicate key.*coupons_code/i.test(m)) return 'الكود ده موجود بالفعل';
     if (/not_admin/.test(m)) return 'الحساب ده مش أدمن';
     if (/new row violates row-level security/i.test(m)) return 'مش مسموح بالعملية دي';
