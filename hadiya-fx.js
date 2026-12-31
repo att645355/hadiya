@@ -57,6 +57,7 @@
     '@keyframes hfx-road{from{background-position:0 0}to{background-position:-58px 0}}',
     '.hfx-olbl{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:3;',
     '  font-size:calc(var(--hfx-h,106px) * .30); font-weight:900; letter-spacing:.2px; white-space:nowrap}',
+    '.hfx-truck text{direction:ltr; unicode-bidi:isolate}',
     '.hfx-truck{position:absolute; left:0; bottom:23%; width:41%; height:auto; z-index:2; opacity:0; will-change:transform; overflow:visible}',
     '.hfx-odone{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:.38em; z-index:4;',
     '  font-size:calc(var(--hfx-h,106px) * .29); font-weight:900; opacity:0; white-space:nowrap}',
