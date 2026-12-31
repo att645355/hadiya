@@ -625,6 +625,13 @@ const paint = ()=>{
       }
     }
   }catch(e){}
+
+  /* كوبون عجلة الحظ — بيتطبق لوحده لو اللاعب كسبه */
+  try{
+    const wc = localStorage.getItem('hadiya-wheel-coupon');
+    const ci = document.getElementById('cCode');
+    if (wc && !couponCode && ci && sub > 0){ ci.value = wc; await applyCode(); }
+  }catch(e){}
 })();
 
 /* الشحن حسب المحافظة */
@@ -658,18 +665,20 @@ cnum.addEventListener('input', ()=>{ cnum.value = cnum.value.replace(/\D/g,'').s
 cexp.addEventListener('input', ()=>{ let v = cexp.value.replace(/\D/g,'').slice(0,4); if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2); cexp.value = v; });
 
 /* كود الخصم */
-document.getElementById('cApply').onclick = async function(){
-  const btn = this, code = (document.getElementById('cCode').value||'').trim();
+async function applyCode(){
+  const btn = document.getElementById('cApply'), code = (document.getElementById('cCode').value||'').trim();
+  const h = document.getElementById('hint');
   if (!code){ return; }
   btn.disabled = true;
   try{
     const r = await HAD.applyCoupon(code, sub);
-    if (r && r.ok){ disc = Number(r.discount)||0; couponCode = r.code; hint.className='hint ok'; hint.textContent = r.message; }
-    else { disc = 0; couponCode = ''; hint.className='hint'; hint.textContent = (r && r.message) || 'الكود مش صحيح'; }
+    if (r && r.ok){ disc = Number(r.discount)||0; couponCode = r.code; if(h){h.className='hint ok'; h.textContent = r.message;} }
+    else { disc = 0; couponCode = ''; if(h){h.className='hint'; h.textContent = (r && r.message) || 'الكود مش صحيح';} }
     paint();
-  }catch(e){ hint.className='hint'; hint.textContent = e.message; }
+  }catch(e){ if(h){h.className='hint'; h.textContent = e.message;} }
   btn.disabled = false;
-};
+}
+document.getElementById('cApply').onclick = applyCode;
 
 /* تأكيد الطلب — بيتسجل في قاعدة البيانات */
 const hint = document.getElementById('hint');

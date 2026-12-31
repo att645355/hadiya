@@ -15,6 +15,12 @@ const HAD = (function () {
 
   let _user = null, _profile = null, _ready = null;
 
+  /* لينك دعوة عجلة الحظ: بنحفظه أول ما يفتح أي صفحة بلينك فيه inv */
+  try {
+    const _inv = new URLSearchParams(location.search).get('inv');
+    if (_inv && /^[A-Za-z0-9]{4,10}$/.test(_inv)) localStorage.setItem('wheel-ref', _inv.toUpperCase());
+  } catch (e) {}
+
   const clean = p => String(p || '').replace(/\D/g, '');
   const isPhone = p => /^01\d{9}$/.test(clean(p));
   const phoneEmail = p => clean(p) + '@hadiya.store';
