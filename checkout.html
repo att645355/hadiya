@@ -125,6 +125,9 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 .summary{padding:20px 18px; border-radius:24px; position:sticky; top:20px;
   background:linear-gradient(160deg,rgba(16,26,52,.78),rgba(6,10,24,.88));
   box-shadow:inset 0 1px 0 rgba(212,240,255,.16), 0 22px 56px rgba(0,0,0,.42)}
+.co-place{display:block; width:100%; height:106px; margin:16px 0 4px; padding:0; border:0; border-radius:999px;
+  cursor:pointer; font-family:inherit; color:#fff}
+@media (max-width:560px){ .co-place{height:92px} }
 .summary h3{margin:0 0 14px; font-size:14px; font-weight:900; color:#fff}
 .sitem{display:grid; grid-template-columns:44px 1fr auto; gap:10px; align-items:center; padding:7px 0;
   border-bottom:1px solid rgba(150,205,255,.10)}
@@ -514,6 +517,7 @@ main.paid .done{margin:0; width:100%}
       <div class="sline"><span>المجموع</span><b id="ssub">EGP 0</b></div>
       <div class="sline"><span>الشحن</span><b id="sship">—</b></div>
       <div class="stotal"><span>الإجمالي</span><b id="stot">EGP 0</b></div>
+      <button class="co-place" id="place">تأكيد الطلب</button>
       <p class="hint" id="hint"></p>
     </aside>
   </div>
@@ -542,9 +546,6 @@ main.paid .done{margin:0; width:100%}
     <button data-href="index.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3.6 11.3 12 4.4l8.4 6.9"/><path d="M6.3 9.9v9.5h11.4V9.9"/><path d="M10.2 19.4v-4.7h3.6v4.7"/></svg><span>الرئيسية</span></button>
   </div>
     <div class="row cats" id="cats"></div>
-    <div class="row acts">
-      <button class="a-buy" id="place">تأكيد الطلب</button>
-    </div>
   </div>
 
     <div class="row apps">
@@ -562,6 +563,7 @@ main.paid .done{margin:0; width:100%}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="hadiya-db.js?v=10"></script>
+<script src="hadiya-fx.js?v=1"></script>
 <script>
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
@@ -692,9 +694,11 @@ document.getElementById('place').onclick = async ()=>{
     if (document.getElementById('ccvv').value.length < 3){ hint.textContent = 'CVV ناقص'; return; }
     if (document.getElementById('cname').value.trim().length < 3){ hint.textContent = 'اكتب الاسم على الكارت'; return; }
   }
-  hint.textContent = 'بنأكد الطلب…';
+  hint.textContent = '';
   const btn = document.getElementById('place');
   btn.disabled = true;
+  const fx = (window.HFX ? HFX.order(btn) : null);
+  if (fx) fx.play();
   try{
     const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
       ship_name:'توصيل', ship_cost:shipCost, pay:payName, coupon: couponCode || null });
@@ -718,6 +722,7 @@ document.getElementById('place').onclick = async ()=>{
     window.scrollTo(0,0);
   }catch(e){
     btn.disabled = false;
+    if (fx) fx.reset();
     hint.textContent = e.message;
   }
 };

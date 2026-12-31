@@ -544,6 +544,7 @@ body{margin:0; background:#040a1e; color:#eef6ff;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="hadiya-db.js?v=10"></script>
+<script src="hadiya-fx.js?v=1"></script>
 <script>
 /* ====== بيانات المتجر: المنتجات والأقسام — عدّل هنا وبس ======
    بيتقرأ من products.html و product.html و cart.html */
@@ -741,13 +742,15 @@ const qval = document.getElementById('qval');
 const setQty = (n)=>{ QTY = Math.max(1, Math.min(99, n)); if (qval) qval.textContent = QTY; };
 document.getElementById('qminus').onclick = ()=> setQty(QTY-1);
 document.getElementById('qplus').onclick = ()=> setQty(QTY+1);
-const syncAdd = ()=>{ if (OUT_STOCK) return; addBtn.classList.toggle('added', IN_CART); addBtn.textContent = IN_CART ? 'إزالة' : 'أضف للسلة'; };
+const addFx = (window.HFX ? HFX.cart(addBtn, 'أضف للسلة') : null);
+const setAddLabel = (t)=>{ if (addFx) addFx.setLabel(t); else addBtn.textContent = t; };
+const syncAdd = ()=>{ if (OUT_STOCK) return; addBtn.classList.toggle('added', IN_CART); setAddLabel(IN_CART ? 'إزالة' : 'أضف للسلة'); };
 let OUT_STOCK = false;
 const paintStock = (st)=>{
   const n = (st == null) ? null : Number(st);
   OUT_STOCK = (n !== null && n <= 0);
   if (!OUT_STOCK) return;
-  addBtn.textContent = 'خلص من المخزن';
+  setAddLabel('خلص من المخزن');
   addBtn.disabled = true;
   addBtn.classList.add('out');
   const b = document.getElementById('buy');
@@ -766,6 +769,8 @@ async function refreshCartState(){
 }
 addBtn.onclick = async ()=>{
   if (OUT_STOCK){ flash('المنتج خلص من المخزن'); return; }
+  const wasIn = IN_CART;
+  if (!wasIn && addFx) addFx.play();
   try{
     await HAD.ready();
     if (IN_CART){
@@ -779,7 +784,7 @@ addBtn.onclick = async ()=>{
     }
     await refreshCartState();
     HAD.paintBadge();
-  }catch(e){ flash(e.message); }
+  }catch(e){ if (!wasIn && addFx) addFx.reset(); flash(e.message); }
 };
 document.getElementById('buy').onclick = async ()=>{
   if (OUT_STOCK){ flash('المنتج خلص من المخزن'); return; }
