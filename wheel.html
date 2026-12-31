@@ -222,7 +222,7 @@ body{margin:0;background:#040a1e;color:#eef6ff;
   const SEG = 360 / PRIZES.length;
   const $ = s => document.querySelector(s);
   const disc = $('#whd'), hub = $('#spin');
-  let user = null, busy = false, rot = 0;
+  let user = null, phone = '', busy = false, rot = 0;
 
   function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2400); }
   function copy(text, okMsg){
@@ -283,6 +283,7 @@ body{margin:0;background:#040a1e;color:#eef6ff;
       const st = await rpc('wheel_join', { p_site:SITE, p_phone:p.phone, p_name:p.name||null, p_ref:ref });
       if (!st || !st.ok){ toast((st&&st.message)||'حصلت مشكلة'); return; }
       localStorage.removeItem('wheel-ref');
+      phone = p.phone;
       paint(st);
     }catch(e){ toast(e.message); }
   }
@@ -300,7 +301,7 @@ body{margin:0;background:#040a1e;color:#eef6ff;
     if (Number(user.left)<=0){ toast('مفيش لفات — اعزم ٣ أصحاب تاخد لفة'); return; }
     busy = true; hub.classList.add('spinning'); hub.disabled = true;
     try{
-      const r = await rpc('wheel_spin', { p_site:SITE, p_phone:user.phone, p_token:user.token });
+      const r = await rpc('wheel_spin', { p_site:SITE, p_phone:phone, p_token:user.token });
       if (!r || !r.ok){ toast(r && r.message==='no_spins' ? 'مفيش لفات متاحة' : 'حصلت مشكلة، جرّب تاني'); return; }
       const idx = Math.max(0, PRIZES.findIndex(p=>p.id===r.prize));
       await spinTo(idx);
