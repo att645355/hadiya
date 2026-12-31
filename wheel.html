@@ -100,6 +100,7 @@ body{margin:0;background:#040a1e;color:#eef6ff;
 .form button{border:0;cursor:pointer;font-family:inherit;font-size:13px;font-weight:900;color:#fff;padding:13px;border-radius:13px;
   background:linear-gradient(180deg,#ff4f9b,#d2005f);box-shadow:0 12px 28px rgba(255,45,132,.32)}
 .form .alt{background:transparent;color:#9fbdd8;box-shadow:none;font-weight:700;font-size:11.5px;padding:5px}
+.card .go{display:block;text-align:center;text-decoration:none;margin-top:13px;font-size:13px;font-weight:900;color:#fff;padding:13px;border-radius:13px;background:linear-gradient(180deg,#ff4f9b,#d2005f);box-shadow:0 12px 28px rgba(255,45,132,.32)}
 .hide{display:none!important}
 
 /* ---------- نتيجة ---------- */
@@ -157,16 +158,10 @@ body{margin:0;background:#040a1e;color:#eef6ff;
     </section>
 
     <aside class="side">
-      <div class="card hide" id="authCard">
-        <h2>سجّل الأول</h2>
-        <p>ادخل بحسابك في هدية عشان العجلة تتحسب باسمك.</p>
-        <form class="form" id="authForm" autocomplete="on">
-          <input id="aPhone" type="tel" inputmode="numeric" placeholder="رقم الموبايل (01…)" maxlength="11">
-          <input id="aPass" type="password" placeholder="كلمة السر" autocomplete="current-password">
-          <input id="aName" type="text" placeholder="اسمك (للحساب الجديد)" class="hide">
-          <button type="submit" id="aGo">دخول</button>
-          <button type="button" class="alt" id="aToggle">معنديش حساب — أعمل واحد</button>
-        </form>
+      <div class="card hide" id="guestCard">
+        <h2>العجلة بحسابك</h2>
+        <p>سجّل دخولك في هدية الأول عشان العجلة تتحسب باسمك وتقدر تلف.</p>
+        <a class="go" href="login.html?next=wheel.html">ادخل من الموقع</a>
       </div>
 
       <div class="card hide" id="spinsCard">
@@ -248,7 +243,7 @@ body{margin:0;background:#040a1e;color:#eef6ff;
   function paint(st){
     user = st;
     const left = Number(st.left||0), refs = Number(st.refs||0);
-    $('#authCard').classList.add('hide');
+    $('#guestCard').classList.add('hide');
     ['#spinsCard','#inviteCard','#winsCard'].forEach(x=>$(x).classList.remove('hide'));
     $('#leftNum').textContent = left;
     $('#leftWord').textContent = left===1?'لفة متاحة':(left===2?'لفتين متاحين':'لفات متاحة');
@@ -264,7 +259,7 @@ body{margin:0;background:#040a1e;color:#eef6ff;
     document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
   }
   function needAuth(){
-    $('#authCard').classList.remove('hide');
+    $('#guestCard').classList.remove('hide');
     ['#spinsCard','#inviteCard','#winsCard'].forEach(x=>$(x).classList.add('hide'));
     hub.disabled = true;
     $('#whs').textContent = 'سجّل دخولك الأول عشان تلف';
@@ -326,33 +321,6 @@ body{margin:0;background:#040a1e;color:#eef6ff;
       : 'الكود بيتطبق على سلتك في صفحة الدفع، وصالح ٣٠ يوم.';
     $('#result').classList.add('on');
   }
-
-  /* ---------- حساب ---------- */
-  let signup = false;
-  function setMode(up){
-    signup = up;
-    $('#aName').classList.toggle('hide', !up);
-    $('#aGo').textContent = up ? 'أعمل حساب' : 'دخول';
-    $('#aToggle').textContent = up ? 'عندي حساب — أدخل' : 'معنديش حساب — أعمل واحد';
-    $('#aPass').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
-  }
-  $('#aToggle').onclick = ()=>setMode(!signup);
-  $('#authForm').onsubmit = async e=>{
-    e.preventDefault();
-    const phone = ($('#aPhone').value||'').replace(/\D/g,'');
-    const pass = $('#aPass').value||'';
-    const name = ($('#aName').value||'').trim();
-    if (!/^01\d{9}$/.test(phone)) return toast('اكتب رقم موبايل صح (11 رقم يبدأ بـ 01)');
-    if (pass.length<6) return toast('كلمة السر ٦ حروف على الأقل');
-    if (signup && name.length<3) return toast('اكتب اسمك');
-    const btn = $('#aGo'); btn.disabled = true;
-    try{
-      if (signup) await HAD.signUp({ phone, password:pass, name });
-      else await HAD.signIn(phone, pass);
-      await join();
-    }catch(err){ toast(err.message||'حصلت مشكلة'); }
-    finally { btn.disabled = false; }
-  };
 
   /* ---------- تشغيل ---------- */
   drawWheel();

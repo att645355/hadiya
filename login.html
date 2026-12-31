@@ -503,6 +503,11 @@ function welcome(pr){
     d.id = 'roleLinks'; d.style.marginTop = '12px'; d.innerHTML = extra;
     adone.appendChild(d);
   }
+  /* رجوع تلقائي للصفحة اللي جيت منها (مثال: عجلة الحظ) */
+  try{
+    const nx = (new URLSearchParams(location.search).get('next') || '').trim();
+    if (/^[a-z0-9-]+\.html$/i.test(nx) && nx.toLowerCase() !== 'login.html') setTimeout(()=>{ location.href = nx; }, 700);
+  }catch(e){}
 }
 
 $('logout').onclick = async ()=>{ await HAD.signOut(); location.reload(); };
