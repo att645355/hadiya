@@ -264,9 +264,9 @@
       /* body */
       '<rect x="4" y="10" width="164" height="90" rx="7" fill="#f7f3e9"/>' +
       '<g clip-path="url(#' + clip + ')"><rect x="4" y="84" width="164" height="16" fill="#e8892e"/></g>' +
-      '<text x="16" y="52" font-size="25" font-weight="900" fill="#2b4ea2" letter-spacing="1.2" style="direction:ltr;unicode-bidi:isolate" ' +
+      '<text x="15" y="51" font-size="16" font-weight="900" fill="#2b4ea2" letter-spacing="0.7" style="direction:ltr;unicode-bidi:isolate" ' +
         'font-family="Arial,Helvetica,sans-serif" transform="skewX(-7)">WEBLIX</text>' +
-      '<rect x="16" y="58" width="72" height="5" rx="2.5" fill="#e8892e"/>' +
+      '<rect x="15" y="58" width="62" height="5" rx="2.5" fill="#e8892e"/>' +
       /* door */
       '<rect x="98" y="14" width="66" height="82" fill="#191b22"/>' +
       '<g class="hfx-shutter">' +
