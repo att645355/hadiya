@@ -15,7 +15,7 @@
     '  -webkit-tap-highlight-color:transparent; overflow:visible; display:block; isolation:isolate}',
 
     /* ---- 1) زر السلة ---- */
-    '.hfx-cartbtn{color:#fff}',
+    '.hfx-cartbtn{color:#fff; background:none!important; box-shadow:none!important}',
     '.hfx-cartbtn .hfx-pill{position:absolute; left:0; right:0; top:0; bottom:0; border-radius:999px; overflow:hidden;',
     '  background:linear-gradient(180deg,#16224a,#060b1c);',
     '  box-shadow:inset 0 1px 0 rgba(212,240,255,.26), inset 0 0 0 1px rgba(150,205,255,.20), 0 12px 26px rgba(0,0,0,.45);',
@@ -43,7 +43,7 @@
     '.hfx-check path{stroke-dasharray:22; stroke-dashoffset:22}',
 
     /* ---- 2) زر تأكيد الطلب ---- */
-    '.hfx-order{overflow:hidden; border-radius:999px; color:#fff; width:100%;',
+    '.hfx-order{overflow:hidden; border-radius:999px; color:#fff;',
     '  background:linear-gradient(180deg,#ff4f9e,#d8006f);',
     '  box-shadow:inset 0 1px 0 rgba(255,200,225,.55), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(255,45,132,.5);',
     '  transition:background .5s ease, box-shadow .5s ease}',
@@ -51,13 +51,13 @@
     '  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(11,59,46,.6)}',
     '.hfx-road{position:absolute; inset:0; opacity:0;',
     '  background:linear-gradient(180deg,#0e0e15 0%,#17171f 46%,#22222c 100%)}',
-    '.hfx-road i{position:absolute; left:-30%; right:-30%; bottom:22%; height:3px; opacity:.9;',
-    '  background:repeating-linear-gradient(90deg,#fff 0 26px, rgba(255,255,255,0) 26px 62px)}',
+    '.hfx-road i{position:absolute; left:-30%; right:-30%; bottom:24%; height:2.5px; opacity:.62;',
+    '  background:repeating-linear-gradient(90deg,#fff 0 22px, rgba(255,255,255,0) 22px 58px)}',
     '.hfx-order.is-run .hfx-road i{animation:hfx-road .42s linear infinite}',
-    '@keyframes hfx-road{from{background-position:0 0}to{background-position:-62px 0}}',
+    '@keyframes hfx-road{from{background-position:0 0}to{background-position:-58px 0}}',
     '.hfx-olbl{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:3;',
     '  font-size:calc(var(--hfx-h,106px) * .30); font-weight:900; letter-spacing:.2px; white-space:nowrap}',
-    '.hfx-truck{position:absolute; left:0; bottom:22%; width:41%; height:auto; z-index:2; opacity:0; will-change:transform}',
+    '.hfx-truck{position:absolute; left:0; bottom:23%; width:41%; height:auto; z-index:2; opacity:0; will-change:transform; overflow:visible}',
     '.hfx-odone{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:.38em; z-index:4;',
     '  font-size:calc(var(--hfx-h,106px) * .29); font-weight:900; opacity:0; white-space:nowrap}',
     '.hfx-odone svg{width:1.05em; height:1.05em; fill:none; stroke:#fff; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}'
@@ -106,6 +106,7 @@
      ============================================================ */
   function buildCart(btn, label) {
     css();
+    var initialLabel = label || btn.textContent;
     btn.classList.add('hfx', 'hfx-cartbtn');
     btn.innerHTML =
       '<span class="hfx-pill">' +
@@ -220,7 +221,7 @@
       });
     }
 
-    setLabel(label || btn.textContent);
+    setLabel(initialLabel);
     return { play: play, reset: reset, setLabel: setLabel, seek: draw };
   }
 
@@ -231,60 +232,58 @@
   function truckSVG() {
     uid++;
     var clip = 'hfx-bodyclip-' + uid;
+    var grad = 'hfx-beam-' + uid;
     var ribs = '';
-    for (var y = 22; y <= 92; y += 6) {
-      ribs += '<line x1="97" y1="' + y + '" x2="167" y2="' + y + '" stroke="#b6bcc1" stroke-width="1.5"/>';
+    for (var y = 18; y <= 94; y += 6) {
+      ribs += '<line x1="99" y1="' + y + '" x2="163" y2="' + y + '" stroke="#b6bcc1" stroke-width="1.5"/>';
     }
-    var spokes = '';
-    for (var a = 0; a < 6; a++) {
-      var ang = a * Math.PI / 3;
-      spokes += '<line x1="' + (58 + Math.cos(ang) * 8).toFixed(1) + '" y1="' + (100 + Math.sin(ang) * 8).toFixed(1) +
-                '" x2="' + (58 - Math.cos(ang) * 8).toFixed(1) + '" y2="' + (100 - Math.sin(ang) * 8).toFixed(1) +
-                '" stroke="#3b3f46" stroke-width="2.4"/>';
-    }
-    var spokes2 = '';
-    for (var b = 0; b < 6; b++) {
-      var ang2 = b * Math.PI / 3;
-      spokes2 += '<line x1="' + (232 + Math.cos(ang2) * 8).toFixed(1) + '" y1="' + (100 + Math.sin(ang2) * 8).toFixed(1) +
-                 '" x2="' + (232 - Math.cos(ang2) * 8).toFixed(1) + '" y2="' + (100 - Math.sin(ang2) * 8).toFixed(1) +
-                 '" stroke="#3b3f46" stroke-width="2.4"/>';
+    function wheel(cx) {
+      var out = '<circle cx="' + cx + '" cy="100" r="17" fill="#1b1c22"/><circle cx="' + cx + '" cy="100" r="8.6" fill="#f2f2f2"/>';
+      for (var a = 0; a < 6; a++) {
+        var ang = a * Math.PI / 3;
+        out += '<line x1="' + (cx + Math.cos(ang) * 7.6).toFixed(1) + '" y1="' + (100 + Math.sin(ang) * 7.6).toFixed(1) +
+               '" x2="' + (cx - Math.cos(ang) * 7.6).toFixed(1) + '" y2="' + (100 - Math.sin(ang) * 7.6).toFixed(1) +
+               '" stroke="#3b3f46" stroke-width="2.3"/>';
+      }
+      return out;
     }
     return '' +
-    '<svg class="hfx-truck" viewBox="0 0 320 124" aria-hidden="true" fill="none">' +
-      '<defs><clipPath id="' + clip + '"><rect x="6" y="12" width="164" height="88" rx="6"/></clipPath></defs>' +
-      /* نور الكشاف */
-      '<path class="hfx-beam" d="M262 74 L320 56 L320 110 L262 96 Z" fill="#f7d774" opacity=".26"/>' +
-      /* ظل */
-      '<ellipse cx="150" cy="118" rx="112" ry="4.5" fill="#000" opacity=".35"/>' +
-      /* صندوق العربية */
-      '<rect x="6" y="12" width="164" height="88" rx="6" fill="#f7f3e9"/>' +
-      '<g clip-path="url(#' + clip + ')"><rect x="6" y="84" width="164" height="16" fill="#e8892e"/></g>' +
-      '<text x="18" y="54" font-size="26" font-weight="900" fill="#2b4ea2" letter-spacing="1" ' +
+    '<svg class="hfx-truck" viewBox="0 0 268 124" aria-hidden="true" fill="none">' +
+      '<defs>' +
+        '<clipPath id="' + clip + '"><rect x="4" y="10" width="164" height="90" rx="7"/></clipPath>' +
+        '<linearGradient id="' + grad + '" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#f7d774" stop-opacity=".55"/>' +
+          '<stop offset="1" stop-color="#f7d774" stop-opacity="0"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<path class="hfx-beam" d="M256 78 L330 56 L330 112 L256 98 Z" fill="url(#' + grad + ')"/>' +
+      '<ellipse cx="132" cy="119" rx="112" ry="4" fill="#000" opacity=".32"/>' +
+      /* body */
+      '<rect x="4" y="10" width="164" height="90" rx="7" fill="#f7f3e9"/>' +
+      '<g clip-path="url(#' + clip + ')"><rect x="4" y="84" width="164" height="16" fill="#e8892e"/></g>' +
+      '<text x="16" y="52" font-size="25" font-weight="900" fill="#2b4ea2" letter-spacing="1.2" direction="ltr" ' +
         'font-family="Arial,Helvetica,sans-serif" transform="skewX(-7)">WEBLIX</text>' +
-      '<rect x="18" y="60" width="74" height="5" rx="2.5" fill="#e8892e"/>' +
-      /* الباب (بيتفتح) */
-      '<rect x="96" y="16" width="72" height="80" fill="#191b22"/>' +
+      '<rect x="16" y="58" width="72" height="5" rx="2.5" fill="#e8892e"/>' +
+      /* door */
+      '<rect x="98" y="14" width="66" height="82" fill="#191b22"/>' +
       '<g class="hfx-shutter">' +
-        '<rect x="96" y="16" width="72" height="80" fill="#d3d8db"/>' + ribs +
-        '<rect x="96" y="16" width="72" height="80" fill="none" stroke="#adb3b8" stroke-width="2"/>' +
+        '<rect x="98" y="14" width="66" height="82" fill="#d3d8db"/>' + ribs +
+        '<rect x="98" y="14" width="66" height="82" fill="none" stroke="#adb3b8" stroke-width="2"/>' +
       '</g>' +
-      /* الكابينة */
-      '<path d="M170 100 V58 q0-7 7-7 h24 l16-14 h26 q12 0 13 12 v51 z" fill="#f7f3e9"/>' +
-      '<path d="M212 42 h20 l12 10 v11 h-32 z" fill="#22242c"/>' +
-      '<rect x="177" y="44" width="27" height="19" rx="2" fill="#22242c"/>' +
-      '<g clip-path="url(#' + clip + ')"></g>' +
-      '<rect x="170" y="84" width="86" height="16" fill="#e8892e"/>' +
-      '<rect x="248" y="86" width="16" height="9" rx="3" fill="#f6b26b"/>' +
-      /* الحردي */
+      /* cab */
+      '<path d="M168 100 V46 q0-10 10-10 h38 q8 0 13 6 l11 13 q3 3 7 3 h5 q7 0 8 8 v34 z" fill="#f7f3e9"/>' +
+      '<path d="M212 39 h22 q5 0 8 3 l11 13 h-41 z" fill="#22242c"/>' +
+      '<rect x="176" y="43" width="32" height="17" rx="2" fill="#22242c"/>' +
+      '<rect x="168" y="84" width="98" height="16" fill="#e8892e"/>' +
+      '<rect x="246" y="86" width="16" height="9" rx="3" fill="#f6b26b"/>' +
+      /* parcel */
       '<g class="hfx-parcel">' +
-        '<rect x="168" y="64" width="32" height="36" rx="2" fill="#c8802f"/>' +
-        '<rect x="168" y="64" width="32" height="6" rx="2" fill="#b06f24"/>' +
-        '<rect x="188" y="74" width="15" height="12" fill="#f6ead4"/>' +
-        '<line x1="168" y1="82" x2="200" y2="82" stroke="#a5651f" stroke-width="1.6"/>' +
+        '<rect x="166" y="62" width="32" height="38" rx="2" fill="#c8802f"/>' +
+        '<rect x="166" y="62" width="32" height="6" rx="2" fill="#b06f24"/>' +
+        '<rect x="186" y="72" width="15" height="12" fill="#f6ead4"/>' +
+        '<line x1="166" y1="80" x2="198" y2="80" stroke="#a5651f" stroke-width="1.6"/>' +
       '</g>' +
-      /* العجل */
-      '<circle cx="58" cy="100" r="17" fill="#1b1c22"/><circle cx="58" cy="100" r="9" fill="#f2f2f2"/>' + spokes +
-      '<circle cx="232" cy="100" r="17" fill="#1b1c22"/><circle cx="232" cy="100" r="9" fill="#f2f2f2"/>' + spokes2 +
+      wheel(58) + wheel(232) +
     '</svg>';
   }
 
@@ -337,10 +336,10 @@
       var op = eInOut(P(t, D.shutterOpen[0], D.shutterOpen[1]));
       var cl = eInOut(P(t, D.shutterClose[0], D.shutterClose[1]));
       var s = 1 - 0.94 * op + 0.94 * cl;
-      shutter.setAttribute('transform', 'translate(0,' + (16 * (1 - s)).toFixed(2) + ') scale(1,' + s.toFixed(3) + ')');
+      shutter.setAttribute('transform', 'translate(0,' + (14 * (1 - s)).toFixed(2) + ') scale(1,' + s.toFixed(3) + ')');
 
       var lo = eInOut(P(t, D.load[0], D.load[1]));
-      parcel.setAttribute('transform', 'translate(' + (-42 * lo).toFixed(2) + ',' + (-16 * lo).toFixed(2) + ') scale(' + (1 - 0.16 * lo).toFixed(3) + ')');
+      parcel.setAttribute('transform', 'translate(' + (-56 * lo).toFixed(2) + ',' + (-22 * lo).toFixed(2) + ') scale(' + (1 - 0.22 * lo).toFixed(3) + ')');
       parcel.style.opacity = (1 - P(t, 1140, 1400)).toFixed(3);
 
       var dp = eOut(P(t, D.doneIn[0], D.doneIn[1]));
