@@ -99,6 +99,7 @@ input:focus{border-color:rgba(255,45,132,.55);box-shadow:0 0 0 3px rgba(255,45,1
   const cls = s => s==='new'?'c-new':(s==='confirmed'||s==='shipped'||s==='delivered'?'c-ok':(s==='cancelled'?'c-bad':'c-mute'));
 
   function toast(t, ok){
+    if (ok !== false) return;
     const el = $('#toast'); el.textContent = t;
     el.style.background = ok===false ? 'rgba(190,50,50,.95)' : 'rgba(20,32,60,.95)';
     el.classList.add('on'); clearTimeout(el._t);

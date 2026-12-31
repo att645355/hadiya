@@ -355,6 +355,7 @@ label.f{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px}
   let ORDERS = [], PRODUCTS = [], USERS = [], CURPROD = null, CURUSER = null;
 
   function toast(t, ok){
+    if (ok !== false) return;
     const el = $('#toast'); el.textContent = t;
     el.style.background = ok===false ? 'rgba(190,50,50,.95)' : 'rgba(20,32,60,.95)';
     el.classList.add('on'); clearTimeout(el._t);

@@ -777,10 +777,8 @@ addBtn.onclick = async ()=>{
       const c = await HAD.cartItems();
       const it = c.find(x => (p.id && x.product_id === p.id) || (p.slug && x.slug === p.slug));
       if (it) await HAD.cartRemove(it.product_id);
-      flash('اتشالت من السلة');
     } else {
       await HAD.cartAdd({ id:p.id, slug:p.slug, name:p.name, price:p.price, img:p.img }, QTY);
-      flash('اتضافت للسلة ✓');
     }
     await refreshCartState();
     HAD.paintBadge();
