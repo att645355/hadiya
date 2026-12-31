@@ -45,7 +45,7 @@
     /* ---- 2) زر تأكيد الطلب ---- */
     '.hfx-order{overflow:hidden; border-radius:999px; color:#fff;',
     '  background:linear-gradient(180deg,#ff4f9e,#d8006f);',
-    '  box-shadow:inset 0 1px 0 rgba(255,200,225,.55), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(255,45,132,.5);',
+    '  box-shadow:inset 0 1px 0 rgba(255,255,255,.34), 0 16px 36px rgba(255,45,132,.42);',
     '  transition:background .5s ease, box-shadow .5s ease}',
     '.hfx-order.is-done{background:linear-gradient(180deg,#0a2a63,#040a1e);',
     '  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(255,45,132,.55)}',

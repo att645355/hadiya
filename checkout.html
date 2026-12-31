@@ -559,7 +559,7 @@ main.paid .done.bare{padding:0 !important; margin:0 auto !important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="hadiya-db.js?v=10"></script>
-<script src="hadiya-fx.js?v=4"></script>
+<script src="hadiya-fx.js?v=5"></script>
 <script>
 const dockNav = document.getElementById('dock');
 const infoBtn = document.getElementById('infoBtn');
@@ -693,7 +693,7 @@ document.getElementById('place').onclick = async ()=>{
   hint.textContent = '';
   const btn = document.getElementById('place');
   btn.disabled = true;
-  const fx = (window.HFX ? HFX.order(btn) : null);
+  const fx = btn.__fx || (window.HFX ? HFX.order(btn) : null);
   if (fx) fx.play();
   try{
     const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
@@ -712,6 +712,12 @@ document.getElementById('place').onclick = async ()=>{
     hint.textContent = e.message;
   }
 };
+
+/* زر تأكيد الطلب: ياخد شكل وألوان الموقع من أول ما الصفحة تفتح */
+(()=>{
+  const b = document.getElementById('place');
+  if (b && window.HFX && !b.__fx) { try { HFX.order(b); } catch(e){} }
+})();
 
 /* عدّاد السلة: رقم المنتجات على زرار السلة */
 const cartNum = ()=>{
