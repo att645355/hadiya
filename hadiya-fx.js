@@ -51,7 +51,7 @@
     '  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(11,59,46,.6)}',
     '.hfx-road{position:absolute; inset:0; opacity:0;',
     '  background:linear-gradient(180deg,#0e0e15 0%,#17171f 46%,#22222c 100%)}',
-    '.hfx-road i{position:absolute; left:-30%; right:-30%; bottom:24%; height:2.5px; opacity:.62;',
+    '.hfx-road i{position:absolute; left:-30%; right:-30%; bottom:24%; height:2.5px; opacity:.45;',
     '  background:repeating-linear-gradient(90deg,#fff 0 22px, rgba(255,255,255,0) 22px 58px)}',
     '.hfx-order.is-run .hfx-road i{animation:hfx-road .42s linear infinite}',
     '@keyframes hfx-road{from{background-position:0 0}to{background-position:-58px 0}}',
@@ -252,8 +252,8 @@
       '<defs>' +
         '<clipPath id="' + clip + '"><rect x="4" y="10" width="164" height="90" rx="7"/></clipPath>' +
         '<linearGradient id="' + grad + '" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0" stop-color="#f7d774" stop-opacity=".55"/>' +
-          '<stop offset="1" stop-color="#f7d774" stop-opacity="0"/>' +
+          '<stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/>' +
+          '<stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>' +
         '</linearGradient>' +
       '</defs>' +
       '<path class="hfx-beam" d="M256 78 L330 56 L330 112 L256 98 Z" fill="url(#' + grad + ')"/>' +
@@ -261,7 +261,7 @@
       /* body */
       '<rect x="4" y="10" width="164" height="90" rx="7" fill="#f7f3e9"/>' +
       '<g clip-path="url(#' + clip + ')"><rect x="4" y="84" width="164" height="16" fill="#e8892e"/></g>' +
-      '<text x="16" y="52" font-size="25" font-weight="900" fill="#2b4ea2" letter-spacing="1.2" direction="ltr" ' +
+      '<text x="16" y="52" font-size="25" font-weight="900" fill="#2b4ea2" letter-spacing="1.2" style="direction:ltr;unicode-bidi:isolate" ' +
         'font-family="Arial,Helvetica,sans-serif" transform="skewX(-7)">WEBLIX</text>' +
       '<rect x="16" y="58" width="72" height="5" rx="2.5" fill="#e8892e"/>' +
       /* door */
@@ -271,11 +271,11 @@
         '<rect x="98" y="14" width="66" height="82" fill="none" stroke="#adb3b8" stroke-width="2"/>' +
       '</g>' +
       /* cab */
-      '<path d="M168 100 V46 q0-10 10-10 h38 q8 0 13 6 l11 13 q3 3 7 3 h5 q7 0 8 8 v34 z" fill="#f7f3e9"/>' +
-      '<path d="M212 39 h22 q5 0 8 3 l11 13 h-41 z" fill="#22242c"/>' +
-      '<rect x="176" y="43" width="32" height="17" rx="2" fill="#22242c"/>' +
-      '<rect x="168" y="84" width="98" height="16" fill="#e8892e"/>' +
-      '<rect x="246" y="86" width="16" height="9" rx="3" fill="#f6b26b"/>' +
+      '<path d="M168 100 V50 q0-6 5-9 l6-3 h47 l26 10 q10 4 10 16 v36 z" fill="#f7f3e9"/>' +
+      '<path d="M206 44 h24 l18 9 q6 3 6 10 v5 h-48 z" fill="#22242c"/>' +
+      '<rect x="175" y="44" width="27" height="17" rx="2" fill="#22242c"/>' +
+      '<rect x="168" y="84" width="94" height="16" fill="#e8892e"/>' +
+      '<rect x="248" y="86" width="14" height="9" rx="3" fill="#f6b26b"/>' +
       /* parcel */
       '<g class="hfx-parcel">' +
         '<rect x="166" y="62" width="32" height="38" rx="2" fill="#c8802f"/>' +
@@ -323,9 +323,10 @@
       lbl.style.transform = 'translateY(' + (-0.08 * h * lp).toFixed(2) + 'px) scale(' + (1 - 0.12 * lp).toFixed(3) + ')';
 
       var rp = P(t, D.roadIn[0], D.roadIn[1]);
-      road.style.opacity = rp.toFixed(3);
+      var dp0 = eOut(P(t, D.doneIn[0], D.doneIn[1]));
+      road.style.opacity = (rp * (1 - dp0)).toFixed(3);
       truck.style.opacity = rp > 0 ? '1' : '0';
-      beam.style.opacity = (0.26 * P(t, D.enter[0], D.enter[0] + 300)).toFixed(3);
+      beam.style.opacity = (P(t, D.enter[0], D.enter[0] + 300)).toFixed(3);
 
       var enterP = eOut(P(t, D.enter[0], D.enter[1]));
       var driftP = P(t, D.drift[0], D.drift[1]);
@@ -342,7 +343,7 @@
       parcel.setAttribute('transform', 'translate(' + (-56 * lo).toFixed(2) + ',' + (-22 * lo).toFixed(2) + ') scale(' + (1 - 0.22 * lo).toFixed(3) + ')');
       parcel.style.opacity = (1 - P(t, 1140, 1400)).toFixed(3);
 
-      var dp = eOut(P(t, D.doneIn[0], D.doneIn[1]));
+      var dp = dp0;
       done.style.opacity = dp.toFixed(3);
       done.style.transform = 'scale(' + (0.86 + 0.14 * dp).toFixed(3) + ')';
       if (dp > 0) btn.classList.add('is-done');
