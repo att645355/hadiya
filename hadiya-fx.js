@@ -222,7 +222,9 @@
     }
 
     setLabel(initialLabel);
-    return { play: play, reset: reset, setLabel: setLabel, seek: draw };
+    var api = { play: play, reset: reset, setLabel: setLabel, seek: draw };
+    btn.__fx = api;
+    return api;
   }
 
   /* ============================================================
@@ -272,7 +274,7 @@
       '</g>' +
       /* cab */
       '<path d="M168 100 V50 q0-6 5-9 l6-3 h47 l26 10 q10 4 10 16 v36 z" fill="#f7f3e9"/>' +
-      '<path d="M206 44 h24 l18 9 q6 3 6 10 v5 h-48 z" fill="#22242c"/>' +
+      '<path d="M208 46 h18 l20 8 v20 h-38 z" fill="#22242c"/>' +
       '<rect x="175" y="44" width="27" height="17" rx="2" fill="#22242c"/>' +
       '<rect x="168" y="84" width="94" height="16" fill="#e8892e"/>' +
       '<rect x="248" y="86" width="14" height="9" rx="3" fill="#f6b26b"/>' +
@@ -369,7 +371,9 @@
       return raf(D.end, function (t) { draw(t); }).then(function () { busy = false; });
     }
 
-    return { play: play, reset: reset, seek: draw };
+    var api = { play: play, reset: reset, seek: draw };
+    btn.__fx = api;
+    return api;
   }
 
   window.HFX = { cart: buildCart, order: buildOrder };
