@@ -47,12 +47,12 @@
     '  background:linear-gradient(180deg,#ff4f9e,#d8006f);',
     '  box-shadow:inset 0 1px 0 rgba(255,200,225,.55), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(255,45,132,.5);',
     '  transition:background .5s ease, box-shadow .5s ease}',
-    '.hfx-order.is-done{background:#0b3b2e;',
-    '  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(11,59,46,.6)}',
+    '.hfx-order.is-done{background:linear-gradient(180deg,#0a2a63,#040a1e);',
+    '  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(255,45,132,.55)}',
     '.hfx-road{position:absolute; inset:0; opacity:0;',
-    '  background:linear-gradient(180deg,#0e0e15 0%,#17171f 46%,#22222c 100%)}',
+    '  background:linear-gradient(180deg,#050b1a 0%,#0a1730 46%,#12224a 100%)}',
     '.hfx-road i{position:absolute; left:-30%; right:-30%; bottom:24%; height:2.5px; opacity:.45;',
-    '  background:repeating-linear-gradient(90deg,#fff 0 22px, rgba(255,255,255,0) 22px 58px)}',
+    '  background:repeating-linear-gradient(90deg,#ffd2e6 0 22px, rgba(255,210,230,0) 22px 58px)}',
     '.hfx-order.is-run .hfx-road i{animation:hfx-road .42s linear infinite}',
     '@keyframes hfx-road{from{background-position:0 0}to{background-position:-58px 0}}',
     '.hfx-olbl{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:3;',
@@ -61,7 +61,7 @@
     '.hfx-truck{position:absolute; left:0; bottom:23%; width:41%; height:auto; z-index:2; opacity:0; will-change:transform; overflow:visible}',
     '.hfx-odone{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:.38em; z-index:4;',
     '  font-size:calc(var(--hfx-h,106px) * .29); font-weight:900; opacity:0; white-space:nowrap}',
-    '.hfx-odone svg{width:1.05em; height:1.05em; fill:none; stroke:#fff; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}'
+    '.hfx-odone svg{width:1.05em; height:1.05em; fill:none; stroke:#ff8cc4; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}'
   ].join('\n');
 
   function css() {
@@ -255,36 +255,36 @@
       '<defs>' +
         '<clipPath id="' + clip + '"><rect x="4" y="10" width="164" height="90" rx="7"/></clipPath>' +
         '<linearGradient id="' + grad + '" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/>' +
-          '<stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>' +
+          '<stop offset="0" stop-color="#ffd2e6" stop-opacity=".85"/>' +
+          '<stop offset="1" stop-color="#ffd2e6" stop-opacity="0"/>' +
         '</linearGradient>' +
       '</defs>' +
       '<path class="hfx-beam" d="M256 78 L330 56 L330 112 L256 98 Z" fill="url(#' + grad + ')"/>' +
       '<ellipse cx="132" cy="119" rx="112" ry="4" fill="#000" opacity=".32"/>' +
       /* body */
-      '<rect x="4" y="10" width="164" height="90" rx="7" fill="#f7f3e9"/>' +
-      '<g clip-path="url(#' + clip + ')"><rect x="4" y="84" width="164" height="16" fill="#e8892e"/></g>' +
-      '<text x="15" y="51" font-size="16" font-weight="900" fill="#2b4ea2" letter-spacing="0.7" style="direction:ltr;unicode-bidi:isolate" ' +
+      '<rect x="4" y="10" width="164" height="90" rx="7" fill="#eaf4ff"/>' +
+      '<g clip-path="url(#' + clip + ')"><rect x="4" y="84" width="164" height="16" fill="#ff2d84"/></g>' +
+      '<text x="15" y="51" font-size="16" font-weight="900" fill="#0a2a63" letter-spacing="0.7" style="direction:ltr;unicode-bidi:isolate" ' +
         'font-family="Arial,Helvetica,sans-serif" transform="skewX(-7)">WEBLIX</text>' +
-      '<rect x="15" y="58" width="62" height="5" rx="2.5" fill="#e8892e"/>' +
+      '<rect x="15" y="58" width="62" height="5" rx="2.5" fill="#ff2d84"/>' +
       /* door */
-      '<rect x="98" y="14" width="66" height="82" fill="#191b22"/>' +
+      '<rect x="98" y="14" width="66" height="82" fill="#040a1e"/>' +
       '<g class="hfx-shutter">' +
-        '<rect x="98" y="14" width="66" height="82" fill="#d3d8db"/>' + ribs +
-        '<rect x="98" y="14" width="66" height="82" fill="none" stroke="#adb3b8" stroke-width="2"/>' +
+        '<rect x="98" y="14" width="66" height="82" fill="#9fbdd8"/>' + ribs +
+        '<rect x="98" y="14" width="66" height="82" fill="none" stroke="#7c9dbb" stroke-width="2"/>' +
       '</g>' +
       /* cab */
-      '<path d="M168 100 V50 q0-6 5-9 l6-3 h47 l26 10 q10 4 10 16 v36 z" fill="#f7f3e9"/>' +
-      '<path d="M208 46 h18 l20 8 v20 h-38 z" fill="#22242c"/>' +
-      '<rect x="175" y="44" width="27" height="17" rx="2" fill="#22242c"/>' +
-      '<rect x="168" y="84" width="94" height="16" fill="#e8892e"/>' +
-      '<rect x="248" y="86" width="14" height="9" rx="3" fill="#f6b26b"/>' +
+      '<path d="M168 100 V50 q0-6 5-9 l6-3 h47 l26 10 q10 4 10 16 v36 z" fill="#eaf4ff"/>' +
+      '<path d="M208 46 h18 l20 8 v20 h-38 z" fill="#0b1533"/>' +
+      '<rect x="175" y="44" width="27" height="17" rx="2" fill="#0b1533"/>' +
+      '<rect x="168" y="84" width="94" height="16" fill="#ff2d84"/>' +
+      '<rect x="248" y="86" width="14" height="9" rx="3" fill="#ffd2e6"/>' +
       /* parcel */
       '<g class="hfx-parcel">' +
-        '<rect x="166" y="62" width="32" height="38" rx="2" fill="#c8802f"/>' +
-        '<rect x="166" y="62" width="32" height="6" rx="2" fill="#b06f24"/>' +
-        '<rect x="186" y="72" width="15" height="12" fill="#f6ead4"/>' +
-        '<line x1="166" y1="80" x2="198" y2="80" stroke="#a5651f" stroke-width="1.6"/>' +
+        '<rect x="166" y="62" width="32" height="38" rx="2" fill="#ff4f9e"/>' +
+        '<rect x="166" y="62" width="32" height="6" rx="2" fill="#d8006f"/>' +
+        '<rect x="186" y="72" width="15" height="12" fill="#ffd2e6"/>' +
+        '<line x1="166" y1="80" x2="198" y2="80" stroke="#d8006f" stroke-width="1.6"/>' +
       '</g>' +
       wheel(58) + wheel(232) +
     '</svg>';
