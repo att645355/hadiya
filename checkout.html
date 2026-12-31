@@ -437,7 +437,9 @@ main.paid .done{margin:0; width:100%}
   backdrop-filter:none !important; -webkit-backdrop-filter:none !important; padding:26px 4px !important}
 .done.bare .dring, .done.bare .gobtn, .done.bare svg{display:none !important}
 .done.bare h2{font-size:22px; margin:0 0 10px}
-.done.bare .dline{color:#a9c6de; font-size:13.5px}
+.done.bare .dline{color:#cfe4f5; font-size:15px; font-weight:700; margin:0}
+main.paid{padding-bottom:150px}
+main.paid .done.bare{padding:0 !important}
 
 /* ---------- كود الخصم ---------- */
 .coup{display:flex;gap:8px;margin:14px 0 4px}
@@ -521,14 +523,9 @@ main.paid .done{margin:0; width:100%}
       <p class="hint" id="hint"></p>
     </aside>
   </div>
-  <div class="done" id="done">
-    <span class="dring">✓</span>
+  <div class="done bare" id="done">
     <h2>تم استلام طلبك</h2>
-    <p class="dnum">رقم الطلب <b id="dnum">—</b></p>
-    <p class="dline" id="dline">—</p>
-    <p class="dnote">طلب على موقع تخيلي — مفيش أي مبلغ اتسحب من أي كارت.</p>
-    <a class="gobtn" id="dtrack" href="track.html" style="margin-inline-end:8px">تتبع الطلب</a>
-    <a class="gobtn" href="products.html">كمّل تسوّق</a>
+    <p class="dline">سيتواصل معك فريق الدعم</p>
   </div>
 </main>
 
@@ -703,20 +700,10 @@ document.getElementById('place').onclick = async ()=>{
     const res = await HAD.placeOrder({ name:name, phone:phone, address:addr, gov:gov,
       ship_name:'توصيل', ship_cost:shipCost, pay:payName, coupon: couponCode || null });
     try{ await HAD.saveCheckoutInfo({ name:name, phone:phone, address:addr, gov:gov }); }catch(e){}
-    document.getElementById('dnum').textContent = res.code;
-    const dt = document.getElementById('dtrack'); if (dt) dt.href = 'track.html?code=' + encodeURIComponent(res.code);
-    document.getElementById('dline').textContent = 'الشحن إلى ' + gov + (shipFree ? ' (مجاني)' : ' (' + money(shipCost) + ')') + ' · الدفع: ' + payName + ' · الإجمالي ' + money(res.total);
     hint.textContent = '';
     document.getElementById('co').style.display = 'none';
     document.querySelector('.ph').style.display = 'none';
     document.getElementById('done').classList.add('on');
-    const dl = document.querySelector('#done .dline');
-    if (dl && !document.getElementById('toAccount')){
-      const a = document.createElement('a');
-      a.id = 'toAccount'; a.href = 'account.html'; a.className = 'gobtn';
-      a.textContent = 'طلباتي'; a.style.marginInlineStart = '8px';
-      dl.parentNode.insertBefore(a, dl.nextSibling);
-    }
     document.querySelector('main').classList.add('paid');
     const ab = document.querySelector('.dock .row.acts'); if(ab) ab.style.display='none';
     window.scrollTo(0,0);
